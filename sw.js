@@ -85,7 +85,7 @@ self.addEventListener('fetch', (event) => {
   // 페이지 이동은 네트워크 우선, 실패 시 캐시된 껍데기
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches.open(SHELL_CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
