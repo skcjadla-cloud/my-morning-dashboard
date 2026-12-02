@@ -24,10 +24,13 @@
     btnRefresh: document.getElementById('btn-refresh'),
     toast: document.getElementById('toast'),
     footNote: document.getElementById('foot-note'),
-    summary: document.getElementById('summary'),
-    sum1: document.getElementById('sum1'),
-    sum2: document.getElementById('sum2'),
-    sum3: document.getElementById('sum3'),
+    statEvents: document.getElementById('stat-events'),
+    statEventsFoot: document.getElementById('stat-events-foot'),
+    statTasks: document.getElementById('stat-tasks'),
+    statTasksFoot: document.getElementById('stat-tasks-foot'),
+    statWeather: document.getElementById('stat-weather'),
+    statWeatherFoot: document.getElementById('stat-weather-foot'),
+    statWeatherLabel: document.getElementById('stat-weather-label'),
     fb1: document.getElementById('fb1-value'),
     fb2: document.getElementById('fb2-value'),
     fb3: document.getElementById('fb3-value'),
@@ -211,11 +214,11 @@
   function todayText() {
     const now = new Date();
     const days = ['일', '월', '화', '수', '목', '금', '토'];
-    return `${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일`;
+    return `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일`;
   }
 
   function showDashboard(iterations) {
-    el.greeting.textContent = `안녕하세요, ${USER_NAME}님`;
+    el.greeting.textContent = `${USER_NAME} 님의 다이어리 오피스`;
     el.todayLabel.textContent = todayText();
     if (Number.isFinite(iterations)) {
       el.footNote.textContent = `PBKDF2-SHA256 ${Number(iterations).toLocaleString('ko-KR')}회 · AES-256-GCM`;
@@ -236,6 +239,12 @@
     state.busy = false;
     state.locked = true;
     [el.slotWeather, el.slotEvents, el.slotTasks, el.slotNews].forEach((n) => { n.innerHTML = ''; });
+    el.statEvents.textContent = '–';
+    el.statTasks.textContent = '–';
+    el.statWeather.textContent = '–';
+    el.statEventsFoot.textContent = '';
+    el.statTasksFoot.textContent = '';
+    el.statWeatherFoot.textContent = '';
     el.dash.hidden = true;
     el.lock.hidden = false;
     paintDots();
@@ -399,27 +408,42 @@
       ${pastRows ? `<p class="past-title">지난 기록</p><ul class="past-list">${pastRows}</ul>` : ''}`;
   }
 
-  /* 히어로 뱃지 + 요약 3줄 */
+  /* 아지트 층별 배지 + 요약 3칸 */
   function renderSummary() {
     const d = state.data || {};
     const events = Array.isArray(d.events) ? d.events : [];
     const tasks = Array.isArray(d.checklist) ? d.checklist : [];
-    const news = d.news && d.news.latest ? d.news.latest : null;
+    const news = d.news || {};
+    const latest = news.latest || null;
+    const past = Array.isArray(news.previous) ? news.previous : [];
+    const newsCount = (latest ? 1 : 0) + past.length;
 
     el.fb1.textContent = String(events.length);
     el.fb2.textContent = String(tasks.length);
+    el.fb3.textContent = String(newsCount);
 
-    const nextFamily = events.find((ev) => ev.kind === 'family');
-    el.sum1.textContent = nextFamily
-      ? `${nextFamily.date_label || ''} ${nextFamily.title || ''}`.trim()
-      : (events.length ? `예정된 일정 ${events.length}건` : '예정된 일정이 없어요');
+    const next = events[0];
+    el.statEvents.textContent = String(events.length);
+    el.statEventsFoot.textContent = next
+      ? `${next.date_label || ''} ${next.title || ''}`.trim()
+      : '예정된 일정이 없어요';
 
-    const urgent = tasks.find((t) => t.level === 'urgent') || tasks[0];
-    el.sum2.textContent = urgent
-      ? `${urgent.badge ? `[${urgent.badge}] ` : ''}${urgent.title || ''}`
-      : '챙길 일이 없어요';
+    const urgentCount = tasks.filter((t) => t.level === 'urgent').length;
+    el.statTasks.textContent = String(tasks.length);
+    el.statTasksFoot.textContent = urgentCount
+      ? `긴급 ${urgentCount}건`
+      : (tasks.length ? '마감 순서대로' : '챙길 일이 없어요');
 
-    el.sum3.textContent = news ? (news.title || '') : '뉴스가 아직 없어요';
+    const w = d.weather || null;
+    if (w && w.now && w.now.temp != null) {
+      el.statWeather.innerHTML = `${esc(w.now.temp)}<small>℃</small>`;
+      el.statWeatherLabel.textContent = `${w.place || '오늘'} 기온`;
+      el.statWeatherFoot.textContent = [w.now.sky, w.now.feels != null ? `체감 ${w.now.feels}℃` : ''].filter(Boolean).join(' · ');
+    } else {
+      el.statWeather.textContent = '–';
+      el.statWeatherLabel.textContent = '오늘 기온';
+      el.statWeatherFoot.textContent = '';
+    }
   }
 
   function render() {

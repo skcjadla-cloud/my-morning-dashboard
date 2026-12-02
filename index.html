@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>아침 대시보드</title>
-<meta name="description" content="암호화된 개인 아침 대시보드">
-<meta name="theme-color" content="#F7F1FF">
+<title>다이어리 오피스</title>
+<meta name="description" content="암호화된 개인 다이어리 오피스">
+<meta name="theme-color" content="#F4EFE0">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="아침">
+<meta name="apple-mobile-web-app-title" content="다이어리">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -21,15 +21,15 @@
 
 <!-- ───────────── 잠금 화면 ───────────── -->
 <section id="lock-screen" class="screen lock-screen" aria-label="잠금 화면">
-  <div class="lock-blob lock-blob--a" aria-hidden="true"></div>
-  <div class="lock-blob lock-blob--b" aria-hidden="true"></div>
+  <div class="lock-glow lock-glow--a" aria-hidden="true"></div>
+  <div class="lock-glow lock-glow--b" aria-hidden="true"></div>
 
   <div class="lock-inner">
     <div class="lock-mascot">
-      <img src="icon-192.png" alt="" width="96" height="96">
+      <img src="icon-192.png" alt="" width="104" height="104">
     </div>
 
-    <h1 class="lock-title">아침 대시보드</h1>
+    <h1 class="lock-title">다이어리 오피스</h1>
     <p class="lock-sub" id="lock-sub">PIN 4자리를 입력해 주세요</p>
 
     <div class="dots" id="dots" role="status" aria-live="polite" aria-label="PIN 입력 상태">
@@ -55,76 +55,66 @@
   </div>
 </section>
 
-<!-- ───────────── 대시보드 ───────────── -->
-<section id="dashboard" class="screen dashboard" hidden aria-label="대시보드">
-  <header class="topbar">
-    <div class="topbar-text">
-      <p class="greeting" id="greeting">안녕하세요, 사과열개님</p>
-      <p class="today" id="today-label"></p>
+<!-- ───────────── 다이어리 오피스 ───────────── -->
+<section id="dashboard" class="screen dashboard" hidden aria-label="다이어리 오피스">
+  <header class="office-head">
+    <div class="office-avatar">
+      <img src="icon-192.png" alt="곰돌이" width="56" height="56">
     </div>
-    <div class="topbar-actions">
-      <button class="icon-btn" id="btn-refresh" type="button" aria-label="새로고침" title="새로고침">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+    <div class="office-id">
+      <h1 class="office-title" id="greeting">사과열개 님의 다이어리 오피스</h1>
+      <p class="office-date" id="today-label"></p>
+    </div>
+    <div class="office-actions">
+      <button class="refresh-pill" id="btn-refresh" type="button" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11a8.5 8.5 0 1 0-2.4 6"/><path d="M20.5 4v7h-7"/></svg>
+        <span>새로고침</span>
       </button>
-      <button class="icon-btn" id="btn-lock" type="button" aria-label="잠금" title="잠금">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      </button>
+      <button class="lock-mini" id="btn-lock" type="button" aria-label="잠금">잠금</button>
     </div>
   </header>
+
+  <!-- 오늘 요약 3칸 -->
+  <div class="stat-row">
+    <button class="stat-card" type="button" data-target="sec-events">
+      <span class="stat-label">다가오는 일정</span>
+      <span class="stat-value" id="stat-events">–</span>
+      <span class="stat-foot" id="stat-events-foot"></span>
+    </button>
+    <button class="stat-card" type="button" data-target="sec-tasks">
+      <span class="stat-label">남은 할 일</span>
+      <span class="stat-value" id="stat-tasks">–</span>
+      <span class="stat-foot" id="stat-tasks-foot"></span>
+    </button>
+    <button class="stat-card" type="button" data-target="sec-weather">
+      <span class="stat-label" id="stat-weather-label">대치동 기온</span>
+      <span class="stat-value" id="stat-weather">–</span>
+      <span class="stat-foot" id="stat-weather-foot"></span>
+    </button>
+  </div>
+
+  <!-- 3층 아지트 -->
+  <section class="house-card" id="hero" aria-label="3층 아지트">
+    <img class="house-art" src="house-illustration.png" alt="보라색 리본을 한 곰돌이가 사는 3층 나무집" width="900" height="1350">
+    <button class="floor-badge fb-3" type="button" data-target="sec-news">
+      <i class="badge-dot badge-dot--blue" aria-hidden="true"></i>
+      <span>3F 5시 뉴스 · <b id="fb3-value">–</b>건</span>
+    </button>
+    <button class="floor-badge fb-2" type="button" data-target="sec-tasks">
+      <i class="badge-dot badge-dot--peach" aria-hidden="true"></i>
+      <span>2F 남은 할 일 <b id="fb2-value">–</b>건</span>
+    </button>
+    <button class="floor-badge fb-1" type="button" data-target="sec-events">
+      <i class="badge-dot badge-dot--lav" aria-hidden="true"></i>
+      <span>1F 다가오는 일정 <b id="fb1-value">–</b>건</span>
+    </button>
+  </section>
 
   <p class="stamp" id="stamp"></p>
 
   <main id="dash-body" class="dash-body">
 
-    <!-- 3층 아지트 히어로 -->
-    <section class="hero" id="hero" aria-label="3층 아지트">
-      <img class="hero-art" src="house-illustration.png" alt="보라색 캐릭터들이 사는 3층 아지트" width="1024" height="1536">
-      <button class="floor-badge fb-3" type="button" data-target="sec-news">
-        <span class="fb-label">3층 · 공부방</span>
-        <span class="fb-value" id="fb3-value">5시</span>
-        <span class="fb-sub">뉴스 · 질문</span>
-      </button>
-      <button class="floor-badge fb-2" type="button" data-target="sec-tasks">
-        <span class="fb-label">2층 · 할 일상</span>
-        <span class="fb-value" id="fb2-value">–</span>
-        <span class="fb-sub">챙길 일</span>
-      </button>
-      <button class="floor-badge fb-1" type="button" data-target="sec-events">
-        <span class="fb-label">1층 · 접수처</span>
-        <span class="fb-value" id="fb1-value">–</span>
-        <span class="fb-sub">다가오는 일정</span>
-      </button>
-    </section>
-
-    <!-- 층별 요약 3줄 -->
-    <div class="summary" id="summary">
-      <button class="summary-row" type="button" data-target="sec-events">
-        <span class="sr-ico sr-ico--peach" aria-hidden="true">🔔</span>
-        <span class="sr-text">
-          <span class="sr-title">1층 · 다가오는 일정</span>
-          <span class="sr-detail" id="sum1">일정을 불러오는 중…</span>
-        </span>
-        <span class="sr-arrow" aria-hidden="true">›</span>
-      </button>
-      <button class="summary-row" type="button" data-target="sec-tasks">
-        <span class="sr-ico sr-ico--mint" aria-hidden="true">✅</span>
-        <span class="sr-text">
-          <span class="sr-title">2층 · 챙겨야 할 일</span>
-          <span class="sr-detail" id="sum2">할 일을 불러오는 중…</span>
-        </span>
-        <span class="sr-arrow" aria-hidden="true">›</span>
-      </button>
-      <button class="summary-row" type="button" data-target="sec-news">
-        <span class="sr-ico sr-ico--lav" aria-hidden="true">📰</span>
-        <span class="sr-text">
-          <span class="sr-title">3층 · 5시 뉴스 · 질문</span>
-          <span class="sr-detail" id="sum3">뉴스를 불러오는 중…</span>
-        </span>
-        <span class="sr-arrow" aria-hidden="true">›</span>
-      </button>
-    </div>
-
-    <!-- 1. 날씨 -->
+    <!-- 창가 · 날씨 -->
     <section class="card" id="sec-weather" aria-labelledby="h-weather">
       <div class="card-head">
         <h2 id="h-weather"><span aria-hidden="true">🌤</span> 오늘의 날씨 · 대기질</h2>
@@ -133,28 +123,28 @@
       <div class="card-body" id="slot-weather"></div>
     </section>
 
-    <!-- 2. 일정 -->
+    <!-- 1F · 일정 -->
     <section class="card" id="sec-events" aria-labelledby="h-events">
       <div class="card-head">
-        <h2 id="h-events"><span aria-hidden="true">🔔</span> 다가오는 일정</h2>
+        <h2 id="h-events"><span class="floor-tag floor-tag--lav">1F</span> 다가오는 일정</h2>
         <span class="chip" id="chip-events"></span>
       </div>
       <div class="card-body" id="slot-events"></div>
     </section>
 
-    <!-- 3. 할 일 -->
+    <!-- 2F · 할 일 -->
     <section class="card" id="sec-tasks" aria-labelledby="h-tasks">
       <div class="card-head">
-        <h2 id="h-tasks"><span aria-hidden="true">✅</span> 챙겨야 할 일</h2>
+        <h2 id="h-tasks"><span class="floor-tag floor-tag--peach">2F</span> 남은 할 일</h2>
         <span class="chip" id="chip-tasks"></span>
       </div>
       <div class="card-body" id="slot-tasks"></div>
     </section>
 
-    <!-- 4. 뉴스 -->
+    <!-- 3F · 뉴스 -->
     <section class="card" id="sec-news" aria-labelledby="h-news">
       <div class="card-head">
-        <h2 id="h-news"><span aria-hidden="true">📰</span> 5시 뉴스 · 질문</h2>
+        <h2 id="h-news"><span class="floor-tag floor-tag--blue">3F</span> 5시 뉴스 · 질문</h2>
         <span class="chip" id="chip-news"></span>
       </div>
       <div class="card-body" id="slot-news"></div>
