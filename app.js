@@ -8,6 +8,7 @@
   const DATA_URL = 'data.enc.json';
   const PIN_LENGTH = 4;
   const MIN_ITERATIONS = 100000;
+  const USER_NAME = '사과열개';
 
   const el = {
     lock: document.getElementById('lock-screen'),
@@ -16,14 +17,28 @@
     dotItems: Array.from(document.querySelectorAll('#dots .dot')),
     keypad: document.getElementById('keypad'),
     sub: document.getElementById('lock-sub'),
-    body: document.getElementById('dash-body'),
     greeting: document.getElementById('greeting'),
     todayLabel: document.getElementById('today-label'),
     stamp: document.getElementById('stamp'),
     btnLock: document.getElementById('btn-lock'),
     btnRefresh: document.getElementById('btn-refresh'),
     toast: document.getElementById('toast'),
-    footNote: document.getElementById('foot-note')
+    footNote: document.getElementById('foot-note'),
+    summary: document.getElementById('summary'),
+    sum1: document.getElementById('sum1'),
+    sum2: document.getElementById('sum2'),
+    sum3: document.getElementById('sum3'),
+    fb1: document.getElementById('fb1-value'),
+    fb2: document.getElementById('fb2-value'),
+    fb3: document.getElementById('fb3-value'),
+    slotWeather: document.getElementById('slot-weather'),
+    slotEvents: document.getElementById('slot-events'),
+    slotTasks: document.getElementById('slot-tasks'),
+    slotNews: document.getElementById('slot-news'),
+    chipWeather: document.getElementById('chip-weather'),
+    chipEvents: document.getElementById('chip-events'),
+    chipTasks: document.getElementById('chip-tasks'),
+    chipNews: document.getElementById('chip-news')
   };
 
   const state = {
@@ -126,7 +141,7 @@
     state.pin = '';
     state.busy = false;
     paintDots();
-    setSubMessage(message || 'PIN 4자리를 입력하세요');
+    setSubMessage(message || 'PIN 4자리를 입력해 주세요');
     el.keypad.classList.remove('is-disabled');
   }
 
@@ -140,8 +155,8 @@
     if (navigator.vibrate) { try { navigator.vibrate([18, 60, 18]); } catch (_) {} }
     setTimeout(() => {
       el.dots.classList.remove('is-error');
-      resetPin();
-    }, 900);
+      resetPin('PIN 4자리를 입력해 주세요');
+    }, 1500);
   }
 
   function pressKey(key) {
@@ -149,13 +164,13 @@
     if (key === 'back') {
       state.pin = state.pin.slice(0, -1);
       paintDots();
-      setSubMessage('PIN 4자리를 입력하세요');
+      setSubMessage('PIN 4자리를 입력해 주세요');
       return;
     }
     if (key === 'clear') {
       state.pin = '';
       paintDots();
-      setSubMessage('PIN 4자리를 입력하세요');
+      setSubMessage('PIN 4자리를 입력해 주세요');
       return;
     }
     if (!/^[0-9]$/.test(key)) return;
@@ -163,7 +178,7 @@
 
     state.pin += key;
     paintDots();
-    setSubMessage('PIN 4자리를 입력하세요');
+    setSubMessage('PIN 4자리를 입력해 주세요');
 
     if (state.pin.length === PIN_LENGTH) submitPin();
   }
@@ -183,11 +198,11 @@
     } catch (err) {
       const isWrongPin = err && (err.name === 'OperationError' || err.name === 'DataError');
       if (isWrongPin) {
-        shakeError('PIN이 맞지 않습니다. 다시 입력해 주세요');
+        shakeError('PIN이 맞지 않아요. 다시 입력해 주세요');
       } else if (String(err && err.message) === 'unsupported') {
-        shakeError('데이터 형식을 읽을 수 없습니다');
+        shakeError('데이터 형식을 읽을 수 없어요');
       } else {
-        shakeError('데이터를 불러오지 못했습니다. 다시 시도해 주세요');
+        shakeError('데이터를 불러오지 못했어요');
       }
     }
   }
@@ -199,17 +214,8 @@
     return `${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}요일`;
   }
 
-  function greetingText() {
-    const h = new Date().getHours();
-    if (h < 5) return '고요한 새벽이에요';
-    if (h < 11) return '좋은 아침이에요';
-    if (h < 17) return '좋은 오후예요';
-    if (h < 22) return '좋은 저녁이에요';
-    return '늦은 시간이네요';
-  }
-
   function showDashboard(iterations) {
-    el.greeting.textContent = greetingText();
+    el.greeting.textContent = `안녕하세요, ${USER_NAME}님`;
     el.todayLabel.textContent = todayText();
     if (Number.isFinite(iterations)) {
       el.footNote.textContent = `PBKDF2-SHA256 ${Number(iterations).toLocaleString('ko-KR')}회 · AES-256-GCM`;
@@ -220,7 +226,7 @@
     state.locked = false;
     window.scrollTo(0, 0);
     paintDots();
-    setSubMessage('PIN 4자리를 입력하세요');
+    setSubMessage('PIN 4자리를 입력해 주세요');
   }
 
   function lock() {
@@ -229,50 +235,61 @@
     state.pin = '';
     state.busy = false;
     state.locked = true;
-    el.body.innerHTML = '';
+    [el.slotWeather, el.slotEvents, el.slotTasks, el.slotNews].forEach((n) => { n.innerHTML = ''; });
     el.dash.hidden = true;
     el.lock.hidden = false;
     paintDots();
-    setSubMessage('PIN 4자리를 입력하세요');
+    setSubMessage('PIN 4자리를 입력해 주세요');
     window.scrollTo(0, 0);
   }
 
   /* ── 렌더링 ───────────────────────────────────────────── */
-  function gradeClass(grade) {
+  function gradeKey(grade) {
     const g = String(grade || '');
-    if (g.indexOf('매우') === 0) return 'grade-verybad';
-    if (g.indexOf('좋음') === 0) return 'grade-good';
-    if (g.indexOf('보통') === 0) return 'grade-normal';
-    if (g.indexOf('나쁨') >= 0) return 'grade-bad';
-    return 'grade-normal';
+    if (g.indexOf('매우') === 0) return 'verybad';
+    if (g.indexOf('좋음') === 0) return 'good';
+    if (g.indexOf('보통') === 0) return 'normal';
+    if (g.indexOf('나쁨') >= 0) return 'bad';
+    return 'normal';
+  }
+
+  function gradeClass(grade) { return `grade-${gradeKey(grade)}`; }
+  function gradeCardClass(grade) { return `grade-${gradeKey(grade)}-bg`; }
+
+  function setChip(node, text) {
+    if (!node) return;
+    if (text) { node.textContent = text; node.classList.remove('is-empty'); }
+    else { node.textContent = ''; node.classList.add('is-empty'); }
   }
 
   function renderStamp() {
     const d = state.data || {};
-    const parts = [];
-    if (d.generated_at_label) parts.push(`데이터 기준 ${d.generated_at_label}`);
-    el.stamp.textContent = parts.join(' · ');
+    el.stamp.textContent = d.generated_at_label ? `데이터 기준 ${d.generated_at_label}` : '';
   }
 
+  /* 1. 날씨 */
   function renderWeather(w) {
-    if (!w) return '';
+    if (!w) {
+      setChip(el.chipWeather, '');
+      return '<p class="empty">날씨 정보가 없어요</p>';
+    }
     const now = w.now || {};
     const air = w.air || {};
-    const airItems = [];
+    const airCards = [];
     if (air.pm10 != null) {
-      airItems.push(`
-        <div class="air-item">
-          <span class="label">미세먼지</span>
-          <span class="value ${gradeClass(air.pm10_grade)}">${esc(air.pm10)} ㎍/㎥</span>
-          <span class="grade ${gradeClass(air.pm10_grade)}">${esc(air.pm10_grade)}</span>
+      airCards.push(`
+        <div class="air-card ${gradeCardClass(air.pm10_grade)}">
+          <span class="a-label">미세먼지 PM10</span>
+          <span class="a-value ${gradeClass(air.pm10_grade)}">${esc(air.pm10)}<i>㎍/㎥</i></span>
+          <span class="a-grade ${gradeClass(air.pm10_grade)}">${esc(air.pm10_grade)}</span>
         </div>`);
     }
     if (air.pm25 != null) {
-      airItems.push(`
-        <div class="air-item">
-          <span class="label">초미세먼지</span>
-          <span class="value ${gradeClass(air.pm25_grade)}">${esc(air.pm25)} ㎍/㎥</span>
-          <span class="grade ${gradeClass(air.pm25_grade)}">${esc(air.pm25_grade)}</span>
+      airCards.push(`
+        <div class="air-card ${gradeCardClass(air.pm25_grade)}">
+          <span class="a-label">초미세먼지 PM2.5</span>
+          <span class="a-value ${gradeClass(air.pm25_grade)}">${esc(air.pm25)}<i>㎍/㎥</i></span>
+          <span class="a-grade ${gradeClass(air.pm25_grade)}">${esc(air.pm25_grade)}</span>
         </div>`);
     }
 
@@ -280,29 +297,31 @@
       ? w.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')
       : esc(w.source || '');
 
+    setChip(el.chipWeather, w.place || '');
+
     return `
-      <section class="card">
-        <div class="card-head">
-          <h2>오늘의 날씨</h2>
-          <span class="chip">${esc(w.place || '')}</span>
+      <div class="weather-top">
+        <div class="weather-temp">${esc(now.temp != null ? now.temp : '–')}<span>℃</span></div>
+        <div class="weather-side">
+          <b>${esc(now.sky || '')}</b>
+          <span>체감 ${esc(now.feels != null ? now.feels : '–')}℃</span>
+          <span>낮 최고 ${esc(w.high != null ? w.high : '–')}℃${w.low != null ? ` · 밤 최저 ${esc(w.low)}℃` : ''}</span>
+          ${air.district ? `<span class="place">${esc(air.district)} · ${esc(w.place || '')}</span>` : `<span class="place">${esc(w.place || '')}</span>`}
         </div>
-        <div class="weather-now">
-          <div class="weather-temp">${esc(now.temp || '–')}<span>℃</span></div>
-          <div class="weather-meta">
-            <strong>체감 ${esc(now.feels || '–')}℃ · ${esc(now.sky || '')}</strong>
-            <span>낮 최고 ${esc(w.high || '–')}℃${w.low ? ` · 밤 최저 ${esc(w.low)}℃` : ''}</span>
-          </div>
-        </div>
-        ${w.note ? `<p class="weather-rain">${esc(w.note)}</p>` : ''}
-        ${airItems.length ? `<div class="air">${airItems.join('')}</div>` : ''}
-        ${src ? `<p class="source">출처 · ${src}</p>` : ''}
-      </section>`;
+      </div>
+      ${w.note ? `<p class="weather-note">${esc(w.note)}</p>` : ''}
+      ${airCards.length ? `<div class="air-grid">${airCards.join('')}</div>` : ''}
+      ${src ? `<p class="source">출처 · ${src}</p>` : ''}`;
   }
 
+  /* 2. 일정 */
   function renderEvents(events) {
-    if (!Array.isArray(events) || !events.length) return '';
+    if (!Array.isArray(events) || !events.length) {
+      setChip(el.chipEvents, '');
+      return '<p class="empty">다가오는 일정이 없어요</p>';
+    }
     const rows = events.map((ev) => {
-      const kind = ev.kind === 'family' ? 'family' : (ev.kind === 'holiday' ? 'holiday' : (ev.kind === 'season' ? 'season' : 'general'));
+      const kind = ['family', 'holiday', 'season'].indexOf(ev.kind) >= 0 ? ev.kind : 'general';
       const when = ev.time && ev.time !== '종일' ? ev.time : '종일';
       const tag = kind === 'family' ? '가족' : (ev.note || '');
       return `
@@ -316,18 +335,16 @@
         </div>`;
     }).join('');
 
-    return `
-      <section class="card">
-        <div class="card-head">
-          <h2>다가오는 일정</h2>
-          <span class="chip">${events.length}개</span>
-        </div>
-        <div class="event-list">${rows}</div>
-      </section>`;
+    setChip(el.chipEvents, `${events.length}건`);
+    return `<div class="event-list">${rows}</div>`;
   }
 
+  /* 3. 할 일 */
   function renderChecklist(items) {
-    if (!Array.isArray(items) || !items.length) return '';
+    if (!Array.isArray(items) || !items.length) {
+      setChip(el.chipTasks, '');
+      return '<p class="empty">챙길 일이 없어요</p>';
+    }
     const rows = items.map((t) => {
       const level = ['urgent', 'soon', 'watch', 'deadline'].indexOf(t.level) >= 0 ? t.level : 'soon';
       const link = t.link && t.link.url
@@ -345,18 +362,17 @@
         </article>`;
     }).join('');
 
-    return `
-      <section class="card">
-        <div class="card-head">
-          <h2>챙겨야 할 일</h2>
-          <span class="chip">체험 · 예약</span>
-        </div>
-        ${rows}
-      </section>`;
+    const urgent = items.filter((t) => t.level === 'urgent').length;
+    setChip(el.chipTasks, urgent ? `긴급 ${urgent}건` : `${items.length}건`);
+    return rows;
   }
 
+  /* 4. 뉴스 */
   function renderNews(news) {
-    if (!news || !news.latest) return '';
+    if (!news || !news.latest) {
+      setChip(el.chipNews, '');
+      return '<p class="empty">뉴스가 아직 없어요</p>';
+    }
     const latest = news.latest;
     const past = Array.isArray(news.previous) ? news.previous : [];
     const pastRows = past.map((p) => `
@@ -367,36 +383,54 @@
         </a>
       </li>`).join('');
 
+    setChip(el.chipNews, '대화 주제');
+
     return `
-      <section class="card">
-        <div class="card-head">
-          <h2>5시 뉴스 · 질문</h2>
-          <span class="chip">대화 주제</span>
-        </div>
-        <div class="news-latest">
-          <div class="news-date">${esc(latest.date_label || '')}<span class="new">최신</span></div>
-          <p class="news-title">${esc(latest.title || '')}</p>
-          ${latest.summary ? `<p class="news-summary">${esc(latest.summary)}</p>` : ''}
-          ${latest.link ? `<a class="news-src" href="${esc(latest.link)}" target="_blank" rel="noopener noreferrer">기사 보기 ↗</a>` : ''}
-          ${latest.question ? `
-            <div class="question">
-              <span class="question-label">오늘의 질문</span>
-              <p>${esc(latest.question)}</p>
-            </div>` : ''}
-        </div>
-        ${pastRows ? `<p class="past-title">지난 기록</p><ul class="past-list">${pastRows}</ul>` : ''}
-      </section>`;
+      <div class="news-latest">
+        <div class="news-date">${esc(latest.date_label || '')}<span class="new">최신</span></div>
+        <p class="news-title">${esc(latest.title || '')}</p>
+        ${latest.summary ? `<p class="news-summary">${esc(latest.summary)}</p>` : ''}
+        ${latest.link ? `<a class="news-src" href="${esc(latest.link)}" target="_blank" rel="noopener noreferrer">기사 보기 ↗</a>` : ''}
+        ${latest.question ? `
+          <div class="question">
+            <span class="question-label">오늘의 질문</span>
+            <p>${esc(latest.question)}</p>
+          </div>` : ''}
+      </div>
+      ${pastRows ? `<p class="past-title">지난 기록</p><ul class="past-list">${pastRows}</ul>` : ''}`;
+  }
+
+  /* 히어로 뱃지 + 요약 3줄 */
+  function renderSummary() {
+    const d = state.data || {};
+    const events = Array.isArray(d.events) ? d.events : [];
+    const tasks = Array.isArray(d.checklist) ? d.checklist : [];
+    const news = d.news && d.news.latest ? d.news.latest : null;
+
+    el.fb1.textContent = String(events.length);
+    el.fb2.textContent = String(tasks.length);
+
+    const nextFamily = events.find((ev) => ev.kind === 'family');
+    el.sum1.textContent = nextFamily
+      ? `${nextFamily.date_label || ''} ${nextFamily.title || ''}`.trim()
+      : (events.length ? `예정된 일정 ${events.length}건` : '예정된 일정이 없어요');
+
+    const urgent = tasks.find((t) => t.level === 'urgent') || tasks[0];
+    el.sum2.textContent = urgent
+      ? `${urgent.badge ? `[${urgent.badge}] ` : ''}${urgent.title || ''}`
+      : '챙길 일이 없어요';
+
+    el.sum3.textContent = news ? (news.title || '') : '뉴스가 아직 없어요';
   }
 
   function render() {
     const d = state.data || {};
     renderStamp();
-    el.body.innerHTML = [
-      renderWeather(d.weather),
-      renderEvents(d.events),
-      renderChecklist(d.checklist),
-      renderNews(d.news)
-    ].join('');
+    el.slotWeather.innerHTML = renderWeather(d.weather);
+    el.slotEvents.innerHTML = renderEvents(d.events);
+    el.slotTasks.innerHTML = renderChecklist(d.checklist);
+    el.slotNews.innerHTML = renderNews(d.news);
+    renderSummary();
   }
 
   /* ── 새로고침 ─────────────────────────────────────────── */
@@ -438,6 +472,15 @@
   el.btnLock.addEventListener('click', lock);
   el.btnRefresh.addEventListener('click', refresh);
 
+  // 히어로 뱃지 · 요약 줄 → 해당 섹션으로 부드럽게 이동
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-target]');
+    if (!trigger) return;
+    const target = document.getElementById(trigger.dataset.target);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   // 앱이 오래 백그라운드에 있다가 돌아오면 잠금 유지 확인용 (데이터는 메모리에만 존재)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && !state.locked) {
@@ -451,5 +494,5 @@
     });
   }
 
-  setSubMessage('PIN 4자리를 입력하세요');
+  setSubMessage('PIN 4자리를 입력해 주세요');
 })();
