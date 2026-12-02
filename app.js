@@ -303,10 +303,9 @@
       <div class="weather-top">
         <div class="weather-temp">${esc(now.temp != null ? now.temp : '–')}<span>℃</span></div>
         <div class="weather-side">
-          <b>${esc(now.sky || '')}</b>
-          <span>체감 ${esc(now.feels != null ? now.feels : '–')}℃</span>
+          <b>${esc(now.sky || '')} · 체감 ${esc(now.feels != null ? now.feels : '–')}℃</b>
           <span>낮 최고 ${esc(w.high != null ? w.high : '–')}℃${w.low != null ? ` · 밤 최저 ${esc(w.low)}℃` : ''}</span>
-          ${air.district ? `<span class="place">${esc(air.district)} · ${esc(w.place || '')}</span>` : `<span class="place">${esc(w.place || '')}</span>`}
+          <span class="place">${air.district ? `${esc(air.district)} · ` : ''}${esc(w.place || '')}</span>
         </div>
       </div>
       ${w.note ? `<p class="weather-note">${esc(w.note)}</p>` : ''}

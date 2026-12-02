@@ -156,7 +156,10 @@ img { max-width: 100%; }
 }
 
 .key {
-  height: 66px;
+  width: 100%;
+  max-width: 76px;
+  aspect-ratio: 1 / 1;
+  justify-self: center;
   border-radius: 50%;
   border: 1px solid rgba(230, 220, 244, 0.9);
   background: #fff;
@@ -437,7 +440,7 @@ img { max-width: 100%; }
 }
 .weather-temp span { font-size: 22px; font-weight: 700; margin-left: 1px; color: var(--lav); }
 
-.weather-side { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.weather-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-items: flex-start; }
 .weather-side b { font-size: 14px; font-weight: 700; color: var(--text); }
 .weather-side span { font-size: 12.5px; color: var(--text-2); }
 .weather-side .place { font-size: 11.5px; color: var(--muted); }
