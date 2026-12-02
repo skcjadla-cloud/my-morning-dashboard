@@ -36,7 +36,7 @@ self.addEventListener('activate', (event) => {
 
 // 네트워크 우선 + 캐시 갱신, 실패하면 캐시
 function networkFirst(request) {
-  return fetch(request)
+  return fetch(request, { cache: 'no-cache' })
     .then((res) => {
       if (res && res.ok) {
         const copy = res.clone();
