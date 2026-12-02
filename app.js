@@ -156,7 +156,7 @@
     setTimeout(() => {
       el.dots.classList.remove('is-error');
       resetPin('PIN 4자리를 입력해 주세요');
-    }, 1500);
+    }, 2400);
   }
 
   function pressKey(key) {
