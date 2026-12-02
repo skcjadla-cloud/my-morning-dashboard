@@ -276,6 +276,10 @@
         </div>`);
     }
 
+    const src = (Array.isArray(w.sources) && w.sources.length)
+      ? w.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')
+      : esc(w.source || '');
+
     return `
       <section class="card">
         <div class="card-head">
@@ -291,7 +295,7 @@
         </div>
         ${w.note ? `<p class="weather-rain">${esc(w.note)}</p>` : ''}
         ${airItems.length ? `<div class="air">${airItems.join('')}</div>` : ''}
-        ${w.source ? `<p class="source">출처 · ${esc(w.source)}</p>` : ''}
+        ${src ? `<p class="source">출처 · ${src}</p>` : ''}
       </section>`;
   }
 
@@ -300,13 +304,13 @@
     const rows = events.map((ev) => {
       const kind = ev.kind === 'family' ? 'family' : (ev.kind === 'holiday' ? 'holiday' : (ev.kind === 'season' ? 'season' : 'general'));
       const when = ev.time && ev.time !== '종일' ? ev.time : '종일';
-      const tag = kind === 'family' ? '가족' : (ev.note || (kind === 'general' ? '' : ''));
+      const tag = kind === 'family' ? '가족' : (ev.note || '');
       return `
         <div class="event event--${kind}">
           <div class="event-date">${esc(ev.date_label || '')}</div>
           <div class="event-main">
             <p class="event-title">${esc(ev.title || '')}</p>
-            <p class="event-sub">${esc(when)}${ev.note && kind !== 'family' ? ` · ${esc(ev.note)}` : ''}</p>
+            <p class="event-sub">${esc(when)}</p>
           </div>
           ${tag ? `<span class="event-tag">${esc(tag)}</span>` : ''}
         </div>`;
