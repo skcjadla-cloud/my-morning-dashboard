@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아침 대시보드</title>
+<meta name="description" content="암호화된 개인 아침 대시보드">
+<meta name="theme-color" content="#0a0f1a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="아침">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ───────────── 잠금 화면 ───────────── -->
+<section id="lock-screen" class="screen lock-screen" aria-label="잠금 화면">
+  <div class="lock-inner">
+    <div class="lock-brand">
+      <img class="lock-mark" src="icon-192.png" alt="">
+      <p class="lock-eyebrow">MY MORNING</p>
+    </div>
+
+    <h1 class="lock-title">아침 대시보드</h1>
+    <p class="lock-sub" id="lock-sub">PIN 4자리를 입력하세요</p>
+
+    <div class="dots" id="dots" role="status" aria-live="polite" aria-label="PIN 입력 상태">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key" data-key="1" type="button">1</button>
+      <button class="key" data-key="2" type="button">2</button>
+      <button class="key" data-key="3" type="button">3</button>
+      <button class="key" data-key="4" type="button">4</button>
+      <button class="key" data-key="5" type="button">5</button>
+      <button class="key" data-key="6" type="button">6</button>
+      <button class="key" data-key="7" type="button">7</button>
+      <button class="key" data-key="8" type="button">8</button>
+      <button class="key" data-key="9" type="button">9</button>
+      <button class="key key--ghost" data-key="clear" type="button" aria-label="전체 지우기">C</button>
+      <button class="key" data-key="0" type="button">0</button>
+      <button class="key key--ghost" data-key="back" type="button" aria-label="한 자리 지우기">⌫</button>
+    </div>
+
+    <p class="lock-foot">데이터는 이 기기에서만 복호화됩니다</p>
+  </div>
+</section>
+
+<!-- ───────────── 대시보드 ───────────── -->
+<section id="dashboard" class="screen dashboard" hidden aria-label="대시보드">
+  <header class="topbar">
+    <div class="topbar-text">
+      <p class="greeting" id="greeting">좋은 아침이에요</p>
+      <p class="today" id="today-label"></p>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-refresh" type="button" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-lock" type="button" aria-label="잠금" title="잠금">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <p class="stamp" id="stamp"></p>
+
+  <main id="dash-body" class="dash-body"></main>
+
+  <footer class="foot">
+    <span id="foot-note">PBKDF2 · AES-256-GCM</span>
+  </footer>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

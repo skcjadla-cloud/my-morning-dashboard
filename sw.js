@@ -1,0 +1,81 @@
+/* 아침 대시보드 서비스 워커
+ * - 앱 껍데기(HTML/CSS/JS/아이콘): 캐시 우선 + 백그라운드 갱신
+ * - data.enc.json: 항상 네트워크에서 최신으로 (캐시 금지, no-store)
+ *   → 아침마다 데이터를 새로 올리면 앱을 새로 열 때 바로 반영된다.
+ */
+const SHELL_CACHE = 'am-shell-v1';
+const SHELL_FILES = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE)
+      .then((cache) => cache.addAll(SHELL_FILES).catch(() => undefined))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL_CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // 암호화 데이터는 절대 캐시하지 않고 네트워크에서만 받는다.
+  if (url.pathname.endsWith('data.enc.json')) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' })
+        .catch(() => new Response('{"error":"offline"}', {
+          status: 503,
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+        }))
+    );
+    return;
+  }
+
+  // 페이지 이동은 네트워크 우선, 실패 시 캐시된 껍데기
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // 정적 자원은 캐시 우선 + 백그라운드 갱신
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const network = fetch(request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
+  );
+});
