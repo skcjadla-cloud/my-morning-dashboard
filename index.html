@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -114,6 +114,15 @@
 
   <main id="dash-body" class="dash-body">
 
+    <!-- 3F · 뉴스 (맨 위) -->
+    <section class="card" id="sec-news" aria-labelledby="h-news">
+      <div class="card-head">
+        <h2 id="h-news"><span class="floor-tag floor-tag--blue">3F</span> 5시 뉴스 · 질문</h2>
+        <span class="chip" id="chip-news"></span>
+      </div>
+      <div class="card-body" id="slot-news"></div>
+    </section>
+
     <!-- 창가 · 날씨 -->
     <section class="card" id="sec-weather" aria-labelledby="h-weather">
       <div class="card-head">
@@ -141,15 +150,6 @@
       <div class="card-body" id="slot-tasks"></div>
     </section>
 
-    <!-- 3F · 뉴스 -->
-    <section class="card" id="sec-news" aria-labelledby="h-news">
-      <div class="card-head">
-        <h2 id="h-news"><span class="floor-tag floor-tag--blue">3F</span> 5시 뉴스 · 질문</h2>
-        <span class="chip" id="chip-news"></span>
-      </div>
-      <div class="card-body" id="slot-news"></div>
-    </section>
-
   </main>
 
   <footer class="foot">
@@ -159,6 +159,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
