@@ -6,7 +6,7 @@
 - 잠금 화면: 숫자 키패드 + 입력 점 4개
 - 복호화: Web Crypto — PBKDF2-SHA256(200,000회) → AES-256-GCM
 - 화면: 크림 톤 배경 + 곰돌이 아바타 헤더, 요약 3칸, 3층 아지트 일러스트(층별 배지 → 해당 섹션 이동)
-- 섹션: 오늘의 날씨·대기질 / 1F 다가오는 일정 / 2F 남은 할 일 / 3F 5시 뉴스·질문
+- 섹션(위에서부터): 3F 5시 뉴스·질문 / 오늘의 날씨·대기질 / 1F 다가오는 일정 / 2F 남은 할 일
 - 상단 버튼: 새로고침(`data.enc.json` 을 `cache: 'no-store'` 로 재조회), 잠금
 
 ## 구조
@@ -15,7 +15,7 @@
 index.html               잠금 화면 + 대시보드 껍데기
 styles.css               크림·라벤더 모바일 테마
 app.js                   PBKDF2 유도 · AES-GCM 복호화 · 렌더링
-sw.js                    서비스 워커 (am-shell-v3 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
+sw.js                    서비스 워커 (am-shell-v4 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
 manifest.webmanifest     PWA 매니페스트
 house-illustration.png   3층 아지트 일러스트 (글자 없는 순수 그림)
 icon-*.png               앱 아이콘 (리본 곰돌이 · 192/512/maskable/180)
