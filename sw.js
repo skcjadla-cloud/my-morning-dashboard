@@ -4,7 +4,7 @@
  * - data.enc.json: 항상 네트워크에서 최신으로 (캐시 금지, no-store)
  *   → 아침마다 데이터를 새로 올리면 앱을 새로 열 때 바로 반영된다.
  */
-const SHELL_CACHE = 'am-shell-v4';
+const SHELL_CACHE = 'am-shell-v5';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -79,6 +79,13 @@ self.addEventListener('fetch', (event) => {
           headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
         }))
     );
+    return;
+  }
+
+  // 뉴스 페이지·데이터는 캐시하지 않고 항상 네트워크에서 받는다.
+  // (별도 공개 페이지가 앱 오프라인 껍데기 캐시를 덮어쓰지 않도록 한다.)
+  if (url.pathname.endsWith('/news.html') || url.pathname.endsWith('/news_data.json')) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
 
