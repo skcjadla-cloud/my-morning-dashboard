@@ -428,7 +428,7 @@
 
     const bookHtml = reads.length ? `
       <div class="book-block">
-        <p class="book-head">📚 아들 · 초4 추천 도서 <span>${reads.length}권</span></p>
+        <p class="book-head">📚 아들 · 예비 초5 추천 도서 <span>${reads.length}권</span></p>
         <ul class="book-list">
           ${reads.map((b) => `
             <li class="book">
