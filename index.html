@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>다이어리 오피스</title>
 <meta name="description" content="암호화된 개인 다이어리 오피스">
-<meta name="theme-color" content="#F4EFE0">
+<meta name="theme-color" content="#E6F5ED">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 
   <div class="lock-inner">
     <div class="lock-mascot">
-      <img src="icon-192.png?v=3" alt="" width="104" height="104">
+      <img src="icon-192.png?v=4" alt="" width="104" height="104">
     </div>
 
     <h1 class="lock-title">다이어리 오피스</h1>
@@ -59,7 +59,7 @@
 <section id="dashboard" class="screen dashboard" hidden aria-label="다이어리 오피스">
   <header class="office-head">
     <div class="office-avatar">
-      <img src="icon-192.png?v=3" alt="곰돌이" width="56" height="56">
+      <img src="icon-192.png?v=4" alt="곰돌이" width="56" height="56">
     </div>
     <div class="office-id">
       <h1 class="office-title" id="greeting">사과열개 님의 다이어리 오피스</h1>
@@ -96,9 +96,9 @@
   <!-- 3층 아지트 -->
   <section class="house-card" id="hero" aria-label="3층 아지트">
     <img class="house-art" src="house-illustration.png?v=3" alt="보라색 리본을 한 곰돌이가 사는 3층 나무집" width="900" height="1350">
-    <button class="floor-badge fb-3" type="button" data-target="sec-news">
-      <i class="badge-dot badge-dot--blue" aria-hidden="true"></i>
-      <span>3F 5시 뉴스 · <b id="fb3-value">–</b>건</span>
+    <button class="floor-badge fb-3" type="button" data-target="sec-exp">
+      <i class="badge-dot badge-dot--mint" aria-hidden="true"></i>
+      <span>3F 체험 · 도서 <b id="fb3-value">–</b>건</span>
     </button>
     <button class="floor-badge fb-2" type="button" data-target="sec-tasks">
       <i class="badge-dot badge-dot--peach" aria-hidden="true"></i>
@@ -114,13 +114,13 @@
 
   <main id="dash-body" class="dash-body">
 
-    <!-- 3F · 뉴스 (맨 위) -->
-    <section class="card" id="sec-news" aria-labelledby="h-news">
+    <!-- 3F · 체험 · 도서 (맨 위) -->
+    <section class="card" id="sec-exp" aria-labelledby="h-exp">
       <div class="card-head">
-        <h2 id="h-news"><span class="floor-tag floor-tag--blue">3F</span> 5시 뉴스 · 질문</h2>
-        <span class="chip" id="chip-news"></span>
+        <h2 id="h-exp"><span class="floor-tag floor-tag--mint">3F</span> 체험 일정 · 추천 도서</h2>
+        <span class="chip" id="chip-exp"></span>
       </div>
-      <div class="card-body" id="slot-news"></div>
+      <div class="card-body" id="slot-exp"></div>
     </section>
 
     <!-- 창가 · 날씨 -->
@@ -135,7 +135,7 @@
     <!-- 1F · 일정 -->
     <section class="card" id="sec-events" aria-labelledby="h-events">
       <div class="card-head">
-        <h2 id="h-events"><span class="floor-tag floor-tag--lav">1F</span> 다가오는 일정</h2>
+        <h2 id="h-events"><span class="floor-tag floor-tag--teal">1F</span> 다가오는 일정</h2>
         <span class="chip" id="chip-events"></span>
       </div>
       <div class="card-body" id="slot-events"></div>
@@ -159,6 +159,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

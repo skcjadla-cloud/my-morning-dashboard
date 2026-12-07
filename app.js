@@ -37,11 +37,11 @@
     slotWeather: document.getElementById('slot-weather'),
     slotEvents: document.getElementById('slot-events'),
     slotTasks: document.getElementById('slot-tasks'),
-    slotNews: document.getElementById('slot-news'),
+    slotExp: document.getElementById('slot-exp'),
     chipWeather: document.getElementById('chip-weather'),
     chipEvents: document.getElementById('chip-events'),
     chipTasks: document.getElementById('chip-tasks'),
-    chipNews: document.getElementById('chip-news')
+    chipExp: document.getElementById('chip-exp')
   };
 
   const state = {
@@ -238,7 +238,7 @@
     state.pin = '';
     state.busy = false;
     state.locked = true;
-    [el.slotWeather, el.slotEvents, el.slotTasks, el.slotNews].forEach((n) => { n.innerHTML = ''; });
+    [el.slotWeather, el.slotEvents, el.slotTasks, el.slotExp].forEach((n) => { n.innerHTML = ''; });
     el.statEvents.textContent = '–';
     el.statTasks.textContent = '–';
     el.statWeather.textContent = '–';
@@ -375,37 +375,71 @@
     return rows;
   }
 
-  /* 4. 뉴스 */
-  function renderNews(news) {
-    if (!news || !news.latest) {
-      setChip(el.chipNews, '');
-      return '<p class="empty">뉴스가 아직 없어요</p>';
+  /* 4. 체험 · 도서 */
+  function renderExperiences(experiences, books) {
+    const trips = Array.isArray(experiences) ? experiences : [];
+    const reads = Array.isArray(books) ? books : [];
+    const total = trips.length + reads.length;
+
+    if (!total) {
+      setChip(el.chipExp, '');
+      return '<p class="empty">등록된 체험 일정이 없어요</p>';
     }
-    const latest = news.latest;
-    const past = Array.isArray(news.previous) ? news.previous : [];
-    const pastRows = past.map((p) => `
-      <li>
-        <a href="${esc(p.link || '#')}" target="_blank" rel="noopener noreferrer">
-          <span class="past-date">${esc(p.date_label || '')}</span>
-          <span class="past-text">${esc(p.title || '')}</span>
-        </a>
-      </li>`).join('');
+    setChip(el.chipExp, `체험 ${trips.length} · 도서 ${reads.length}`);
 
-    setChip(el.chipNews, '대화 주제');
+    const groups = [];
+    const seen = {};
+    trips.forEach((item) => {
+      const key = `${item.child || ''}|${item.field || ''}`;
+      if (!Object.prototype.hasOwnProperty.call(seen, key)) {
+        seen[key] = groups.length;
+        groups.push({ child: item.child, field: item.field, items: [] });
+      }
+      groups[seen[key]].items.push(item);
+    });
 
-    return `
-      <div class="news-latest">
-        <div class="news-date">${esc(latest.date_label || '')}<span class="new">최신</span></div>
-        <p class="news-title">${esc(latest.title || '')}</p>
-        ${latest.summary ? `<p class="news-summary">${esc(latest.summary)}</p>` : ''}
-        ${latest.link ? `<a class="news-src" href="${esc(latest.link)}" target="_blank" rel="noopener noreferrer">기사 보기 ↗</a>` : ''}
-        ${latest.question ? `
-          <div class="question">
-            <span class="question-label">오늘의 질문</span>
-            <p>${esc(latest.question)}</p>
-          </div>` : ''}
-      </div>
-      ${pastRows ? `<p class="past-title">지난 기록</p><ul class="past-list">${pastRows}</ul>` : ''}`;
+    const groupHtml = groups.map((g) => {
+      const tone = `${g.field || ''}${g.child || ''}`.match(/AI|인공지능|로봇/) ? 'teal' : 'mint';
+      const rows = g.items.map((it) => {
+        const links = Array.isArray(it.links) ? it.links : (it.link ? [it.link] : []);
+        const linkHtml = links
+          .filter((l) => l && l.url)
+          .map((l) => {
+            const url = String(l.url);
+            const isTel = url.indexOf('tel:') === 0;
+            return `<a class="exp-link" href="${esc(url)}"${isTel ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(l.label || '열기')} ↗</a>`;
+          })
+          .join('');
+        return `
+          <article class="exp">
+            <p class="exp-title">${esc(it.title || '')}</p>
+            ${it.when ? `<p class="exp-when">${esc(it.when)}</p>` : ''}
+            ${it.detail ? `<p class="exp-detail">${esc(it.detail)}</p>` : ''}
+            ${it.alert ? `<p class="exp-alert">⏰ ${esc(it.alert)}</p>` : ''}
+            ${linkHtml}
+          </article>`;
+      }).join('');
+      return `
+        <div class="exp-group exp-group--${tone}">
+          <p class="exp-head"><span class="who">${esc(g.child || '아이')}</span><span class="field">${esc(g.field || '')}</span></p>
+          ${rows}
+        </div>`;
+    }).join('');
+
+    const bookHtml = reads.length ? `
+      <div class="book-block">
+        <p class="book-head">📚 아들 · 초4 추천 도서 <span>${reads.length}권</span></p>
+        <ul class="book-list">
+          ${reads.map((b) => `
+            <li class="book">
+              <p class="book-title">${esc(b.title || '')}</p>
+              ${b.meta ? `<p class="book-meta">${esc(b.meta)}</p>` : ''}
+              ${b.why ? `<p class="book-why">${esc(b.why)}</p>` : ''}
+            </li>`).join('')}
+        </ul>
+      </div>` : '';
+
+    return `${groupHtml}${bookHtml}`;
   }
 
   /* 아지트 층별 배지 + 요약 3칸 */
@@ -413,14 +447,12 @@
     const d = state.data || {};
     const events = Array.isArray(d.events) ? d.events : [];
     const tasks = Array.isArray(d.checklist) ? d.checklist : [];
-    const news = d.news || {};
-    const latest = news.latest || null;
-    const past = Array.isArray(news.previous) ? news.previous : [];
-    const newsCount = (latest ? 1 : 0) + past.length;
+    const experiences = Array.isArray(d.experiences) ? d.experiences : [];
+    const books = Array.isArray(d.books) ? d.books : [];
 
     el.fb1.textContent = String(events.length);
     el.fb2.textContent = String(tasks.length);
-    el.fb3.textContent = String(newsCount);
+    el.fb3.textContent = String(experiences.length + books.length);
 
     const next = events[0];
     el.statEvents.textContent = String(events.length);
@@ -452,7 +484,7 @@
     el.slotWeather.innerHTML = renderWeather(d.weather);
     el.slotEvents.innerHTML = renderEvents(d.events);
     el.slotTasks.innerHTML = renderChecklist(d.checklist);
-    el.slotNews.innerHTML = renderNews(d.news);
+    el.slotExp.innerHTML = renderExperiences(d.experiences, d.books);
     renderSummary();
   }
 

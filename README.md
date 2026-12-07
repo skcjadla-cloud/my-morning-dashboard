@@ -5,8 +5,8 @@
 
 - 잠금 화면: 숫자 키패드 + 입력 점 4개
 - 복호화: Web Crypto — PBKDF2-SHA256(200,000회) → AES-256-GCM
-- 화면: 크림 톤 배경 + 곰돌이 아바타 헤더, 요약 3칸, 3층 아지트 일러스트(층별 배지 → 해당 섹션 이동)
-- 섹션(위에서부터): 3F 5시 뉴스·질문 / 오늘의 날씨·대기질 / 1F 다가오는 일정 / 2F 남은 할 일
+- 화면: 세이지 민트 톤 배경 + 곰돌이 아바타 헤더, 요약 3칸, 3층 아지트 일러스트(층별 배지 → 해당 섹션 이동)
+- 섹션(위에서부터): 3F 체험 일정·추천 도서 / 오늘의 날씨·대기질 / 1F 다가오는 일정 / 2F 남은 할 일
 - 상단 버튼: 새로고침(`data.enc.json` 을 `cache: 'no-store'` 로 재조회), 잠금
 
 ## 구조
@@ -15,7 +15,7 @@
 index.html               잠금 화면 + 대시보드 껍데기
 styles.css               크림·라벤더 모바일 테마
 app.js                   PBKDF2 유도 · AES-GCM 복호화 · 렌더링
-sw.js                    서비스 워커 (am-shell-v4 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
+sw.js                    서비스 워커 (am-shell-v6 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
 manifest.webmanifest     PWA 매니페스트
 house-illustration.png   3층 아지트 일러스트 (글자 없는 순수 그림)
 icon-*.png               앱 아이콘 (리본 곰돌이 · 192/512/maskable/180)
@@ -57,11 +57,14 @@ PIN 은 코드에 저장하지 않는다. 인자로 주지 않으면 실행 중�
     { "level": "urgent | soon | watch | deadline", "badge": "", "when": "",
       "title": "", "detail": "", "link": { "label": "", "url": "" } }
   ],
-  "news": {
-    "latest": { "date": "YYYY-MM-DD", "date_label": "", "title": "", "summary": "",
-                "link": "", "question": "" },
-    "previous": [ { "date": "YYYY-MM-DD", "date_label": "", "title": "", "link": "" } ]
-  }
+  "experiences": [
+    { "child": "딸 | 아들", "field": "생명과학 | AI", "title": "", "when": "", "detail": "",
+      "alert": "",
+      "links": [ { "label": "", "url": "" } ] }
+  ],
+  "books": [
+    { "title": "", "meta": "지은이·출판사·연도", "why": "한 줄 소개" }
+  ]
 }
 ```
 
