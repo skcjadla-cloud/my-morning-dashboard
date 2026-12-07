@@ -274,6 +274,7 @@ a{color:inherit}
 }
 .searchbox input::placeholder{color:#B0A28C;font-weight:600}
 .searchbox input:focus{border-color:#B9A3E4;box-shadow:0 0 0 4px rgba(139,114,198,.14)}
+.searchbox input::-webkit-search-cancel-button,.searchbox input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .search-clear{
   position:absolute;right:6px;top:50%;transform:translateY(-50%);
   width:28px;height:28px;border-radius:50%;border:0;background:transparent;
@@ -547,7 +548,6 @@ a{color:inherit}
       </div>
       <div class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-        <label class="skip" for="search">뉴스 검색</label>
         <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="제목·질문으로 찾아보기" aria-label="뉴스 검색">
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
