@@ -300,10 +300,10 @@ img { max-width: 100%; }
 }
 .lock-mini:active { color: var(--accent-deep); }
 
-/* ── 요약 3칸 ─────────────────────────────────────────────── */
+/* ── 요약 2칸 ─────────────────────────────────────────────── */
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin-top: 15px;
 }
@@ -479,82 +479,6 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 .chip.is-empty { visibility: hidden; }
-
-/* ── 날씨 ───────────────────────────────────────────────── */
-.weather-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.weather-temp {
-  flex: none;
-  font-size: 42px;
-  font-weight: 800;
-  line-height: 1.1;
-  margin-top: -4px;
-  letter-spacing: -0.05em;
-  color: var(--accent-deep);
-}
-.weather-temp span { font-size: 22px; font-weight: 700; margin-left: 1px; color: var(--accent); }
-
-.weather-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-items: flex-start; }
-.weather-side b { font-size: 14px; font-weight: 700; color: var(--text); }
-.weather-side span { font-size: 12.5px; color: var(--text-2); }
-.weather-side .place { font-size: 11.5px; color: var(--muted); }
-
-.weather-note {
-  margin: 13px 0 0;
-  padding: 9px 12px;
-  border-radius: 13px;
-  background: #eef9f4;
-  border: 1px solid #d5ebe0;
-  font-size: 12.5px;
-  color: #35685a;
-  font-weight: 500;
-}
-
-.air-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.air-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.air-card .a-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-.air-card .a-value { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
-.air-card .a-value i { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
-.air-card .a-grade { font-size: 11px; font-weight: 700; }
-
-.grade-good { color: #3f9c78; }
-.grade-normal { color: #c79a34; }
-.grade-bad { color: var(--peach); }
-.grade-verybad { color: var(--red); }
-
-.air-card.grade-good-bg { background: var(--mint-soft); border-color: #d0ebdc; }
-.air-card.grade-normal-bg { background: var(--butter-soft); border-color: #f1e3c2; }
-.air-card.grade-bad-bg { background: var(--peach-soft); border-color: #fadfca; }
-.air-card.grade-verybad-bg { background: var(--red-soft); border-color: #f7d6d8; }
-
-.source {
-  margin: 12px 0 0;
-  font-size: 10.5px;
-  color: var(--muted);
-}
-.source a {
-  color: var(--accent-deep);
-  text-decoration: none;
-  border-bottom: 1px dotted #bfe0d1;
-}
 
 /* ── 일정 ───────────────────────────────────────────────── */
 .event-list { display: flex; flex-direction: column; gap: 6px; }

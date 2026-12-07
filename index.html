@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -74,7 +74,7 @@
     </div>
   </header>
 
-  <!-- 오늘 요약 3칸 -->
+  <!-- 오늘 요약 2칸 -->
   <div class="stat-row">
     <button class="stat-card" type="button" data-target="sec-events">
       <span class="stat-label">다가오는 일정</span>
@@ -85,11 +85,6 @@
       <span class="stat-label">남은 할 일</span>
       <span class="stat-value" id="stat-tasks">–</span>
       <span class="stat-foot" id="stat-tasks-foot"></span>
-    </button>
-    <button class="stat-card" type="button" data-target="sec-weather">
-      <span class="stat-label" id="stat-weather-label">대치동 기온</span>
-      <span class="stat-value" id="stat-weather">–</span>
-      <span class="stat-foot" id="stat-weather-foot"></span>
     </button>
   </div>
 
@@ -123,15 +118,6 @@
       <div class="card-body" id="slot-exp"></div>
     </section>
 
-    <!-- 창가 · 날씨 -->
-    <section class="card" id="sec-weather" aria-labelledby="h-weather">
-      <div class="card-head">
-        <h2 id="h-weather"><span aria-hidden="true">🌤</span> 오늘의 날씨 · 대기질</h2>
-        <span class="chip" id="chip-weather"></span>
-      </div>
-      <div class="card-body" id="slot-weather"></div>
-    </section>
-
     <!-- 1F · 일정 -->
     <section class="card" id="sec-events" aria-labelledby="h-events">
       <div class="card-head">
@@ -159,6 +145,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

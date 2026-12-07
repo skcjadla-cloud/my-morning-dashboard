@@ -28,17 +28,12 @@
     statEventsFoot: document.getElementById('stat-events-foot'),
     statTasks: document.getElementById('stat-tasks'),
     statTasksFoot: document.getElementById('stat-tasks-foot'),
-    statWeather: document.getElementById('stat-weather'),
-    statWeatherFoot: document.getElementById('stat-weather-foot'),
-    statWeatherLabel: document.getElementById('stat-weather-label'),
     fb1: document.getElementById('fb1-value'),
     fb2: document.getElementById('fb2-value'),
     fb3: document.getElementById('fb3-value'),
-    slotWeather: document.getElementById('slot-weather'),
     slotEvents: document.getElementById('slot-events'),
     slotTasks: document.getElementById('slot-tasks'),
     slotExp: document.getElementById('slot-exp'),
-    chipWeather: document.getElementById('chip-weather'),
     chipEvents: document.getElementById('chip-events'),
     chipTasks: document.getElementById('chip-tasks'),
     chipExp: document.getElementById('chip-exp')
@@ -238,13 +233,11 @@
     state.pin = '';
     state.busy = false;
     state.locked = true;
-    [el.slotWeather, el.slotEvents, el.slotTasks, el.slotExp].forEach((n) => { n.innerHTML = ''; });
+    [el.slotEvents, el.slotTasks, el.slotExp].forEach((n) => { n.innerHTML = ''; });
     el.statEvents.textContent = '–';
     el.statTasks.textContent = '–';
-    el.statWeather.textContent = '–';
     el.statEventsFoot.textContent = '';
     el.statTasksFoot.textContent = '';
-    el.statWeatherFoot.textContent = '';
     el.dash.hidden = true;
     el.lock.hidden = false;
     paintDots();
@@ -253,18 +246,6 @@
   }
 
   /* ── 렌더링 ───────────────────────────────────────────── */
-  function gradeKey(grade) {
-    const g = String(grade || '');
-    if (g.indexOf('매우') === 0) return 'verybad';
-    if (g.indexOf('좋음') === 0) return 'good';
-    if (g.indexOf('보통') === 0) return 'normal';
-    if (g.indexOf('나쁨') >= 0) return 'bad';
-    return 'normal';
-  }
-
-  function gradeClass(grade) { return `grade-${gradeKey(grade)}`; }
-  function gradeCardClass(grade) { return `grade-${gradeKey(grade)}-bg`; }
-
   function setChip(node, text) {
     if (!node) return;
     if (text) { node.textContent = text; node.classList.remove('is-empty'); }
@@ -276,53 +257,7 @@
     el.stamp.textContent = d.generated_at_label ? `데이터 기준 ${d.generated_at_label}` : '';
   }
 
-  /* 1. 날씨 */
-  function renderWeather(w) {
-    if (!w) {
-      setChip(el.chipWeather, '');
-      return '<p class="empty">날씨 정보가 없어요</p>';
-    }
-    const now = w.now || {};
-    const air = w.air || {};
-    const airCards = [];
-    if (air.pm10 != null) {
-      airCards.push(`
-        <div class="air-card ${gradeCardClass(air.pm10_grade)}">
-          <span class="a-label">미세먼지 PM10</span>
-          <span class="a-value ${gradeClass(air.pm10_grade)}">${esc(air.pm10)}<i>㎍/㎥</i></span>
-          <span class="a-grade ${gradeClass(air.pm10_grade)}">${esc(air.pm10_grade)}</span>
-        </div>`);
-    }
-    if (air.pm25 != null) {
-      airCards.push(`
-        <div class="air-card ${gradeCardClass(air.pm25_grade)}">
-          <span class="a-label">초미세먼지 PM2.5</span>
-          <span class="a-value ${gradeClass(air.pm25_grade)}">${esc(air.pm25)}<i>㎍/㎥</i></span>
-          <span class="a-grade ${gradeClass(air.pm25_grade)}">${esc(air.pm25_grade)}</span>
-        </div>`);
-    }
-
-    const src = (Array.isArray(w.sources) && w.sources.length)
-      ? w.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')
-      : esc(w.source || '');
-
-    setChip(el.chipWeather, w.place || '');
-
-    return `
-      <div class="weather-top">
-        <div class="weather-temp">${esc(now.temp != null ? now.temp : '–')}<span>℃</span></div>
-        <div class="weather-side">
-          <b>${esc(now.sky || '')} · 체감 ${esc(now.feels != null ? now.feels : '–')}℃</b>
-          <span>낮 최고 ${esc(w.high != null ? w.high : '–')}℃${w.low != null ? ` · 밤 최저 ${esc(w.low)}℃` : ''}</span>
-          <span class="place">${air.district ? `${esc(air.district)} · ` : ''}${esc(w.place || '')}</span>
-        </div>
-      </div>
-      ${w.note ? `<p class="weather-note">${esc(w.note)}</p>` : ''}
-      ${airCards.length ? `<div class="air-grid">${airCards.join('')}</div>` : ''}
-      ${src ? `<p class="source">출처 · ${src}</p>` : ''}`;
-  }
-
-  /* 2. 일정 */
+  /* 1. 일정 */
   function renderEvents(events) {
     if (!Array.isArray(events) || !events.length) {
       setChip(el.chipEvents, '');
@@ -347,7 +282,7 @@
     return `<div class="event-list">${rows}</div>`;
   }
 
-  /* 3. 할 일 */
+  /* 2. 할 일 */
   function renderChecklist(items) {
     if (!Array.isArray(items) || !items.length) {
       setChip(el.chipTasks, '');
@@ -375,7 +310,7 @@
     return rows;
   }
 
-  /* 4. 체험 · 도서 */
+  /* 3. 체험 · 도서 */
   function renderExperiences(experiences, books) {
     const trips = Array.isArray(experiences) ? experiences : [];
     const reads = Array.isArray(books) ? books : [];
@@ -465,23 +400,11 @@
     el.statTasksFoot.textContent = urgentCount
       ? `긴급 ${urgentCount}건`
       : (tasks.length ? '마감 순서대로' : '챙길 일이 없어요');
-
-    const w = d.weather || null;
-    if (w && w.now && w.now.temp != null) {
-      el.statWeather.innerHTML = `${esc(w.now.temp)}<small>℃</small>`;
-      el.statWeatherLabel.textContent = `${w.place || '오늘'} 기온`;
-      el.statWeatherFoot.textContent = [w.now.sky, w.now.feels != null ? `체감 ${w.now.feels}℃` : ''].filter(Boolean).join(' · ');
-    } else {
-      el.statWeather.textContent = '–';
-      el.statWeatherLabel.textContent = '오늘 기온';
-      el.statWeatherFoot.textContent = '';
-    }
   }
 
   function render() {
     const d = state.data || {};
     renderStamp();
-    el.slotWeather.innerHTML = renderWeather(d.weather);
     el.slotEvents.innerHTML = renderEvents(d.events);
     el.slotTasks.innerHTML = renderChecklist(d.checklist);
     el.slotExp.innerHTML = renderExperiences(d.experiences, d.books);
