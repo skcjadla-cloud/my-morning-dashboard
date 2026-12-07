@@ -21,7 +21,7 @@ const SHELL_FILES = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_FILES).catch(() => undefined))
+      .then((cache) => Promise.all(SHELL_FILES.map((f) => cache.add(f).catch(() => undefined))))
       .then(() => self.skipWaiting())
   );
 });
