@@ -52,6 +52,8 @@ body{
   font-size:16px;
   line-height:1.6;
   letter-spacing:-.012em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
   background:
     radial-gradient(70% 36% at 92% -6%, #F4EBFC 0%, rgba(244,235,252,0) 60%),
@@ -440,7 +442,7 @@ a{color:inherit}
 @media (max-width:520px){
   body{font-size:15.5px}
   .brand-text small{display:none}
-  .topbar-right .pill--lav{display:none}
+  .topbar-right > .pill:not(.pill--lav){display:none}
   .hero-card{border-radius:24px}
   .hero-q{border-radius:18px}
   .hero-actions .btn{flex:1 1 auto}
@@ -815,7 +817,11 @@ a{color:inherit}
 
     var total = state.items.length;
     var done = state.items.filter(function(it){ return isTalked(it.date); }).length;
-    el.progressText.textContent = total ? (total + "편 중 " + done + "편 함께 봤어요") : "–";
+    el.progressText.textContent = total
+      ? (window.matchMedia("(max-width:520px)").matches
+          ? done + "/" + total + "편 함께 봄"
+          : total + "편 중 " + done + "편 함께 봤어요")
+      : "–";
     el.progressBar.style.width = total ? Math.round(done / total * 100) + "%" : "0%";
     el.clearTalked.hidden = done === 0;
   }
