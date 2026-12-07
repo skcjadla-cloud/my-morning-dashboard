@@ -4,7 +4,7 @@
  * - data.enc.json: 항상 네트워크에서 최신으로 (캐시 금지, no-store)
  *   → 아침마다 데이터를 새로 올리면 앱을 새로 열 때 바로 반영된다.
  */
-const SHELL_CACHE = 'am-shell-v7';
+const SHELL_CACHE = 'am-shell-v8';
 const SHELL_FILES = [
   './',
   './index.html',

@@ -310,17 +310,15 @@
     return rows;
   }
 
-  /* 3. 체험 · 도서 */
-  function renderExperiences(experiences, books) {
+  /* 3. 체험 일정 */
+  function renderExperiences(experiences) {
     const trips = Array.isArray(experiences) ? experiences : [];
-    const reads = Array.isArray(books) ? books : [];
-    const total = trips.length + reads.length;
 
-    if (!total) {
+    if (!trips.length) {
       setChip(el.chipExp, '');
       return '<p class="empty">등록된 체험 일정이 없어요</p>';
     }
-    setChip(el.chipExp, `체험 ${trips.length} · 도서 ${reads.length}`);
+    setChip(el.chipExp, `${trips.length}건`);
 
     const groups = [];
     const seen = {};
@@ -361,33 +359,19 @@
         </div>`;
     }).join('');
 
-    const bookHtml = reads.length ? `
-      <div class="book-block">
-        <p class="book-head">📚 아들 · 예비 초5 추천 도서 <span>${reads.length}권</span></p>
-        <ul class="book-list">
-          ${reads.map((b) => `
-            <li class="book">
-              <p class="book-title">${esc(b.title || '')}</p>
-              ${b.meta ? `<p class="book-meta">${esc(b.meta)}</p>` : ''}
-              ${b.why ? `<p class="book-why">${esc(b.why)}</p>` : ''}
-            </li>`).join('')}
-        </ul>
-      </div>` : '';
-
-    return `${groupHtml}${bookHtml}`;
+    return groupHtml;
   }
 
-  /* 아지트 층별 배지 + 요약 3칸 */
+  /* 아지트 층별 배지 + 요약 카드 */
   function renderSummary() {
     const d = state.data || {};
     const events = Array.isArray(d.events) ? d.events : [];
     const tasks = Array.isArray(d.checklist) ? d.checklist : [];
     const experiences = Array.isArray(d.experiences) ? d.experiences : [];
-    const books = Array.isArray(d.books) ? d.books : [];
 
     el.fb1.textContent = String(events.length);
     el.fb2.textContent = String(tasks.length);
-    el.fb3.textContent = String(experiences.length + books.length);
+    el.fb3.textContent = String(experiences.length);
 
     const next = events[0];
     el.statEvents.textContent = String(events.length);
@@ -407,7 +391,7 @@
     renderStamp();
     el.slotEvents.innerHTML = renderEvents(d.events);
     el.slotTasks.innerHTML = renderChecklist(d.checklist);
-    el.slotExp.innerHTML = renderExperiences(d.experiences, d.books);
+    el.slotExp.innerHTML = renderExperiences(d.experiences);
     renderSummary();
   }
 
