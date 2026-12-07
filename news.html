@@ -122,13 +122,25 @@ a{color:inherit}
 .hero-note{font-size:12px;color:var(--muted);margin:0}
 
 .hero-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
-@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:22px}}
 
 .hero-card{
-  position:relative;background:linear-gradient(178deg,#FFFDF7 0%,#FFFAF0 100%);
-  border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,38px);
+  position:relative;display:grid;grid-template-columns:1fr;gap:18px;
+  background:linear-gradient(178deg,#FFFDF7 0%,#FFFAF0 100%);
+  border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.2vw,36px);
   box-shadow:var(--shadow);
   overflow:hidden;
+}
+.hero-main{min-width:0}
+@media (min-width:900px){
+  .hero-card{
+    grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:"main q" "actions q";
+    column-gap:clamp(22px,2.8vw,34px);row-gap:0;
+  }
+  .hero-main{grid-area:main}
+  .hero-q{grid-area:q;align-self:stretch}
+  .hero-actions{grid-area:actions;align-self:end;margin-top:20px}
 }
 .hero-card::before{
   content:"";position:absolute;left:clamp(26px,4vw,46px);top:-11px;
@@ -138,16 +150,10 @@ a{color:inherit}
   clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);
   opacity:.9;
 }
-.hero-illu{
-  position:absolute;right:-10px;bottom:-14px;width:150px;height:150px;
-  opacity:.5;pointer-events:none;
-}
-@media (max-width:640px){.hero-illu{width:112px;height:112px;right:-16px;bottom:-10px;opacity:.4}}
-
 .hero-card h1{
-  margin:2px 0 14px;
-  font-size:clamp(1.62rem,3.5vw,2.5rem);
-  line-height:1.34;font-weight:850;letter-spacing:-.035em;
+  margin:0 0 14px;
+  font-size:clamp(1.56rem,2.9vw,2.14rem);
+  line-height:1.38;font-weight:800;letter-spacing:-.035em;
   text-wrap:balance;
 }
 .hero-summary{
@@ -169,7 +175,7 @@ a{color:inherit}
 .meta-source{font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .meta-dot{width:3px;height:3px;border-radius:50%;background:#CFC0A6}
 
-.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:2px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   padding:11px 17px;border-radius:14px;border:1px solid var(--line-2);
@@ -193,18 +199,18 @@ a{color:inherit}
 .btn--quiet{background:transparent;border-color:transparent;color:var(--ink-2);padding:11px 8px}
 .btn--quiet:hover{background:rgba(255,255,255,.6);border-color:var(--line)}
 
-/* 질문 카드 */
-.question-card{
-  position:relative;display:flex;flex-direction:column;
+/* 질문 패널 */
+.hero-q{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
   background:
-    radial-gradient(120% 100% at 100% 0%, #FBF1E4 0%, rgba(251,241,228,0) 55%),
-    linear-gradient(170deg,#F4EDFC 0%,#FBF5EA 100%);
-  border:1px solid var(--lav-line);border-radius:28px;
-  padding:clamp(22px,3vw,30px);box-shadow:var(--shadow);
+    radial-gradient(110% 90% at 100% 0%, #FBEFE0 0%, rgba(251,239,224,0) 58%),
+    linear-gradient(170deg,#F5EEFC 0%,#FCF6EC 100%);
+  border:1px solid var(--lav-line);border-radius:20px;
+  padding:clamp(18px,2.2vw,24px);
 }
-.question-card::after{
-  content:"“";position:absolute;right:18px;top:-6px;
-  font-size:118px;line-height:1;color:rgba(139,114,198,.13);
+.hero-q::after{
+  content:"“";position:absolute;right:12px;top:-14px;
+  font-size:104px;line-height:1;color:rgba(139,114,198,.14);
   font-family:Georgia,"Times New Roman",serif;pointer-events:none;
 }
 .q-head{
@@ -222,6 +228,8 @@ a{color:inherit}
   border-top:1px dashed rgba(139,114,198,.28);
 }
 .q-foot small{font-size:11.5px;color:#8C7FA0;font-weight:650}
+@media (max-width:899px){.hero-q{margin-top:2px}}
+@media (min-width:900px){.q-foot{margin-top:18px}}
 .q-copy{
   display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);
   border:1px solid rgba(139,114,198,.3);color:#5D4596;border-radius:999px;
@@ -229,8 +237,6 @@ a{color:inherit}
 }
 .q-copy:hover{background:#fff}
 .q-copy .ico{width:14px;height:14px}
-@media (min-width:900px){.question-card{margin-top:0}}
-@media (max-width:899px){.hero-card{padding-top:30px}}
 
 /* ── 아카이브 ────────────────────────────────────────────── */
 .archive{padding:clamp(10px,2vw,18px) 0 clamp(40px,6vw,70px)}
@@ -345,10 +351,10 @@ a{color:inherit}
   padding:12px 13px;font-weight:600;
 }
 .ncard .more{
-  margin-left:auto;background:none;border:0;padding:3px 2px;cursor:pointer;
-  font-size:11.5px;font-weight:750;color:var(--muted);
+  align-self:flex-end;margin-top:5px;background:none;border:0;padding:2px 1px;cursor:pointer;
+  font-size:11.5px;font-weight:750;color:#A0917B;
 }
-.ncard .more:hover{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.ncard .more:hover{color:#6F56AC;text-decoration:underline;text-underline-offset:3px}
 
 .ncard-foot{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -432,7 +438,7 @@ a{color:inherit}
   .brand-text small{display:none}
   .topbar-right .pill--lav{display:none}
   .hero-card{border-radius:24px}
-  .question-card{border-radius:24px}
+  .hero-q{border-radius:18px}
   .hero-actions .btn{flex:1 1 auto}
   .searchbox{flex:1 1 100%}
   .result-line{font-size:11.5px}
@@ -440,7 +446,7 @@ a{color:inherit}
 @media print{
   .topbar,.filters,.searchbox,.totop,.toast,.hero-actions,.mini-talked,.q-copy,.result-line .clear-talked{display:none !important}
   body{background:#fff}
-  .ncard,.hero-card,.question-card{box-shadow:none;break-inside:avoid}
+  .ncard,.hero-card,.hero-q{box-shadow:none;break-inside:avoid}
   .grid{grid-template-columns:1fr 1fr}
 }
 </style>
@@ -491,9 +497,28 @@ a{color:inherit}
 
     <div class="hero-grid">
       <article class="hero-card">
-        <h1 id="latest-title">뉴스를 불러오고 있어요</h1>
-        <p class="hero-summary" id="heroSummary">잠시만 기다려 주세요.</p>
-        <div class="hero-meta" id="heroMeta"></div>
+        <div class="hero-main">
+          <h1 id="latest-title">뉴스를 불러오고 있어요</h1>
+          <p class="hero-summary" id="heroSummary">잠시만 기다려 주세요.</p>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+
+        <aside class="hero-q" aria-labelledby="hero-q-head">
+          <p class="q-head" id="hero-q-head">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 5C6 6.2 4.2 9 4.2 12.4V19h6.2v-6.6H7.1c0-2.6 1.2-4.2 3.4-4.8L9.4 5Zm10 0c-3.4 1.2-5.2 4-5.2 7.4V19h6.2v-6.6h-3.3c0-2.6 1.2-4.2 3.4-4.8L19.4 5Z"/></svg>
+            함께 이야기해 볼 질문
+          </p>
+          <p class="q-text" id="heroQuestion">질문을 불러오고 있어요.</p>
+          <p class="q-hint">정답은 없어요. 서로의 생각을 들어 보세요.</p>
+          <div class="q-foot">
+            <small>저녁 식탁에서 한 접시</small>
+            <button class="q-copy" id="heroCopy" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
+              질문 복사
+            </button>
+          </div>
+        </aside>
+
         <div class="hero-actions">
           <a class="btn btn--primary" id="heroSource" href="#" target="_blank" rel="noopener noreferrer">
             원문 기사 보기
@@ -504,30 +529,7 @@ a{color:inherit}
             <span>우리 이야기했어요</span>
           </button>
         </div>
-        <svg class="hero-illu" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="50" fill="#FFF9EC" stroke="#EBDCC2" stroke-width="2.5"/>
-          <circle cx="60" cy="60" r="41" fill="none" stroke="#F4E7D1" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
-          <line x1="60" y1="60" x2="60" y2="32" stroke="#6B5F51" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="60" y1="60" x2="76" y2="74" stroke="#DE8752" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="60" cy="60" r="4.6" fill="#8B72C6"/>
-        </svg>
       </article>
-
-      <aside class="question-card" aria-labelledby="hero-q-head">
-        <p class="q-head" id="hero-q-head">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 5C6 6.2 4.2 9 4.2 12.4V19h6.2v-6.6H7.1c0-2.6 1.2-4.2 3.4-4.8L9.4 5Zm10 0c-3.4 1.2-5.2 4-5.2 7.4V19h6.2v-6.6h-3.3c0-2.6 1.2-4.2 3.4-4.8L19.4 5Z"/></svg>
-          함께 이야기해 볼 질문
-        </p>
-        <p class="q-text" id="heroQuestion">질문을 불러오고 있어요.</p>
-        <p class="q-hint">정답은 없어요. 서로의 생각을 들어 보세요.</p>
-        <div class="q-foot">
-          <small>저녁 식탁에서 한 접시</small>
-          <button class="q-copy" id="heroCopy" type="button">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
-            질문 복사
-          </button>
-        </div>
-      </aside>
     </div>
   </section>
 
