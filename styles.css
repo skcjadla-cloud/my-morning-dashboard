@@ -1,7 +1,7 @@
 /* ── 다이어리 오피스 · 곰돌이 3층 아지트 · 민트 테마 ───────────── */
 :root {
-  --bg: #edf6f1;
-  --bg-warm: #f4fbf7;
+  --bg: #e8f5ee;
+  --bg-warm: #f1faf5;
   --card: #fcfffd;
   --surface: #f3faf6;
   --line: #dcece3;
@@ -42,9 +42,9 @@ html { scroll-behavior: smooth; }
 
 body {
   background:
-    radial-gradient(85% 42% at 92% -4%, #d9f1e6 0%, rgba(217, 241, 230, 0) 62%),
-    radial-gradient(80% 40% at -10% 4%, #e9f8f1 0%, rgba(233, 248, 241, 0) 60%),
-    linear-gradient(180deg, #f1faf5 0%, var(--bg) 40%, #eaf5ef 100%) !important;
+    radial-gradient(85% 42% at 92% -4%, #d2eddf 0%, rgba(210, 237, 223, 0) 62%),
+    radial-gradient(80% 40% at -10% 4%, #e6f7ee 0%, rgba(230, 247, 238, 0) 60%),
+    linear-gradient(180deg, #eefaf4 0%, var(--bg) 40%, #e2f1e9 100%) !important;
   background-attachment: fixed;
   color: var(--text);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
@@ -69,8 +69,8 @@ img { max-width: 100%; }
   justify-content: center;
   padding: calc(var(--safe-t) + 26px) 24px calc(var(--safe-b) + 26px);
   background:
-    radial-gradient(70% 42% at 50% 0%, #dff3e9 0%, rgba(223, 243, 233, 0) 70%),
-    linear-gradient(180deg, #f2fbf7 0%, #eaf6f0 55%, #eff9f4 100%);
+    radial-gradient(70% 42% at 50% 0%, #d8f0e4 0%, rgba(216, 240, 228, 0) 70%),
+    linear-gradient(180deg, #eaf8f1 0%, #e3f3ea 55%, #e9f7f0 100%);
 }
 
 .lock-glow {
@@ -316,7 +316,7 @@ img { max-width: 100%; }
   padding: 11px 6px 10px;
   border-radius: 18px;
   border: 1px solid rgba(214, 234, 223, 0.95);
-  background: linear-gradient(180deg, #ffffff 0%, #f1faf5 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #eef9f3 100%);
   box-shadow: var(--shadow-soft);
   cursor: pointer;
   text-align: center;
@@ -361,7 +361,7 @@ img { max-width: 100%; }
   margin-top: 14px;
   border-radius: 26px;
   overflow: hidden;
-  background: #e7f1ea;
+  background: #dfeee6;
   box-shadow: 0 16px 34px rgba(44, 82, 66, 0.16), 0 0 0 1px rgba(214, 234, 223, 0.9);
   line-height: 0;
 }
