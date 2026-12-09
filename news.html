@@ -787,6 +787,7 @@ a{color:inherit}
 
   var state = {
     items: [],
+    topics: [],
     cat: "전체",
     query: "",
     talked: loadTalked()
@@ -1289,14 +1290,33 @@ a{color:inherit}
     });
   }
 
+  /* 주제 카드에만 나오는 말(예: 비침습)로 검색해도 그 주제의 기사가 보이도록 */
+  function topicHitDates(q){
+    if(!q || !state.topics.length) return null;
+    var hit = null;
+    state.topics.forEach(function(t){
+      var txt = [t.title, t.lead, t.period]
+        .concat((t.blocks || []).map(function(b){ return (b.label || "") + " " + b.text; }))
+        .concat((t.cases || []).map(function(c){ return c.name; }))
+        .join(" ").toLowerCase();
+      if(txt.indexOf(q) !== -1){
+        hit = hit || {};
+        (t.dates || []).forEach(function(d){ hit[d] = true; });
+      }
+    });
+    return hit;
+  }
+
   function matches(item){
     if(state.cat !== "전체" && item.category !== state.cat) return false;
     var q = state.query.trim().toLowerCase();
     if(!q) return true;
     var t = item.talk;
     var talk = t ? [t.title, t.background, t.flow, t.conclusion, t.meaning].join(" ") : "";
-    return (item.title + " " + item.summary + " " + item.question + " " + item.source_name + " " + talk)
-      .toLowerCase().indexOf(q) !== -1;
+    if((item.title + " " + item.summary + " " + item.question + " " + item.source_name + " " + talk)
+      .toLowerCase().indexOf(q) !== -1) return true;
+    var hit = topicHitDates(q);
+    return !!(hit && hit[item.date]);
   }
 
   function renderGrid(){
@@ -1434,11 +1454,12 @@ a{color:inherit}
       var items = (data && Array.isArray(data.items)) ? data.items.slice() : [];
       items.sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); });
       state.items = items;
+      state.topics = Array.isArray(data.topics) ? data.topics : [];
       if(!items.length){ fail(); return; }
 
       renderHero(items[0]);
       renderTalk(items[0]);
-      renderTopics(data.topics);
+      renderTopics(state.topics);
       renderFilters();
       renderGrid();
       syncTalkedUI();
