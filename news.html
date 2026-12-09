@@ -390,6 +390,94 @@ a{color:inherit}
   padding:9px 16px;font-size:13px;font-weight:750;cursor:pointer;
 }
 
+/* ── 오늘의 대화 요약 · 마인드맵 ─────────────────────────── */
+.talk{padding:0 0 clamp(6px,1.4vw,12px)}
+.talk[hidden],.talk-map[hidden]{display:none}
+.talk-card{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(90% 70% at 100% 0%, #F6EDFB 0%, rgba(246,237,251,0) 62%),
+    linear-gradient(178deg,#FFFDF7 0%,#FDF8F4 58%,#FCF6EC 100%);
+  border:1px solid var(--lav-line);border-radius:28px;
+  padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);
+}
+.talk-card::before{
+  content:"";position:absolute;left:clamp(22px,3.4vw,40px);top:-11px;
+  width:112px;height:22px;transform:rotate(-2.2deg);
+  background:linear-gradient(100deg,rgba(226,214,245,.82),rgba(249,229,209,.7));
+  clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);opacity:.9;
+}
+.talk-head{margin:0 0 clamp(14px,2vw,20px)}
+.talk-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;margin:0 0 8px;
+  font-size:11.5px;font-weight:850;letter-spacing:.02em;color:var(--lav-deep);
+}
+.talk-eyebrow .ico{width:15px;height:15px}
+.talk-head h2{
+  margin:0;font-size:clamp(1.14rem,2vw,1.4rem);line-height:1.46;
+  font-weight:850;letter-spacing:-.03em;text-wrap:balance;
+}
+.talk-sub{margin:6px 0 0;font-size:12.5px;color:var(--muted);font-weight:650}
+.talk-grid{display:grid;grid-template-columns:1fr;gap:clamp(16px,2.4vw,26px);align-items:start}
+@media (min-width:900px){.talk-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}}
+.talk-body{display:flex;flex-direction:column;gap:11px;min-width:0}
+.talk-block{
+  position:relative;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.66);padding:13px 15px 13px 18px;
+}
+.talk-block::before{
+  content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px;background:var(--lav);
+}
+.talk-block--bg::before{background:#8FB8E6}
+.talk-block--end::before{background:var(--mint)}
+.talk-block--mean::before{background:var(--peach)}
+.talk-label{display:block;margin-bottom:4px;font-size:11.5px;font-weight:850;letter-spacing:.01em;color:var(--ink-2)}
+.talk-block p{margin:0;font-size:13.5px;line-height:1.78;color:#4A4238;font-weight:600}
+.talk-map{margin:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+@media (max-width:899px){.talk-map{order:-1}}
+.map-btn{
+  display:block;width:100%;padding:0;cursor:zoom-in;
+  border:1px solid var(--line-2);border-radius:18px;background:#fff;overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .2s;
+}
+.map-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.map-btn img{display:block;width:100%;height:auto}
+.talk-map figcaption{font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:650;text-align:center}
+
+/* 카드 안 접이식 요약 */
+.talk-toggle summary span{white-space:normal}
+.talk-mini{
+  margin:8px 0 0;display:flex;flex-direction:column;gap:10px;
+  background:#FBF7FC;border:1px solid #EEE3F6;border-radius:12px;padding:12px 13px;
+}
+.talk-mini p{margin:0;font-size:12.5px;line-height:1.72;color:#4A3F58;font-weight:600}
+.talk-mini b{display:block;margin-bottom:2px;font-size:11px;font-weight:850;letter-spacing:.01em;color:#7A5FB6}
+.talk-mini .mini-map{
+  display:block;width:100%;padding:0;margin-top:2px;cursor:zoom-in;
+  border:1px solid var(--line-2);border-radius:11px;overflow:hidden;background:#fff;
+}
+.talk-mini .mini-map img{display:block;width:100%;height:auto}
+
+/* 크게 보기 */
+.lightbox{
+  position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  padding:calc(14px + var(--safe-t)) 14px calc(14px + var(--safe-b));
+  background:rgba(38,30,24,.84);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.lightbox[hidden]{display:none}
+.lightbox img{
+  max-width:100%;max-height:100%;border-radius:14px;background:#fff;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.lb-close{
+  position:absolute;top:calc(12px + var(--safe-t));right:14px;
+  width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.16);color:#fff;
+}
+.lb-close:hover{background:rgba(255,255,255,.3)}
+.lb-close .ico{width:20px;height:20px}
+
 /* ── 푸터 ───────────────────────────────────────────────── */
 .foot{
   border-top:1px solid rgba(227,213,187,.8);
@@ -452,7 +540,9 @@ a{color:inherit}
   .result-line{font-size:11.5px}
 }
 @media print{
-  .topbar,.filters,.searchbox,.totop,.toast,.hero-actions,.mini-talked,.q-copy,.result-line .clear-talked{display:none !important}
+  .topbar,.filters,.searchbox,.totop,.toast,.hero-actions,.mini-talked,.q-copy,.result-line .clear-talked,.lightbox{display:none !important}
+  .map-btn{cursor:auto;box-shadow:none}
+  .talk-card{box-shadow:none;break-inside:avoid}
   body{background:#fff}
   .ncard,.hero-card,.hero-q{box-shadow:none;break-inside:avoid}
   .grid{grid-template-columns:1fr 1fr}
@@ -536,9 +626,35 @@ a{color:inherit}
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
             <span>우리 이야기했어요</span>
           </button>
+          <a class="btn" id="heroTalk" href="#talk" hidden>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6a3.1 3.1 0 0 0-3.1 3.1v.4a2.9 2.9 0 0 0-1.2 5.2 2.9 2.9 0 0 0 4.3 2.4 2.9 2.9 0 0 0 4.3-2.4 2.9 2.9 0 0 0-1.2-5.2v-.4A3.1 3.1 0 0 0 12 4.6Z"/><path d="M12 4.6v13.9"/></svg>
+            <span>오늘의 대화 요약</span>
+          </a>
         </div>
       </article>
     </div>
+  </section>
+
+  <section class="talk wrap" id="talk" hidden aria-labelledby="talk-title">
+    <article class="talk-card">
+      <header class="talk-head">
+        <p class="talk-eyebrow">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6a3.1 3.1 0 0 0-3.1 3.1v.4a2.9 2.9 0 0 0-1.2 5.2 2.9 2.9 0 0 0 4.3 2.4 2.9 2.9 0 0 0 4.3-2.4 2.9 2.9 0 0 0-1.2-5.2v-.4A3.1 3.1 0 0 0 12 4.6Z"/><path d="M12 4.6v13.9"/></svg>
+          이 뉴스로 이어서 나눈 이야기
+        </p>
+        <h2 id="talk-title"></h2>
+        <p class="talk-sub" id="talkSub"></p>
+      </header>
+      <div class="talk-grid">
+        <div class="talk-body" id="talkBody"></div>
+        <figure class="talk-map" id="talkMap" hidden>
+          <button class="map-btn js-map" id="mapBtn" type="button" aria-label="생각 마인드맵 크게 보기">
+            <img id="mapImg" alt="" loading="lazy" decoding="async">
+          </button>
+          <figcaption id="mapCap"></figcaption>
+        </figure>
+      </div>
+    </article>
   </section>
 
   <section class="archive wrap" id="archive" aria-labelledby="archive-title">
@@ -585,6 +701,13 @@ a{color:inherit}
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="마인드맵 크게 보기" hidden>
+  <button class="lb-close" id="lightboxClose" type="button" aria-label="닫기">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <img id="lightboxImg" alt="">
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -627,7 +750,19 @@ a{color:inherit}
     clearTalked: document.getElementById("clearTalked"),
     resetFilter: document.getElementById("resetFilter"),
     toast: document.getElementById("toast"),
-    toTop: document.getElementById("toTop")
+    toTop: document.getElementById("toTop"),
+    heroTalk: document.getElementById("heroTalk"),
+    talk: document.getElementById("talk"),
+    talkTitle: document.getElementById("talk-title"),
+    talkSub: document.getElementById("talkSub"),
+    talkBody: document.getElementById("talkBody"),
+    talkMap: document.getElementById("talkMap"),
+    mapBtn: document.getElementById("mapBtn"),
+    mapImg: document.getElementById("mapImg"),
+    mapCap: document.getElementById("mapCap"),
+    lightbox: document.getElementById("lightbox"),
+    lightboxImg: document.getElementById("lightboxImg"),
+    lightboxClose: document.getElementById("lightboxClose")
   };
 
   /* ── 저장 ── */
@@ -724,6 +859,121 @@ a{color:inherit}
     el.heroCopy.dataset.question = item.question;
   }
 
+  /* ── 오늘의 대화 요약 · 마인드맵 ── */
+  var TALK_BLOCKS = [
+    ["background", "배경", "talk-block--bg"],
+    ["flow", "핵심 흐름", "talk-block--flow"],
+    ["conclusion", "결론", "talk-block--end"],
+    ["meaning", "쉽게 풀어 쓴 의의", "talk-block--mean"]
+  ];
+
+  function renderTalk(item){
+    var t = item && item.talk;
+    if(!t){
+      el.talk.hidden = true;
+      el.heroTalk.hidden = true;
+      return;
+    }
+    el.talkTitle.textContent = t.title || "오늘의 대화 요약";
+    el.talkSub.textContent = t.lead || "";
+    el.talkBody.textContent = "";
+    TALK_BLOCKS.forEach(function(b){
+      var text = t[b[0]];
+      if(!text) return;
+      var blk = elt("div", "talk-block " + b[2]);
+      blk.appendChild(elt("span", "talk-label", b[1]));
+      blk.appendChild(elt("p", null, text));
+      el.talkBody.appendChild(blk);
+    });
+
+    var mm = t.mindmap;
+    if(mm && mm.src){
+      el.mapImg.src = mm.src;
+      el.mapImg.alt = mm.alt || "생각 마인드맵";
+      el.mapBtn.dataset.src = mm.src;
+      el.mapBtn.dataset.alt = mm.alt || "";
+      el.mapCap.textContent = mm.caption || "누르면 크게 볼 수 있어요";
+      el.talkMap.hidden = false;
+    }else{
+      el.talkMap.hidden = true;
+    }
+
+    el.talk.hidden = false;
+    el.heroTalk.hidden = false;
+  }
+
+  function buildTalkToggle(item){
+    var t = item.talk;
+    var det = document.createElement("details");
+    det.className = "q-toggle talk-toggle";
+    var sm = document.createElement("summary");
+    sm.appendChild(svgIcon("m6 9 6 6 6-6"));
+    sm.appendChild(elt("span", null, "오늘의 대화 요약 · 마인드맵"));
+    det.appendChild(sm);
+
+    var box = elt("div", "talk-mini");
+    TALK_BLOCKS.forEach(function(b){
+      var text = t[b[0]];
+      if(!text) return;
+      var p = document.createElement("p");
+      p.appendChild(elt("b", null, b[1]));
+      p.appendChild(document.createTextNode(text));
+      box.appendChild(p);
+    });
+
+    var mm = t.mindmap;
+    if(mm && mm.src){
+      var btn = elt("button", "mini-map js-map");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "생각 마인드맵 크게 보기");
+      btn.dataset.src = mm.src;
+      btn.dataset.alt = mm.alt || "";
+      var img = document.createElement("img");
+      img.src = mm.src;
+      img.alt = mm.alt || "생각 마인드맵";
+      img.loading = "lazy";
+      img.decoding = "async";
+      btn.appendChild(img);
+      box.appendChild(btn);
+    }
+
+    det.appendChild(box);
+    return det;
+  }
+
+  /* ── 마인드맵 크게 보기 ── */
+  var lastFocus = null;
+  function openLightbox(src, alt){
+    if(!src) return;
+    lastFocus = document.activeElement;
+    el.lightboxImg.src = src;
+    el.lightboxImg.alt = alt || "생각 마인드맵";
+    el.lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    el.lightboxClose.focus();
+  }
+  function closeLightbox(){
+    el.lightbox.hidden = true;
+    el.lightboxImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener("click", function(e){
+    var target = e.target;
+    var btn = target && target.closest ? target.closest(".js-map") : null;
+    if(!btn) return;
+    e.preventDefault();
+    var img = btn.querySelector("img");
+    openLightbox(btn.dataset.src || (img && img.src), btn.dataset.alt || (img && img.alt));
+  });
+  el.lightboxClose.addEventListener("click", closeLightbox);
+  el.lightbox.addEventListener("click", function(e){
+    if(e.target === el.lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !el.lightbox.hidden) closeLightbox();
+  });
+
   /* ── 카드 ── */
   function buildCard(item, index){
     var card = elt("article","ncard");
@@ -764,6 +1014,8 @@ a{color:inherit}
     det.appendChild(sm);
     det.appendChild(elt("p","q-body", item.question));
     card.appendChild(det);
+
+    if(item.talk) card.appendChild(buildTalkToggle(item));
 
     var foot = elt("div","ncard-foot");
     var link = elt("a","src");
@@ -856,7 +1108,9 @@ a{color:inherit}
     if(state.cat !== "전체" && item.category !== state.cat) return false;
     var q = state.query.trim().toLowerCase();
     if(!q) return true;
-    return (item.title + " " + item.summary + " " + item.question + " " + item.source_name)
+    var t = item.talk;
+    var talk = t ? [t.title, t.background, t.flow, t.conclusion, t.meaning].join(" ") : "";
+    return (item.title + " " + item.summary + " " + item.question + " " + item.source_name + " " + talk)
       .toLowerCase().indexOf(q) !== -1;
   }
 
@@ -998,6 +1252,7 @@ a{color:inherit}
       if(!items.length){ fail(); return; }
 
       renderHero(items[0]);
+      renderTalk(items[0]);
       renderFilters();
       renderGrid();
       syncTalkedUI();
