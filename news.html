@@ -458,6 +458,55 @@ a{color:inherit}
 }
 .talk-mini .mini-map img{display:block;width:100%;height:auto}
 
+/* ── 주제별 생각 확장 ────────────────────────────────────── */
+.topics{padding:0 0 clamp(8px,1.6vw,14px)}
+.topics[hidden]{display:none}
+.topic-list{display:flex;flex-direction:column;gap:clamp(14px,2.2vw,22px)}
+.topic-card{
+  --tone:var(--lav);--tone-deep:var(--lav-deep);--tone-soft:var(--lav-soft);
+  background:
+    radial-gradient(90% 70% at 100% 0%, var(--tone-soft) 0%, rgba(246,237,251,0) 62%),
+    linear-gradient(178deg,#FFFDF7 0%,#FDF8F4 58%,#FCF6EC 100%);
+  border-color:var(--line);
+}
+.topic-card[data-tone="mint"]{--tone:var(--mint);--tone-deep:#357059;--tone-soft:var(--mint-soft)}
+.topic-card[data-tone="rose"]{--tone:var(--rose);--tone-deep:#9E4B54;--tone-soft:var(--rose-soft)}
+.topic-card[data-tone="blue"]{--tone:var(--blue);--tone-deep:#35619F;--tone-soft:var(--blue-soft)}
+.topic-card .talk-eyebrow{color:var(--tone-deep)}
+.topic-card .talk-eyebrow .ico{color:var(--tone)}
+.topic-card .talk-sub{color:#8C8071}
+.talk-grid.talk-grid--single{grid-template-columns:1fr;max-width:74ch}
+.topic-cases{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.topic-case a{
+  display:flex;align-items:center;gap:8px;text-decoration:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.74);border-radius:12px;
+  padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+  transition:border-color .18s,background .18s,transform .18s,color .18s;
+}
+.topic-case a:hover{background:#fff;border-color:var(--line-2);transform:translateY(-1px);color:var(--ink)}
+.topic-case .d{
+  flex:none;font-variant-numeric:tabular-nums;font-weight:850;font-size:11.5px;
+  color:var(--tone-deep);background:var(--tone-soft);border:1px solid var(--line);
+  border-radius:8px;padding:2px 6px;
+}
+.topic-case .n{flex:1 1 auto;min-width:0}
+.topic-case small{flex:none;font-size:11px;color:var(--muted);font-weight:700}
+.topic-case .ico{width:13px;height:13px;flex:none;color:var(--muted)}
+.topic-q{margin:0;border-radius:14px;background:var(--tone-soft);border:1px solid var(--line);padding:13px 15px}
+.topic-q b{display:block;margin-bottom:4px;font-size:11.5px;font-weight:850;letter-spacing:.01em;color:var(--tone-deep)}
+.topic-q p{margin:0;font-size:13px;line-height:1.78;font-weight:600;color:#4A4238}
+.topic-detail{border:1px dashed var(--line-2);border-radius:14px;background:rgba(255,255,255,.6)}
+.topic-detail summary{
+  list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;
+  font-size:12.5px;font-weight:800;color:var(--tone-deep);padding:10px 12px;border-radius:14px;
+}
+.topic-detail summary::-webkit-details-marker{display:none}
+.topic-detail summary .ico{width:14px;height:14px;flex:none;transition:transform .2s}
+.topic-detail[open] summary .ico{transform:rotate(180deg)}
+.topic-detail summary:hover{background:rgba(255,255,255,.7)}
+.topic-detail .topic-detail-body{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
+.topic-detail .talk-block{background:rgba(255,255,255,.85)}
+
 /* 크게 보기 */
 .lightbox{
   position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
@@ -630,6 +679,10 @@ a{color:inherit}
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.6a3.1 3.1 0 0 0-3.1 3.1v.4a2.9 2.9 0 0 0-1.2 5.2 2.9 2.9 0 0 0 4.3 2.4 2.9 2.9 0 0 0 4.3-2.4 2.9 2.9 0 0 0-1.2-5.2v-.4A3.1 3.1 0 0 0 12 4.6Z"/><path d="M12 4.6v13.9"/></svg>
             <span>오늘의 대화 요약</span>
           </a>
+          <a class="btn" id="heroTopics" href="#topics" hidden>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-4-7 4V6a2 2 0 0 1 2-2Z"/></svg>
+            <span>주제별 생각 확장</span>
+          </a>
         </div>
       </article>
     </div>
@@ -655,6 +708,16 @@ a{color:inherit}
         </figure>
       </div>
     </article>
+  </section>
+
+  <section class="topics wrap" id="topics" hidden aria-labelledby="topics-title">
+    <div class="archive-head">
+      <div class="archive-title">
+        <h2 id="topics-title"><span class="mark" aria-hidden="true"></span>주제별 생각 확장</h2>
+        <p>며칠에 걸친 뉴스를 한 줄기로 묶어 둔 생각 카드예요</p>
+      </div>
+    </div>
+    <div class="topic-list" id="topicList"></div>
   </section>
 
   <section class="archive wrap" id="archive" aria-labelledby="archive-title">
@@ -756,6 +819,9 @@ a{color:inherit}
     talkTitle: document.getElementById("talk-title"),
     talkSub: document.getElementById("talkSub"),
     talkBody: document.getElementById("talkBody"),
+    topics: document.getElementById("topics"),
+    topicList: document.getElementById("topicList"),
+    heroTopics: document.getElementById("heroTopics"),
     talkMap: document.getElementById("talkMap"),
     mapBtn: document.getElementById("mapBtn"),
     mapImg: document.getElementById("mapImg"),
@@ -877,11 +943,12 @@ a{color:inherit}
     el.talkTitle.textContent = t.title || "오늘의 대화 요약";
     el.talkSub.textContent = t.lead || "";
     el.talkBody.textContent = "";
+    var labels = t.labels || {};
     TALK_BLOCKS.forEach(function(b){
       var text = t[b[0]];
       if(!text) return;
       var blk = elt("div", "talk-block " + b[2]);
-      blk.appendChild(elt("span", "talk-label", b[1]));
+      blk.appendChild(elt("span", "talk-label", labels[b[0]] || b[1]));
       blk.appendChild(elt("p", null, text));
       el.talkBody.appendChild(blk);
     });
@@ -912,11 +979,12 @@ a{color:inherit}
     det.appendChild(sm);
 
     var box = elt("div", "talk-mini");
+    var labels = t.labels || {};
     TALK_BLOCKS.forEach(function(b){
       var text = t[b[0]];
       if(!text) return;
       var p = document.createElement("p");
-      p.appendChild(elt("b", null, b[1]));
+      p.appendChild(elt("b", null, labels[b[0]] || b[1]));
       p.appendChild(document.createTextNode(text));
       box.appendChild(p);
     });
@@ -939,6 +1007,123 @@ a{color:inherit}
 
     det.appendChild(box);
     return det;
+  }
+
+  /* ── 주제별 생각 확장 ── */
+  var TONE_CLASSES = ["", "talk-block--bg", "talk-block--end", "talk-block--mean"];
+
+  function buildTopicDetail(item, label){
+    var det = document.createElement("details");
+    det.className = "topic-detail";
+    var sm = document.createElement("summary");
+    sm.appendChild(svgIcon("m6 9 6 6 6-6"));
+    sm.appendChild(elt("span", null, label || "자세히 보기"));
+    det.appendChild(sm);
+    var box = elt("div", "topic-detail-body");
+    var t = item.talk || {};
+    var labels = t.labels || {};
+    TALK_BLOCKS.forEach(function(b){
+      var text = t[b[0]];
+      if(!text) return;
+      var blk = elt("div", "talk-block " + b[2]);
+      blk.appendChild(elt("span", "talk-label", labels[b[0]] || b[1]));
+      blk.appendChild(elt("p", null, text));
+      box.appendChild(blk);
+    });
+    det.appendChild(box);
+    return det;
+  }
+
+  function buildTopic(t){
+    var card = elt("article", "talk-card topic-card");
+    card.dataset.tone = t.tone || "lav";
+
+    var head = elt("header", "talk-head");
+    var eye = elt("p", "talk-eyebrow");
+    eye.appendChild(svgIcon("M4.6 12h14.8M12 4.6v14.8"));
+    eye.appendChild(elt("span", null, "주제별 생각 확장" + (t.period ? " · " + t.period : "")));
+    head.appendChild(eye);
+    head.appendChild(elt("h2", null, (t.emoji ? t.emoji + " " : "") + t.title));
+    if(t.lead) head.appendChild(elt("p", "talk-sub", t.lead));
+    card.appendChild(head);
+
+    var hasMap = !!(t.mindmap && t.mindmap.src);
+    var grid = elt("div", "talk-grid" + (hasMap ? "" : " talk-grid--single"));
+    var body = elt("div", "talk-body");
+
+    (t.blocks || []).forEach(function(b, i){
+      var blk = elt("div", "talk-block " + TONE_CLASSES[i % TONE_CLASSES.length]);
+      if(b.label) blk.appendChild(elt("span", "talk-label", b.label));
+      blk.appendChild(elt("p", null, b.text));
+      body.appendChild(blk);
+    });
+
+    if(t.cases && t.cases.length){
+      var ul = elt("ul", "topic-cases");
+      t.cases.forEach(function(cs){
+        var li = document.createElement("li");
+        li.className = "topic-case";
+        var a = elt("a");
+        a.href = cs.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label", cs.name + " · " + cs.source + " 원문 (새 창)");
+        a.appendChild(elt("b", "d", cs.date));
+        a.appendChild(elt("span", "n", cs.name));
+        a.appendChild(elt("small", null, cs.source));
+        a.appendChild(svgIcon("M7 17 17 7M9 7h8v8"));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+    }
+
+    if(t.detail_from){
+      var src = state.items.filter(function(it){ return it.date === t.detail_from; })[0];
+      if(src && src.talk) body.appendChild(buildTopicDetail(src, t.detail_label));
+    }
+
+    if(t.question){
+      var q = elt("div", "topic-q");
+      q.appendChild(elt("b", null, "따님과 이어 볼 질문"));
+      q.appendChild(elt("p", null, t.question));
+      body.appendChild(q);
+    }
+
+    grid.appendChild(body);
+
+    if(hasMap){
+      var fig = elt("figure", "talk-map");
+      var btn = elt("button", "map-btn js-map");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "주제 마인드맵 크게 보기");
+      btn.dataset.src = t.mindmap.src;
+      btn.dataset.alt = t.mindmap.alt || "";
+      var img = document.createElement("img");
+      img.src = t.mindmap.src;
+      img.alt = t.mindmap.alt || "생각 마인드맵";
+      img.loading = "lazy";
+      img.decoding = "async";
+      btn.appendChild(img);
+      fig.appendChild(btn);
+      fig.appendChild(elt("figcaption", null, t.mindmap.caption || "누르면 크게 볼 수 있어요"));
+      grid.appendChild(fig);
+    }
+
+    card.appendChild(grid);
+    return card;
+  }
+
+  function renderTopics(topics){
+    if(!Array.isArray(topics) || !topics.length){
+      el.topics.hidden = true;
+      if(el.heroTopics) el.heroTopics.hidden = true;
+      return;
+    }
+    el.topicList.textContent = "";
+    topics.forEach(function(t){ el.topicList.appendChild(buildTopic(t)); });
+    el.topics.hidden = false;
+    if(el.heroTopics) el.heroTopics.hidden = false;
   }
 
   /* ── 마인드맵 크게 보기 ── */
@@ -1253,6 +1438,7 @@ a{color:inherit}
 
       renderHero(items[0]);
       renderTalk(items[0]);
+      renderTopics(data.topics);
       renderFilters();
       renderGrid();
       syncTalkedUI();
