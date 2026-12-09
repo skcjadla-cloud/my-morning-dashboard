@@ -23,6 +23,22 @@ data.enc.json            암호화된 대시보드 데이터
 update_data.py           평문 JSON → data.enc.json 생성 스크립트
 ```
 
+## 이주·이사 대시보드 (`moving.html`)
+
+가족 공유용 페이지. `index.html`(잠금 대시보드)과 매니페스트·서비스 워커·캐시를 섞지 않는 별도 PWA다.
+
+```
+moving.html              개포6·7 이주·이사 체크리스트 (17종 서류 · 제출일 전환 · 메모)
+manifest-moving.json     이 페이지 전용 매니페스트 (start_url·scope = ./moving.html, standalone)
+sw-moving.js             이 페이지 전용 서비스 워커 (scope: ./moving.html · 오프라인에서도 열림)
+assets/moving-icon-*.png 이사 트럭 아이콘 192 / 512 / maskable-512
+tools/make_moving_icons.py  아이콘 PNG 생성(Pillow) 스크립트
+```
+
+주소: <https://skcjadla-cloud.github.io/my-morning-dashboard/moving.html>
+체크·메모는 브라우저 localStorage(`move_*`)에 기기별로 저장되므로, 링크를 받은 사람의 체크는 그 사람 폰에만 남는다.
+`sw.js` 는 `moving.html`·`manifest-moving.json`·`moving-icon-*` 요청을 가로채지 않고 통과시킨다.
+
 ## 데이터 갱신
 
 아침 브리핑이나 5시 뉴스가 끝난 뒤, 평문 JSON 을 고쳐서 다시 암호화하면 된다.

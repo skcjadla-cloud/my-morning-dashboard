@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개포6·7 이주·이사 대시보드</title>
+<meta name="description" content="개포주공6·7단지 이주·이사 서류 체크리스트 — 제출일별 발급 기간과 17종 서류 준비 상태">
+<meta name="theme-color" content="#FAF5EA">
+<meta name="theme-color" content="#FAF5EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B211F" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이사대시보드">
+<link rel="manifest" href="./manifest-moving.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/moving-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/moving-icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./assets/moving-icon-192.png">
+<style>
+  :root{
+    --paper:#FAF5EA;
+    --paper-2:#F4EDDD;
+    --card:#FFFCF4;
+    --ink:#38463F;
+    --ink-2:#7B8A81;
+    --line:#E8DFCC;
+    --line-2:#F0E9D9;
+    --mint:#77BFA3;
+    --mint-2:#DCEFE4;
+    --mint-ink:#2E6B57;
+    --mint-deep:#5AA488;
+    --gold:#C9892C;
+    --peach:#E9B58A;
+    --ill-cream:#FFF9EC;
+    --ill-box:#EFD9B4;
+    --shadow:0 6px 20px rgba(120,104,72,.09);
+    --shadow-sm:0 2px 8px rgba(120,104,72,.07);
+    --dot:rgba(120,104,72,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1B211F;
+      --paper-2:#212926;
+      --card:#252D2A;
+      --ink:#E7F0EA;
+      --ink-2:#96A69D;
+      --line:#37423E;
+      --line-2:#2E3834;
+      --mint:#7DCBAB;
+      --mint-2:#294038;
+      --mint-ink:#B4E7D2;
+      --mint-deep:#8ED6B8;
+      --gold:#E8B45F;
+      --peach:#D8A67C;
+      --ill-cream:#F1ECDD;
+      --ill-box:#6E5C44;
+      --shadow:0 6px 20px rgba(0,0,0,.28);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.22);
+      --dot:rgba(255,255,255,.055);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--paper)}
+  body{
+    margin:0;
+    font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size:18px 18px;
+    background-position:0 0;
+    line-height:1.5;
+    overflow-x:hidden;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    word-break:keep-all;
+  }
+  .wrap{max-width:740px;margin:0 auto;padding:0 16px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    margin:18px 0 14px;
+    padding:20px 18px 16px;
+    border-radius:24px;
+    background:linear-gradient(160deg,var(--card),var(--paper-2));
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(120px 80px at 100% 0%, rgba(119,191,163,.18), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-top{display:flex;align-items:flex-start;gap:10px;position:relative;z-index:1}
+  .hero-txt{flex:1;min-width:0}
+  .kicker{
+    margin:0 0 2px;
+    font-size:11.5px;letter-spacing:.06em;
+    color:var(--mint-ink);
+    font-weight:700;
+  }
+  h1{
+    margin:0;
+    font-family:'Jua','Pretendard',sans-serif;
+    font-size:23px;
+    line-height:1.28;
+    letter-spacing:-.01em;
+    font-weight:400;
+  }
+  .hero-sub{
+    margin:5px 0 0;
+    font-size:12.5px;
+    color:var(--ink-2);
+    line-height:1.45;
+  }
+  .hero-ill{width:104px;height:auto;flex:none;margin-top:-2px}
+  .hero-ill .cargo{fill:var(--ill-cream);stroke:var(--line);stroke-width:1.6}
+  .hero-ill .stripe{fill:var(--mint);opacity:.92}
+  .hero-ill .cab{fill:var(--mint);stroke:var(--line);stroke-width:1.4}
+  .hero-ill .glass{fill:var(--ill-cream)}
+  .hero-ill .wheel{fill:#41534A}
+  .hero-ill .box rect{fill:var(--ill-box);stroke:var(--line);stroke-width:1.4}
+  .hero-ill .box path{stroke:rgba(90,78,58,.35);stroke-width:1.3;fill:none}
+  .hero-ill .mark{fill:var(--mint-ink);font-family:'Jua',sans-serif;font-size:15px}
+  .hero-ill .sh{fill:rgba(90,78,58,.10)}
+
+  .rules{
+    list-style:none;margin:14px 0 0;padding:0;
+    display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1;
+  }
+  .rules li{
+    font-size:11.5px;
+    padding:5px 9px;
+    border-radius:999px;
+    background:var(--mint-2);
+    color:var(--mint-ink);
+    border:1px solid rgba(119,191,163,.35);
+    line-height:1.3;
+  }
+  .rules li b{font-weight:700}
+
+  /* ---------- paper sections ---------- */
+  .paper{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow-sm);
+    padding:16px;
+    margin-bottom:14px;
+  }
+  .sec-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+  .sec-head h2{
+    margin:0;
+    font-family:'Jua','Pretendard',sans-serif;
+    font-weight:400;
+    font-size:16.5px;
+    letter-spacing:-.01em;
+  }
+  .sec-head .ic{width:20px;height:20px;flex:none;color:var(--mint-deep)}
+  .sec-head .spacer{flex:1}
+  .small-label{font-size:11.5px;color:var(--ink-2)}
+
+  /* ---------- date ---------- */
+  .date-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .date-head .ico{
+    width:34px;height:34px;flex:none;border-radius:11px;
+    background:var(--mint-2);color:var(--mint-ink);
+    display:grid;place-items:center;
+  }
+  .date-head .ico svg{width:19px;height:19px}
+  .date-head h2{
+    margin:0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16.5px;
+  }
+  .date-head p{margin:1px 0 0;font-size:11.5px;color:var(--ink-2)}
+
+  .date-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .date-btn{
+    appearance:none;cursor:pointer;
+    font-family:inherit;text-align:left;
+    padding:10px 12px;
+    border-radius:14px;
+    border:1.5px solid var(--line);
+    background:var(--paper-2);
+    color:var(--ink);
+    transition:border-color .18s, background .18s, transform .12s;
+  }
+  .date-btn:active{transform:scale(.985)}
+  .date-btn .d{display:block;font-family:'Jua',sans-serif;font-size:16px;line-height:1.2}
+  .date-btn .r{display:block;font-size:11px;color:var(--ink-2);margin-top:2px}
+  .date-btn[aria-pressed="true"]{
+    border-color:var(--mint);
+    background:var(--mint-2);
+    box-shadow:0 0 0 3px rgba(119,191,163,.14);
+  }
+  .date-btn[aria-pressed="true"] .r{color:var(--mint-ink)}
+
+  .date-info{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+  .date-range{
+    font-size:14px;font-weight:700;letter-spacing:-.01em;
+  }
+  .date-range .lbl{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    color:var(--mint-ink);background:var(--mint-2);
+    padding:2px 7px;border-radius:999px;margin-right:6px;vertical-align:2px;
+  }
+  .date-status{
+    margin-top:7px;font-size:12.5px;display:flex;gap:6px;align-items:flex-start;
+    color:var(--ink-2);line-height:1.45;
+  }
+  .date-status .dot{
+    width:7px;height:7px;border-radius:50%;flex:none;margin-top:6px;background:var(--mint);
+  }
+  .date-status.wait .dot{background:var(--gold)}
+  .date-status.over .dot{background:#D97A6A}
+  .date-status b{color:var(--ink);font-weight:700}
+
+  /* ---------- sticky progress + filters ---------- */
+  .sticky{
+    position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;
+    padding:10px 0 8px;
+    margin:0 -16px 6px;
+    max-width:calc(100% + 32px);
+    background:linear-gradient(var(--paper) 72%, rgba(0,0,0,0));
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .sticky .inner{padding:0 16px;max-width:740px;margin:0 auto}
+  .prog-top{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+  .prog-top .t{
+    font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.01em;
+  }
+  .prog-top .n{
+    margin-left:auto;font-family:'Jua',sans-serif;font-size:15px;color:var(--mint-ink);
+  }
+  .prog-top .n em{font-style:normal;color:var(--ink-2);font-size:12px;font-family:'Pretendard',sans-serif}
+  .bar{
+    height:7px;border-radius:99px;background:var(--paper-2);
+    border:1px solid var(--line-2);overflow:hidden;
+  }
+  .bar span{
+    display:block;height:100%;width:0%;
+    background:linear-gradient(90deg,var(--mint),var(--mint-deep));
+    border-radius:99px;transition:width .35s cubic-bezier(.3,.9,.3,1);
+  }
+  .chips{
+    display:flex;gap:7px;overflow-x:auto;
+    padding:9px 16px 3px;margin:0;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none;cursor:pointer;flex:none;
+    font-family:inherit;font-size:12px;font-weight:600;
+    padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-2);
+    transition:all .16s;
+    white-space:nowrap;
+  }
+  .chip b{font-weight:700;color:var(--ink);margin-left:3px}
+  .chip[aria-pressed="true"]{
+    background:var(--ink);color:var(--paper);border-color:var(--ink);
+  }
+  .chip[aria-pressed="true"] b{color:var(--mint)}
+  @media (prefers-color-scheme: dark){
+    .chip[aria-pressed="true"]{background:var(--mint-2);color:var(--mint-ink);border-color:var(--mint)}
+    .chip[aria-pressed="true"] b{color:var(--mint-ink)}
+  }
+  .filter-hint{
+    font-size:11px;color:var(--ink-2);padding:2px 16px 4px;margin:0 0 2px;
+  }
+
+  /* ---------- cards ---------- */
+  .list{display:flex;flex-direction:column;gap:9px}
+  .card{
+    position:relative;
+    display:flex;align-items:flex-start;gap:11px;
+    width:100%;
+    text-align:left;
+    padding:13px 13px 13px 12px;
+    border-radius:17px;
+    border:1px solid var(--line);
+    background:var(--card);
+    box-shadow:var(--shadow-sm);
+    cursor:pointer;
+    transition:background .2s,border-color .2s,box-shadow .2s;
+  }
+  .card:active{transform:scale(.995)}
+  .card.done{
+    background:linear-gradient(180deg,var(--mint-2),var(--card) 90%);
+    border-color:rgba(119,191,163,.6);
+  }
+  .tick{
+    appearance:none;cursor:pointer;flex:none;
+    width:26px;height:26px;margin-top:1px;
+    border-radius:9px;
+    border:2px solid var(--line);
+    background:var(--card);
+    display:grid;place-items:center;
+    padding:0;
+    transition:all .18s;
+  }
+  .tick svg{width:16px;height:16px;fill:none;stroke:var(--card);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .tick svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .22s ease .04s}
+  .card.done .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .card.done .tick svg path{stroke-dashoffset:0}
+  .card.done .tick svg,.note-item.done .tick svg{stroke:#FFFFFF}
+
+  .body{flex:1;min-width:0}
+  .head{display:flex;align-items:flex-start;gap:6px}
+  .head h3{
+    margin:0;font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
+    flex:1;min-width:0;
+  }
+  .head .no{
+    display:inline-block;
+    font-family:'Jua',sans-serif;font-size:11px;color:var(--ink-2);
+    margin-right:5px;vertical-align:1px;
+  }
+  .head .sub{
+    display:block;font-size:11.5px;font-weight:500;color:var(--ink-2);
+    margin-top:2px;letter-spacing:0;
+  }
+  .card.done .nm{
+    text-decoration:line-through;text-decoration-thickness:1.5px;
+    text-decoration-color:var(--mint-deep);color:var(--ink-2);
+  }
+  .star{color:var(--gold);font-size:13px;line-height:1.5;flex:none}
+  .done-tag{
+    display:none;flex:none;
+    font-size:10px;font-weight:700;letter-spacing:.02em;
+    color:#fff;background:var(--mint-deep);
+    padding:2px 7px;border-radius:999px;margin-top:1px;
+  }
+  .card.done .done-tag{display:inline-block}
+
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center}
+  .bdg{
+    font-size:10.5px;font-weight:700;line-height:1;
+    padding:4px 7px;border-radius:7px;
+    background:var(--paper-2);color:var(--ink-2);
+    border:1px solid var(--line-2);
+    white-space:nowrap;
+  }
+  .bdg.copies{background:var(--mint-2);color:var(--mint-ink);border-color:rgba(119,191,163,.4)}
+  .bdg.must{background:#FBEDE0;color:#A76C34;border-color:#F2DCC6}
+  @media (prefers-color-scheme: dark){
+    .bdg.must{background:#3A2F22;color:#E7B98A;border-color:#4A3B2B}
+  }
+  .split{font-size:11px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+
+  .detail{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+  .card.open .detail{display:block}
+  .grp{display:flex;gap:8px;font-size:12px;margin-bottom:6px;align-items:flex-start}
+  .grp .who{
+    flex:none;min-width:44px;
+    font-weight:700;font-size:11.5px;color:var(--mint-ink);
+    background:var(--mint-2);border-radius:6px;
+    padding:2px 6px;text-align:center;
+  }
+  .grp ul{margin:0;padding:0 0 0 2px;list-style:none;flex:1;min-width:0}
+  .grp li{position:relative;padding-left:9px;line-height:1.5;color:var(--ink)}
+  .grp li::before{
+    content:"";position:absolute;left:0;top:.62em;
+    width:3px;height:3px;border-radius:50%;background:var(--ink-2);
+  }
+  .caution{
+    margin-top:8px;font-size:12px;line-height:1.5;
+    background:var(--paper-2);border-radius:11px;padding:9px 10px;
+    border:1px solid var(--line-2);
+  }
+  .caution .ch{
+    font-size:10.5px;font-weight:700;color:var(--gold);
+    letter-spacing:.03em;margin-bottom:4px;
+  }
+  .caution ul{margin:0;padding-left:0;list-style:none}
+  .caution li{position:relative;padding-left:11px;margin-bottom:3px;color:var(--ink)}
+  .caution li:last-child{margin-bottom:0}
+  .caution li::before{
+    content:"·";position:absolute;left:2px;top:-1px;color:var(--ink-2);font-weight:700;
+  }
+  .memo{
+    margin-top:8px;font-size:12px;font-weight:700;color:var(--mint-ink);
+    display:flex;gap:5px;align-items:flex-start;
+  }
+  .memo .pen{flex:none}
+
+  .chev{
+    appearance:none;background:none;border:0;padding:0;flex:none;cursor:pointer;
+    width:22px;height:22px;margin-top:2px;
+    display:grid;place-items:center;color:var(--ink-2);
+  }
+  .chev svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
+  .card.open .chev svg{transform:rotate(180deg)}
+
+  .empty{
+    text-align:center;padding:26px 10px;color:var(--ink-2);font-size:12.5px;
+  }
+
+  /* ---------- notes ---------- */
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+  .quick button{
+    appearance:none;cursor:pointer;font-family:inherit;
+    font-size:11.5px;font-weight:600;
+    padding:6px 10px;border-radius:999px;
+    border:1px dashed var(--line);
+    background:var(--paper-2);color:var(--ink-2);
+  }
+  .quick button:active{background:var(--mint-2);color:var(--mint-ink)}
+  .note-form{display:flex;gap:7px}
+  .note-form input{
+    flex:1;min-width:0;
+    font-family:inherit;font-size:13px;color:var(--ink);
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    outline:none;
+  }
+  .note-form input::placeholder{color:var(--ink-2);opacity:.8}
+  .note-form input:focus{border-color:var(--mint);background:var(--card)}
+  .note-form button{
+    appearance:none;cursor:pointer;font-family:'Jua',sans-serif;
+    font-size:14px;color:#fff;background:var(--mint-deep);
+    border:0;border-radius:12px;padding:0 16px;
+  }
+  .note-form button:active{filter:brightness(.95)}
+  .note-list{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .note-item{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:10px 11px;border-radius:13px;
+    background:var(--paper-2);
+    border:1px solid var(--line-2);
+  }
+  .note-item.done{background:var(--mint-2);border-color:rgba(119,191,163,.45)}
+  .note-item .tick{width:22px;height:22px;border-radius:8px;background:var(--card)}
+  .note-item .tick svg{width:13px;height:13px}
+  .note-item.done .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .note-item.done .tick svg path{stroke-dashoffset:0}
+  .note-item .txt{flex:1;min-width:0;font-size:12.8px;line-height:1.45;padding-top:1px}
+  .note-item.done .txt{text-decoration:line-through;color:var(--ink-2)}
+  .note-item .del{
+    appearance:none;background:none;border:0;cursor:pointer;
+    color:var(--ink-2);font-size:15px;line-height:1;padding:3px 2px;flex:none;
+  }
+  .note-empty{font-size:12px;color:var(--ink-2);padding:8px 2px;line-height:1.5}
+
+  /* ---------- 기타 ---------- */
+  .etc{list-style:none;margin:0;padding:0}
+  .etc li{
+    position:relative;padding-left:14px;font-size:12.3px;line-height:1.55;
+    margin-bottom:8px;color:var(--ink);
+  }
+  .etc li:last-child{margin-bottom:0}
+  .etc li::before{
+    content:"";position:absolute;left:2px;top:.6em;
+    width:4px;height:4px;border-radius:50%;background:var(--mint);
+  }
+  .foot{
+    text-align:center;font-size:10.5px;color:var(--ink-2);
+    margin:20px 0 0;line-height:1.6;
+  }
+  .foot b{color:var(--mint-ink)}
+
+  @media (min-width:720px){
+    h1{font-size:26px}
+    .card{padding:15px 16px}
+    .hero{padding:24px 24px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-txt">
+        <p class="kicker">개포주공 6·7단지 재건축</p>
+        <h1>이주·이사 준비 대시보드</h1>
+        <p class="hero-sub">기본 + 추가이주비 대출 · 신탁등기 신청 서류 17종</p>
+      </div>
+      <svg class="hero-ill" viewBox="0 0 140 96" aria-hidden="true">
+        <ellipse class="sh" cx="70" cy="88" rx="52" ry="5.5"/>
+        <g class="box">
+          <rect x="4" y="60" width="24" height="22" rx="3"/>
+          <path d="M4 68h24M16 60v22"/>
+        </g>
+        <g class="box">
+          <rect x="11" y="42" width="21" height="18" rx="3"/>
+          <path d="M11 50h21M21.5 42v3"/>
+        </g>
+        <rect class="cargo" x="32" y="28" width="54" height="52" rx="8"/>
+        <rect class="stripe" x="32" y="56" width="54" height="9"/>
+        <text class="mark" x="59" y="47" text-anchor="middle">6·7</text>
+        <path class="cab" d="M86 40h17.5c3.6 0 6.8 1.9 8.5 5l7.6 14.2c.9 1.6 1.4 3.4 1.4 5.2V80H86z"/>
+        <rect class="glass" x="92" y="46.5" width="14.5" height="11" rx="2.6"/>
+        <circle class="wheel" cx="53" cy="80" r="8"/>
+        <circle class="wheel" cx="107" cy="80" r="8"/>
+        <circle cx="53" cy="80" r="3" fill="#F4EDDD" opacity=".75"/>
+        <circle cx="107" cy="80" r="3" fill="#F4EDDD" opacity=".75"/>
+      </svg>
+    </div>
+    <ul class="rules">
+      <li>주민등록번호 <b>전부 공개</b> 발급</li>
+      <li>인별 기준 · <b>공유자 각자 발급</b></li>
+      <li>동선 <b>주민센터 → 제일은행</b></li>
+    </ul>
+  </header>
+
+  <section class="paper" aria-labelledby="date-h">
+    <div class="date-head">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8.2" cy="8.2" r="4.1"/><path d="M11.3 11.3l7.6 7.6M15.6 15.6l2.1-2.1M18.3 18.3l1.9-1.9"/>
+        </svg>
+      </span>
+      <div>
+        <h2 id="date-h">조합 제출일</h2>
+        <p>모든 서류는 <b>제출일 기준 1주일 이내</b> 발급분만 인정</p>
+      </div>
+    </div>
+
+    <div class="date-btns" role="group" aria-label="제출일 선택">
+      <button class="date-btn" type="button" data-date="20" aria-pressed="false">
+        <span class="d">12월 20일</span>
+        <span class="r">발급 12/13 ~ 12/19</span>
+      </button>
+      <button class="date-btn" type="button" data-date="22" aria-pressed="false">
+        <span class="d">12월 22일</span>
+        <span class="r">발급 12/15 ~ 12/21</span>
+      </button>
+    </div>
+
+    <div class="date-info">
+      <div class="date-range"><span class="lbl">발급 가능</span><span id="rangeText">—</span></div>
+      <div class="date-status" id="statusText">
+        <span class="dot"></span><span id="statusMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="sticky">
+    <div class="inner">
+      <div class="prog-top">
+        <span class="t">서류 준비</span>
+        <span class="n"><span id="doneCount">0</span> <em>/ 17 완료</em></span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" aria-label="서류 준비 진행률">
+        <span id="barFill"></span>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="서류 필터"></div>
+    <p class="filter-hint" id="filterHint">주민센터에서 등본·초본·가족관계증명서도 함께 발급할 수 있어요.</p>
+  </div>
+
+  <main class="list" id="list" aria-label="이주 서류 체크리스트"></main>
+
+  <section class="paper" aria-labelledby="etc-h" style="margin-top:16px">
+    <div class="sec-head">
+      <h2 id="etc-h">꼭 확인할 기타 안내</h2>
+    </div>
+    <ul class="etc">
+      <li><b>공동명의자</b>는 각자가 실물 서류를 준비해 <b>함께 방문</b>해야 합니다.</li>
+      <li><b>배우자가 별도 세대</b>인 경우, 각각의 가족관계증명서와 주민등록등본을 제출해야 합니다.</li>
+      <li>주민등록등본 세대원 중 <b>개명·주민번호 변경·국적 변경</b>이 있는 세대원은 그 세대원의 <b>주민등록초본(상세)</b>를 따로 발급받아 제출해야 합니다.</li>
+      <li>이주비 대출 관련 <b>가압류·가처분·가등기·개인간(대부업체 포함) 근저당권</b> 등 등기부상 제한물권은 해당 은행에 문의하세요.</li>
+      <li><b>해외거주자(내국인)·영주권자·시민권자</b>는 조합 담당 법무사와 개별 상담이 필요합니다.</li>
+      <li><b>추가이주비 대여금</b> 입부서류의 유효기간은 <b>3개월</b>입니다.</li>
+    </ul>
+  </section>
+
+  <section class="paper" aria-labelledby="note-h">
+    <div class="sec-head">
+      <h2 id="note-h">추가 이사 할 일 · 메모</h2>
+      <span class="spacer"></span>
+      <span class="small-label" id="noteCount"></span>
+    </div>
+    <div class="quick" id="quick"></div>
+    <form class="note-form" id="noteForm" autocomplete="off">
+      <input id="noteInput" type="text" maxlength="120" placeholder="예: 이삿짐센터 견적 비교" aria-label="추가 할 일 입력">
+      <button type="submit">추가</button>
+    </form>
+    <ul class="note-list" id="noteList"></ul>
+    <p class="note-empty" id="noteEmpty">이삿짐센터·학교 전학·주소 이전처럼 챙길 일을 적어 두세요.</p>
+  </section>
+
+  <p class="foot">
+    개포주공6·7단지 재건축 정비사업 · 이주계획 및 신탁등기 등 신청 안내<br>
+    체크 표시는 이 폰에 <b>자동 저장</b>되고, 인터넷이 끊겨도 <b>열려요</b>
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- storage ---------------- */
+  var K_DOC = "move_doc_";          // move_doc_1 ... move_doc_17
+  var K_DATE = "move_submit_date";  // "20" | "22"
+  var K_NOTES = "move_custom_notes"; // JSON array of note ids
+  var K_NOTE = "move_note_";        // move_note_<id> -> {text, done}
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  /* ---------------- data ---------------- */
+  var DOCS = [
+    {
+      id: 1, star: true,
+      name: "인감증명서",
+      sub: "본인발급원칙",
+      total: "10부",
+      places: ["주민센터", "본인방문 필수"],
+      must: true,
+      split: "조합 5 · 법무 4 · 은행 1",
+      groups: [
+        { who: "조합", rows: [
+          "이주계획 및 이주신청서",
+          "이주에 따른 이행각서",
+          "건축물 해체·멸실 동의용",
+          "개인정보 이용·공개동의용",
+          "추가이주비 대여 신청 및 반환 확약용"
+        ]},
+        { who: "법무", rows: [
+          "근저당권 2건 설정용 (2부)",
+          "신탁등기용",
+          "금전소비대차 1건 계약용"
+        ]},
+        { who: "은행", rows: ["이주비 대출용"] }
+      ],
+      cautions: [
+        "주민센터에서 본인발급 필수 — 인터넷 발급·본인서명사실확인서로 대체 불가",
+        "일반용으로 발급 → 제출 때 본인이 희망하면 용도 기재 (필수 사항 아님)",
+        "재사용·추가 제출 요청에 따라 인감증명서가 더 필요할 수 있음"
+      ],
+      memo: "★ 세대원 전부 — 인별로 각자 발급"
+    },
+    {
+      id: 2, star: true,
+      name: "주민등록등본(상세)",
+      sub: "미성년자녀 기본증명서(상세) 각 1부 포함",
+      total: "3부",
+      places: ["주민센터", "정부24"],
+      split: "조합 1 · 은행 1 · 법무 1",
+      groups: [
+        { who: "조합", rows: ["이주계획 및 이주신청서"] },
+        { who: "은행", rows: ["이주비 대출용 (+ 미성년자녀 기본증명서(상세) 각 1부)"] },
+        { who: "법무", rows: ["이주계획 및 이주신청서"] }
+      ],
+      cautions: [
+        "‘상세’로 발급 + 세대원 전부 주민등록번호 공개 + 가족관계 표시",
+        "은행 제출분에는 미성년자녀 기본증명서(상세) 각 1부를 함께",
+        "주민센터·구청·정부24에서 발급 가능"
+      ],
+      memo: "제출일 기준 1주일 이내 발급분"
+    },
+    {
+      id: 3,
+      name: "주민등록초본(상세)",
+      sub: "주소이력사항 전부 포함",
+      total: "5부",
+      places: ["주민센터", "정부24"],
+      split: "조합 1 · 법무 3 · 은행 1",
+      groups: [
+        { who: "조합", rows: ["이주계획 및 이주신청서"] },
+        { who: "법무", rows: ["근저당권 2건 및 신탁등기용 (3부)"] },
+        { who: "은행", rows: ["이주비 대출용"] }
+      ],
+      cautions: [
+        "‘상세’ + 초본사항전부포함(주소이력 전부)으로 발급",
+        "주민등록번호 전부 공개로 발급",
+        "주민센터·구청·정부24에서 발급 가능"
+      ]
+    },
+    {
+      id: 4,
+      name: "건물 등기부등본",
+      sub: "말소사항 포함",
+      total: "3부",
+      places: ["인터넷등기소", "등기소·구청"],
+      split: "조합 1 · 법무 1 · 은행 1",
+      groups: [
+        { who: "조합", rows: ["이주계획 및 이주신청서"] },
+        { who: "법무", rows: ["소유자 및 제한물권확인용"] },
+        { who: "은행", rows: ["소유자 및 제한물권확인용"] }
+      ],
+      cautions: [
+        "건물 등기부등본만 발급 (토지 등기부등본 아님)",
+        "말소사항포함 + 공동담보목록 포함으로 발급",
+        "인터넷등기소에서 바로 발급 가능 (등기소·구청도 가능)"
+      ]
+    },
+    {
+      id: 5,
+      name: "전입세대열람표",
+      sub: "본인 소유 세대로 발급",
+      total: "3부",
+      places: ["주민센터·구청", "온라인 불가"],
+      must: true,
+      split: "조합 · 은행 · 법무 확인용 3부",
+      groups: [
+        { who: "공통", rows: ["전입세대 확인용 3부 (조합·은행·법무)"] }
+      ],
+      cautions: [
+        "반드시 본인 소유 세대(개포주공6·7단지아파트 O동 OOOO호)로 발급",
+        "주민센터·구청에서만 발급 (온라인 발급 불가)"
+      ]
+    },
+    {
+      id: 6,
+      name: "국세완납증명서",
+      sub: "대출 신청용",
+      total: "2부",
+      places: ["정부24·홈택스", "세무서"],
+      split: "조합 1 · 은행 1",
+      groups: [
+        { who: "조합", rows: ["대출 신청용"] },
+        { who: "은행", rows: ["대출 신청용"] }
+      ],
+      cautions: [
+        "정부24·홈택스에서 바로 발급 가능",
+        "세무서에서도 발급 가능"
+      ]
+    },
+    {
+      id: 7, star: true,
+      name: "지방세 납세증명서",
+      sub: "주민번호 공개원칙 · 양식 “별첨”",
+      total: "3부",
+      places: ["주민센터·구청", "위택스 불가"],
+      must: true,
+      split: "조합 1 · 법무 1 · 은행 1",
+      groups: [
+        { who: "조합", rows: ["대출 신청용 — “그 밖의 목적”으로 제출"] },
+        { who: "법무", rows: ["신탁등기용 — “부동산신탁등기용”으로 제출"] },
+        { who: "은행", rows: ["대출 신청용 — “그 밖의 목적”으로 제출"] }
+      ],
+      cautions: [
+        "반드시 주민센터·구청에서 발급 — 정부24·위택스 발급분은 사용 불가!",
+        "용도를 위와 같이 지정해 발급 (별첨 양식)",
+        "주민등록번호 공개 원칙"
+      ],
+      memo: "위택스 안 됨 — 꼭 주민센터에서"
+    },
+    {
+      id: 8,
+      name: "가족관계증명서",
+      sub: "대표조합원만",
+      total: "1부",
+      places: ["주민센터", "정부24"],
+      split: "은행 1",
+      groups: [
+        { who: "은행", rows: ["이주비 대출용"] }
+      ],
+      cautions: [
+        "차주(대표조합원) 기준으로 발급",
+        "대표조합원 1명만 준비 (공동명의여도 대표만)",
+        "주민센터·구청·정부24에서 발급 가능"
+      ]
+    },
+    {
+      id: 9,
+      name: "등기권리증",
+      sub: "원본 제출",
+      total: "원본",
+      places: ["법무", "원본 지참"],
+      split: "법무 1 (원본)",
+      groups: [
+        { who: "법무", rows: ["근저당권 설정 및 신탁등기용 (원본)"] }
+      ],
+      cautions: [
+        "분실 시 확인서면 작성 — 본인 방문 원칙, 비용 본인 부담",
+        "공유자가 있으면 전원 방문"
+      ]
+    },
+    {
+      id: 10,
+      name: "신분증 사본",
+      sub: "앞·뒷면 3부",
+      total: "3부",
+      places: ["조합·은행·법무", "지참"],
+      split: "조합 1 · 은행 1 · 법무 1",
+      groups: [
+        { who: "공통", rows: ["본인 확인용 — 앞·뒷면 3부"] }
+      ],
+      cautions: [
+        "주민등록증·운전면허증만 인정",
+        "신 여권·모바일신분증은 불가"
+      ]
+    },
+    {
+      id: 11,
+      name: "인감도장",
+      sub: "방문 시 지참",
+      total: "지참",
+      places: ["방문 지참"],
+      split: "각종 서류 날인용",
+      groups: [
+        { who: "공통", rows: ["서류 날인용 — 방문 시 지참"] }
+      ],
+      cautions: [
+        "공유자가 있으면 전원 지참"
+      ]
+    },
+    {
+      id: 12,
+      name: "통장개설 (제일은행)",
+      sub: "대표조합원 명의",
+      total: "신규 1",
+      places: ["제일은행"],
+      split: "은행 1",
+      groups: [
+        { who: "은행", rows: ["이주비 대출 지급용 계좌 신규 개설"] }
+      ],
+      cautions: [
+        "제일은행에서 대표조합원 명의로 개설",
+        "이주비 대출금이 들어오는 계좌"
+      ]
+    },
+    {
+      id: 13,
+      name: "통장사본",
+      sub: "대표조합원만",
+      total: "2부",
+      places: ["조합", "법무"],
+      split: "조합 1 · 법무 1",
+      groups: [
+        { who: "조합", rows: ["이주비 대출 지급용"] },
+        { who: "법무", rows: ["채권 확인용"] }
+      ],
+      cautions: [
+        "대표조합원 명의 통장사본"
+      ]
+    },
+    {
+      id: 14,
+      name: "임대차계약서 (전세·월세)",
+      sub: "세입자가 있는 세대만",
+      total: "사본 2부",
+      places: ["조합", "법무"],
+      split: "조합 1 · 법무 1",
+      groups: [
+        { who: "공통", rows: ["현 세입자 확인용 — 사본 2부"] }
+      ],
+      cautions: [
+        "세입자가 거주하고 있는 세대만 해당",
+        "전세·월세 계약서 사본"
+      ]
+    },
+    {
+      id: 15,
+      name: "임대차계약서 또는 이삿짐계약서",
+      sub: "이주일정 확정 시 30일 전까지 제출",
+      total: "사본 2부",
+      places: ["조합", "은행"],
+      split: "조합 1 · 은행 1",
+      groups: [
+        { who: "공통", rows: ["이주사실 확인용 — 사본 2부"] }
+      ],
+      cautions: [
+        "이주일정 확정 시 최소 30일 전까지 이주관리센터에 제출",
+        "임대차계약서 또는 이삿짐계약서 사본"
+      ],
+      memo: "30일 전 제출 시한 놓치지 않기"
+    },
+    {
+      id: 16,
+      name: "소득증빙자료",
+      sub: "대출심사용",
+      total: "1부",
+      places: ["은행"],
+      split: "은행 1",
+      groups: [
+        { who: "은행", rows: ["대출심사용 (이주비대출)"] }
+      ],
+      cautions: [
+        "소득증빙자료 참고 — 은행에 확인"
+      ]
+    },
+    {
+      id: 17,
+      name: "금융거래확인서",
+      sub: "기존 담보대출이 있을 때",
+      total: "1부",
+      places: ["기존 대출 금융기관"],
+      split: "은행 1",
+      groups: [
+        { who: "은행", rows: ["대출심사용"] }
+      ],
+      cautions: [
+        "개포주공6·7단지아파트 담보대출이 있으면 기존 대출 금융기관에서 발급"
+      ]
+    }
+  ];
+
+  var CATS = [
+    { key: "all",   label: "전체" },
+    { key: "jumin", label: "🏛️ 주민센터 필수",
+      test: function (d) { return d.must === true; } },
+    { key: "online", label: "💻 인터넷 가능",
+      test: function (d) { return [2, 3, 4, 6, 8].indexOf(d.id) > -1; } },
+    { key: "bench", label: "🏦 은행·지참·계약",
+      test: function (d) { return d.id >= 9; } },
+    { key: "star",  label: "⭐ 별표 핵심",
+      test: function (d) { return d.star === true; } }
+  ];
+
+  var HINTS = {
+    all: "주민센터에서 등본·초본·가족관계증명서도 함께 발급할 수 있어요.",
+    jumin: "인감증명서·전입세대열람표·지방세 납세증명서는 주민센터 방문이 꼭 필요해요.",
+    online: "정부24·인터넷등기소·홈택스에서 집에서 바로 발급할 수 있어요.",
+    bench: "제일은행 방문·지참·계약서 준비물이에요.",
+    star: "안내문에 별표(★)로 강조된 핵심 서류예요."
+  };
+
+  var QUICK = [
+    "이삿짐센터 예약·견적",
+    "학교 전학 서류",
+    "전입신고·주소 이전",
+    "인터넷·가스·전기 이전",
+    "우편물 주소 변경",
+    "관리사무소 이사 신고"
+  ];
+
+  /* ---------------- date ---------------- */
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function submitDate(d) { return new Date(2026, 11, d); }
+  function validRange(d) {
+    var s = submitDate(d);
+    var start = new Date(2026, 11, d - 7);
+    var end = new Date(2026, 11, d - 1);
+    return { start: start, end: end, submit: s };
+  }
+  function md(dt) { return (dt.getMonth() + 1) + "/" + dt.getDate(); }
+  function mdd(dt) { return md(dt) + "(" + WEEK[dt.getDay()] + ")"; }
+  function full(dt) { return dt.getFullYear() + "년 " + (dt.getMonth() + 1) + "월 " + dt.getDate() + "일"; }
+  function dayDiff(a, b) {
+    var x = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+    var y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((y - x) / 86400000);
+  }
+
+  var currentDate = "22";
+
+  function renderDate() {
+    var r = validRange(parseInt(currentDate, 10));
+    document.getElementById("rangeText").textContent =
+      (r.start.getMonth() + 1) + "월 " + r.start.getDate() + "일(" + WEEK[r.start.getDay()] + ")" +
+      " ~ " + (r.end.getMonth() + 1) + "월 " + r.end.getDate() + "일(" + WEEK[r.end.getDay()] + ")";
+
+    var today = new Date();
+    var toStart = dayDiff(today, r.start);
+    var toEnd = dayDiff(today, r.end);
+    var toSubmit = dayDiff(today, r.submit);
+
+    var st = document.getElementById("statusText");
+    var msg = document.getElementById("statusMsg");
+    st.className = "date-status";
+
+    if (toStart > 0) {
+      st.className = "date-status wait";
+      msg.innerHTML = "오늘(" + md(today) + ")은 아직 이릅니다. <b>" + mdd(r.start) +
+        "부터</b> 발급하세요. (발급 시작까지 " + toStart + "일)";
+    } else if (toEnd < 0) {
+      st.className = "date-status over";
+      msg.innerHTML = "발급 기간이 지났어요. 제출일을 다시 확인해 주세요.";
+    } else {
+      msg.innerHTML = "지금 발급 가능한 기간이에요. <b>" + mdd(r.end) + "까지</b> 발급분이 유효해요. (제출까지 " +
+        (toSubmit > 0 ? "D-" + toSubmit : "오늘") + ")";
+    }
+
+    var btns = document.querySelectorAll(".date-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-date") === currentDate ? "true" : "false");
+    }
+  }
+
+  /* ---------------- docs ---------------- */
+  function isDone(id) { return lsGet(K_DOC + id) === "1"; }
+
+  function buildCard(d) {
+    var el = document.createElement("article");
+    el.className = "card" + (isDone(d.id) ? " done" : "");
+    el.setAttribute("data-id", String(d.id));
+
+    var places = d.places.map(function (p) {
+      return '<span class="bdg">' + p + "</span>";
+    }).join("");
+
+    var groups = "";
+    if (d.groups) {
+      groups = d.groups.map(function (g) {
+        return '<div class="grp"><span class="who">' + g.who + "</span><ul>" +
+          g.rows.map(function (r) { return "<li>" + r + "</li>"; }).join("") +
+          "</ul></div>";
+      }).join("");
+    }
+
+    var cautions = "";
+    if (d.cautions && d.cautions.length) {
+      cautions = '<div class="caution"><div class="ch">주의사항</div><ul>' +
+        d.cautions.map(function (c) { return "<li>" + c + "</li>"; }).join("") +
+        "</ul></div>";
+    }
+
+    var memo = d.memo ? '<div class="memo"><span class="pen">✎</span><span>' + d.memo + "</span></div>" : "";
+
+    el.innerHTML =
+      '<button class="tick" type="button" role="checkbox" aria-checked="' + (isDone(d.id) ? "true" : "false") +
+        '" aria-label="' + d.name + ' 준비 완료">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>' +
+      "</button>" +
+      '<div class="body">' +
+        '<div class="head">' +
+          "<h3><span class=\"no\">" + (d.id < 10 ? "0" + d.id : d.id) + "</span>" +
+            '<span class="nm">' + d.name + "</span>" +
+            (d.sub ? '<span class="sub">' + d.sub + "</span>" : "") + "</h3>" +
+          (d.star ? '<span class="star" title="별표 핵심">★</span>' : "") +
+          '<span class="done-tag">완료</span>' +
+        "</div>" +
+        '<div class="tags"><span class="bdg copies">' + d.total + "</span>" + places + "</div>" +
+        '<div class="split">' + d.split + "</div>" +
+        '<div class="detail">' + groups + cautions + memo + "</div>" +
+      "</div>" +
+      '<button class="chev" type="button" aria-label="상세 보기" aria-expanded="false">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>' +
+      "</button>";
+
+    return el;
+  }
+
+  var activeCat = "all";
+  try { activeCat = sessionStorage.getItem("move_filter") || "all"; } catch (e) {}
+
+  function renderList() {
+    var list = document.getElementById("list");
+    var cat = CATS.filter(function (c) { return c.key === activeCat; })[0] || CATS[0];
+    var shown = DOCS.filter(function (d) { return !cat.test || cat.test(d); });
+
+    list.innerHTML = "";
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty">해당하는 서류가 없어요.</div>';
+    } else {
+      shown.forEach(function (d) { list.appendChild(buildCard(d)); });
+    }
+
+    var hint = document.getElementById("filterHint");
+    hint.textContent = HINTS[cat.key] || HINTS.all;
+  }
+
+  function updateProgress() {
+    var done = DOCS.filter(function (d) { return isDone(d.id); }).length;
+    document.getElementById("doneCount").textContent = done;
+    document.getElementById("barFill").style.width = (done / DOCS.length * 100) + "%";
+    var bar = document.querySelector(".bar");
+    bar.setAttribute("aria-valuenow", done);
+  }
+
+  function toggleDoc(id) {
+    var key = K_DOC + id;
+    var next = lsGet(key) === "1" ? "0" : "1";
+    lsSet(key, next);
+
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    if (card) {
+      card.classList.toggle("done", next === "1");
+      var tick = card.querySelector(".tick");
+      if (tick) tick.setAttribute("aria-checked", next === "1" ? "true" : "false");
+    }
+    updateProgress();
+  }
+
+  /* card interactions (delegated) */
+  document.getElementById("list").addEventListener("click", function (ev) {
+    var card = ev.target.closest(".card");
+    if (!card) return;
+    var id = parseInt(card.getAttribute("data-id"), 10);
+
+    if (ev.target.closest(".tick")) {
+      toggleDoc(id);
+      return;
+    }
+    var isOpen = card.classList.toggle("open");
+    var chev = card.querySelector(".chev");
+    if (chev) chev.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    var lbl = card.querySelector(".chev");
+    if (lbl) lbl.setAttribute("aria-label", isOpen ? "상세 접기" : "상세 보기");
+  });
+
+  /* ---------------- filters ---------------- */
+  function renderChips() {
+    var box = document.getElementById("chips");
+    box.innerHTML = "";
+    CATS.forEach(function (c) {
+      var n = c.key === "all" ? DOCS.length : DOCS.filter(function (d) { return c.test(d); }).length;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", c.key === activeCat ? "true" : "false");
+      b.setAttribute("data-cat", c.key);
+      b.innerHTML = c.label + "<b>" + n + "</b>";
+      b.addEventListener("click", function () {
+        activeCat = c.key;
+        try { sessionStorage.setItem("move_filter", activeCat); } catch (e) {}
+        renderChips();
+        renderList();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------------- date buttons ---------------- */
+  (function initDate() {
+    var saved = lsGet(K_DATE);
+    if (saved === "20" || saved === "22") currentDate = saved;
+
+    var btns = document.querySelectorAll(".date-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        currentDate = this.getAttribute("data-date");
+        lsSet(K_DATE, currentDate);   // saved only on tap
+        renderDate();
+      });
+    }
+    renderDate();
+  })();
+
+  /* ---------------- notes ---------------- */
+  function readNote(id) {
+    var raw = lsGet(K_NOTE + id);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return { text: raw, done: false }; }
+  }
+  function readNoteIndex() {
+    var raw = lsGet(K_NOTES);
+    if (!raw) return [];
+    try {
+      var a = JSON.parse(raw);
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function writeNoteIndex(arr) { lsSet(K_NOTES, JSON.stringify(arr)); }
+
+  function renderNotes() {
+    var ids = readNoteIndex();
+    var list = document.getElementById("noteList");
+    var empty = document.getElementById("noteEmpty");
+    list.innerHTML = "";
+
+    var count = 0, doneCount = 0;
+    ids.forEach(function (id) {
+      var n = readNote(id);
+      if (!n) return;
+      count++;
+      if (n.done) doneCount++;
+
+      var li = document.createElement("li");
+      li.className = "note-item" + (n.done ? " done" : "");
+      li.setAttribute("data-nid", id);
+      li.innerHTML =
+        '<button class="tick" type="button" role="checkbox" aria-checked="' + (n.done ? "true" : "false") +
+          '" aria-label="완료 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>' +
+        '<span class="txt"></span>' +
+        '<button class="del" type="button" aria-label="삭제">×</button>';
+      li.querySelector(".txt").textContent = n.text;
+      list.appendChild(li);
+    });
+
+    empty.style.display = count ? "none" : "block";
+    document.getElementById("noteCount").textContent = count ? doneCount + " / " + count + " 완료" : "";
+  }
+
+  function addNote(text) {
+    text = (text || "").trim();
+    if (!text) return;
+    var id = "n" + Date.now() + Math.floor(Math.random() * 1000);
+    lsSet(K_NOTE + id, JSON.stringify({ text: text, done: false }));
+    var ids = readNoteIndex();
+    ids.push(id);
+    writeNoteIndex(ids);
+    renderNotes();
+  }
+
+  (function initNotes() {
+    var quick = document.getElementById("quick");
+    QUICK.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "+ " + q;
+      b.addEventListener("click", function () {
+        addNote(q);
+        b.disabled = true;
+        b.style.opacity = ".45";
+      });
+      quick.appendChild(b);
+    });
+
+    document.getElementById("noteForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var inp = document.getElementById("noteInput");
+      addNote(inp.value);
+      inp.value = "";
+      inp.blur();
+    });
+
+    document.getElementById("noteList").addEventListener("click", function (ev) {
+      var item = ev.target.closest(".note-item");
+      if (!item) return;
+      var id = item.getAttribute("data-nid");
+
+      if (ev.target.closest(".del")) {
+        var n0 = readNote(id);
+        var ok = true;
+        // two-tap delete guard
+        if (!item.classList.contains("confirm")) {
+          item.classList.add("confirm");
+          var t = item.querySelector(".txt");
+          if (t && n0) { t.dataset.orig = n0.text; t.textContent = "한 번 더 누르면 삭제돼요"; }
+          setTimeout(function () {
+            item.classList.remove("confirm");
+            if (t && t.dataset.orig) t.textContent = t.dataset.orig;
+          }, 2600);
+          return;
+        }
+        lsDel(K_NOTE + id);
+        writeNoteIndex(readNoteIndex().filter(function (x) { return x !== id; }));
+        renderNotes();
+        return;
+      }
+
+      if (ev.target.closest(".tick")) {
+        var n = readNote(id);
+        if (!n) return;
+        n.done = !n.done;
+        lsSet(K_NOTE + id, JSON.stringify(n));
+        renderNotes();
+      }
+    });
+  })();
+
+  /* ---------------- boot ---------------- */
+  renderChips();
+  renderList();
+  updateProgress();
+  renderNotes();
+
+  /* ---------------- PWA (이 페이지만 제어하는 전용 서비스 워커) ---------------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      try {
+        navigator.serviceWorker.register("./sw-moving.js", { scope: "./moving.html" }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

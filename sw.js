@@ -29,7 +29,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL_CACHE && k.indexOf('moving-') !== 0).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -86,6 +86,13 @@ self.addEventListener('fetch', (event) => {
   // (별도 공개 페이지가 앱 오프라인 껍데기 캐시를 덮어쓰지 않도록 한다.)
   if (url.pathname.endsWith('/news.html') || url.pathname.endsWith('/news_data.json')) {
     event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
+
+  // 이주·이사 대시보드(moving.html)는 전용 서비스워커(sw-moving.js)가 맡는다.
+  // 여기서 응답을 가로채면 페이지 이동분이 index.html 캐시를 덮어쓰므로 그대로 통과시킨다.
+  if (url.pathname.endsWith('/moving.html') || url.pathname.endsWith('/manifest-moving.json') ||
+      url.pathname.indexOf('moving-icon-') > -1 || url.pathname.endsWith('/sw-moving.js')) {
     return;
   }
 
