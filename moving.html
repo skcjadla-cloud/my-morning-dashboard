@@ -6,9 +6,7 @@
 <title>개포6·7 이주·이사 대시보드</title>
 <meta name="description" content="개포주공6·7단지 이주·이사 서류 체크리스트 — 제출일별 발급 기간과 17종 서류 준비 상태">
 <meta name="theme-color" content="#FAF5EA">
-<meta name="theme-color" content="#FAF5EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1B211F" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,28 +36,6 @@
     --shadow:0 6px 20px rgba(120,104,72,.09);
     --shadow-sm:0 2px 8px rgba(120,104,72,.07);
     --dot:rgba(120,104,72,.10);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --paper:#1B211F;
-      --paper-2:#212926;
-      --card:#252D2A;
-      --ink:#E7F0EA;
-      --ink-2:#96A69D;
-      --line:#37423E;
-      --line-2:#2E3834;
-      --mint:#7DCBAB;
-      --mint-2:#294038;
-      --mint-ink:#B4E7D2;
-      --mint-deep:#8ED6B8;
-      --gold:#E8B45F;
-      --peach:#D8A67C;
-      --ill-cream:#F1ECDD;
-      --ill-box:#6E5C44;
-      --shadow:0 6px 20px rgba(0,0,0,.28);
-      --shadow-sm:0 2px 8px rgba(0,0,0,.22);
-      --dot:rgba(255,255,255,.055);
-    }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{background:var(--paper)}
@@ -221,11 +197,11 @@
 
   /* ---------- sticky progress + filters ---------- */
   .sticky{
-    position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;
+    position:sticky;top:0;z-index:20;
     padding:10px 0 8px;
     margin:0 -16px 6px;
     max-width:calc(100% + 32px);
-    background:linear-gradient(var(--paper) 72%, rgba(0,0,0,0));
+    background:linear-gradient(var(--paper) 65%, var(--paper) 88%, rgba(0,0,0,0));
     -webkit-backdrop-filter:blur(6px);
     backdrop-filter:blur(6px);
   }
@@ -269,10 +245,6 @@
     background:var(--ink);color:var(--paper);border-color:var(--ink);
   }
   .chip[aria-pressed="true"] b{color:var(--mint)}
-  @media (prefers-color-scheme: dark){
-    .chip[aria-pressed="true"]{background:var(--mint-2);color:var(--mint-ink);border-color:var(--mint)}
-    .chip[aria-pressed="true"] b{color:var(--mint-ink)}
-  }
   .filter-hint{
     font-size:11px;color:var(--ink-2);padding:2px 16px 4px;margin:0 0 2px;
   }
@@ -351,9 +323,6 @@
   }
   .bdg.copies{background:var(--mint-2);color:var(--mint-ink);border-color:rgba(119,191,163,.4)}
   .bdg.must{background:#FBEDE0;color:#A76C34;border-color:#F2DCC6}
-  @media (prefers-color-scheme: dark){
-    .bdg.must{background:#3A2F22;color:#E7B98A;border-color:#4A3B2B}
-  }
   .split{font-size:11px;color:var(--ink-2);margin-top:6px;line-height:1.4}
 
   .detail{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
@@ -469,6 +438,141 @@
   }
   .foot b{color:var(--mint-ink)}
 
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:env(safe-area-inset-top, 0px);z-index:30;
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    margin:0 -16px 10px;
+    padding:8px 16px 9px;
+    background:linear-gradient(var(--paper) 78%, rgba(0,0,0,0));
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .tab{
+    appearance:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    min-width:0;
+    font-family:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;
+    padding:9px 5px;
+    border-radius:14px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink-2);
+    white-space:nowrap;overflow:hidden;
+    transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
+  }
+  .tab:active{transform:scale(.985)}
+  .tab .ti{font-size:14px;line-height:1}
+  .tab .tn{
+    flex:none;font-family:'Jua','Pretendard',sans-serif;font-weight:400;
+    font-size:11.5px;line-height:1.35;
+    padding:1px 6px;border-radius:999px;
+    background:var(--paper-2);border:1px solid var(--line-2);color:var(--ink-2);
+  }
+  .tab[aria-selected="true"]{
+    background:var(--mint-2);
+    border-color:var(--mint);
+    color:var(--mint-ink);
+    box-shadow:0 2px 10px rgba(119,191,163,.22);
+  }
+  .tab[aria-selected="true"] .tn{
+    background:var(--card);border-color:rgba(119,191,163,.5);color:var(--mint-ink);
+  }
+  .tab:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+  .pane{display:block}
+  .pane[hidden]{display:none !important}
+  .pane .sticky{top:calc(env(safe-area-inset-top, 0px) + var(--tabh,52px))}
+
+  .sub-prep,.rules-prep{display:none}
+  body[data-tab="prep"] .sub-doc,
+  body[data-tab="prep"] .rules-doc{display:none}
+  body[data-tab="prep"] .sub-prep{display:block}
+  body[data-tab="prep"] .rules-prep{display:flex}
+
+  /* ---------- 이사 준비 ---------- */
+  .pgroup{margin-bottom:16px}
+  .pgroup:last-child{margin-bottom:4px}
+  .pgroup-head{display:flex;align-items:center;gap:7px;margin:0 2px 8px}
+  .pgroup-head .pdot{
+    width:7px;height:7px;border-radius:2px;flex:none;
+    background:var(--mint);transform:rotate(45deg);
+  }
+  .pgroup-head h2{
+    margin:0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;
+    font-size:15px;letter-spacing:-.01em;
+  }
+  .pgroup-head .cnt{
+    margin-left:auto;font-size:11px;color:var(--ink-2);
+    padding:1px 8px;border-radius:999px;
+    background:var(--paper-2);border:1px solid var(--line-2);
+  }
+  .pgroup-head .cnt b{font-weight:700;color:var(--mint-ink)}
+
+  .pcard{
+    position:relative;display:flex;align-items:flex-start;gap:11px;
+    padding:12px 13px 12px 12px;margin-bottom:8px;
+    border-radius:16px;border:1px solid var(--line);
+    background:var(--card);
+    box-shadow:var(--shadow-sm);
+    transition:background .2s,border-color .2s;
+  }
+  .pcard:last-child{margin-bottom:0}
+  .pcard.done{
+    background:linear-gradient(180deg,var(--mint-2),var(--card) 92%);
+    border-color:rgba(119,191,163,.6);
+  }
+  .pcard.done .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .pcard.done .tick svg path{stroke-dashoffset:0}
+  .pcard.done .tick svg{stroke:#FFFFFF}
+  .pbody{flex:1;min-width:0}
+  .phead{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .phead .pno{
+    flex:none;font-family:'Jua',sans-serif;font-size:11px;
+    color:var(--ink-2);min-width:15px;
+  }
+  .pname{
+    flex:1;min-width:0;
+    font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
+  }
+  .pcard.done .pname{
+    text-decoration:line-through;text-decoration-thickness:1.5px;
+    text-decoration-color:var(--mint-deep);color:var(--ink-2);
+  }
+  .pcard .done-tag{margin-top:0;flex:none}
+  .pcard.done .done-tag{display:inline-block}
+  .psub{margin:2px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.42}
+  .pmemo{
+    display:flex;align-items:center;gap:6px;margin-top:8px;
+    padding:0 9px;
+    background:var(--paper-2);
+    border:1px solid var(--line-2);border-radius:11px;
+    transition:border-color .16s,background .16s;
+  }
+  .pmemo:focus-within{border-color:var(--mint);background:var(--card)}
+  .pmemo .pen{flex:none;font-size:11px;color:var(--ink-2);line-height:1}
+  .pmemo input{
+    flex:1;min-width:0;width:100%;
+    font-family:inherit;font-size:12.5px;color:var(--ink);
+    background:none;border:0;outline:none;
+    padding:9px 0;line-height:1.4;
+  }
+  .pmemo input::placeholder{color:var(--ink-2);opacity:.75}
+
+  .pdel{
+    appearance:none;background:none;border:0;cursor:pointer;
+    flex:none;font-size:15px;line-height:1.1;
+    padding:0 1px;margin-left:2px;
+    color:var(--ink-2);
+  }
+  .pcard.confirm .pdel{color:#C0604F;font-size:10.5px;font-weight:700;letter-spacing:-.01em}
+
+  .prep-cheer{
+    margin:8px 0 0;font-size:12px;font-weight:700;color:var(--mint-ink);
+    display:flex;align-items:center;gap:5px;
+  }
+  .prep-cheer[hidden]{display:none}
+
   @media (min-width:720px){
     h1{font-size:26px}
     .card{padding:15px 16px}
@@ -484,7 +588,8 @@
       <div class="hero-txt">
         <p class="kicker">개포주공 6·7단지 재건축</p>
         <h1>이주·이사 준비 대시보드</h1>
-        <p class="hero-sub">기본 + 추가이주비 대출 · 신탁등기 신청 서류 17종</p>
+        <p class="hero-sub sub-doc">기본 + 추가이주비 대출 · 신탁등기 신청 서류 17종</p>
+        <p class="hero-sub sub-prep">이사 전에 챙길 13가지 · 견적과 연락처 메모</p>
       </div>
       <svg class="hero-ill" viewBox="0 0 140 96" aria-hidden="true">
         <ellipse class="sh" cx="70" cy="88" rx="52" ry="5.5"/>
@@ -507,12 +612,30 @@
         <circle cx="107" cy="80" r="3" fill="#F4EDDD" opacity=".75"/>
       </svg>
     </div>
-    <ul class="rules">
+    <ul class="rules rules-doc">
       <li>주민등록번호 <b>전부 공개</b> 발급</li>
       <li>인별 기준 · <b>공유자 각자 발급</b></li>
       <li>동선 <b>주민센터 → 제일은행</b></li>
     </ul>
+    <ul class="rules rules-prep">
+      <li>체크·메모 <b>자동 저장</b></li>
+      <li>메모에 <b>업체·견적·연락처</b></li>
+      <li>항목은 <b>직접 추가</b> 가능</li>
+    </ul>
   </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="이사 대시보드 탭">
+    <button class="tab" type="button" role="tab" id="tab-docs" data-tab="docs"
+            aria-selected="true" aria-controls="paneDocs" tabindex="0">
+      <span class="ti" aria-hidden="true">📋</span><span>이주 서류</span><span class="tn" id="tabDocsN">17</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-prep" data-tab="prep"
+            aria-selected="false" aria-controls="panePrep" tabindex="-1">
+      <span class="ti" aria-hidden="true">🏡</span><span>이사 준비</span><span class="tn" id="tabPrepN">13</span>
+    </button>
+  </nav>
+
+  <div class="pane" id="paneDocs" role="tabpanel" aria-labelledby="tab-docs" tabindex="0">
 
   <section class="paper" aria-labelledby="date-h">
     <div class="date-head">
@@ -588,12 +711,47 @@
       <button type="submit">추가</button>
     </form>
     <ul class="note-list" id="noteList"></ul>
-    <p class="note-empty" id="noteEmpty">이삿짐센터·학교 전학·주소 이전처럼 챙길 일을 적어 두세요.</p>
+    <p class="note-empty" id="noteEmpty">이사짐센터·학교 전학·주소 이전처럼 챙길 일을 적어 두세요.</p>
   </section>
+  </div><!-- /paneDocs -->
+
+  <div class="pane" id="panePrep" role="tabpanel" aria-labelledby="tab-prep" tabindex="0" hidden>
+
+    <div class="sticky">
+      <div class="inner">
+        <div class="prog-top">
+          <span class="t">이사 준비</span>
+          <span class="n"><span id="prepDone">0</span> <em>/ <span id="prepTotal">13</span> 완료</em></span>
+        </div>
+        <div class="bar" id="prepBar" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-label="이사 준비 진행률">
+          <span id="prepFill"></span>
+        </div>
+        <p class="prep-cheer" id="prepCheer" hidden>🎉 이사 준비 다 끝났어요</p>
+      </div>
+      <div class="chips" id="prepChips" role="group" aria-label="이사 준비 분류"></div>
+      <p class="filter-hint" id="prepHint">체크하면 완료로 바뀌고, 메모는 항목마다 따로 저장돼요.</p>
+    </div>
+
+    <div id="prepList" aria-label="이사 준비 체크리스트"></div>
+
+    <section class="paper" aria-labelledby="padd-h" style="margin-top:18px">
+      <div class="sec-head">
+        <h2 id="padd-h">항목 직접 추가</h2>
+        <span class="spacer"></span>
+        <span class="small-label" id="customCount"></span>
+      </div>
+      <form class="note-form" id="prepAddForm" autocomplete="off">
+        <input id="prepAddInput" type="text" maxlength="60" placeholder="예: 인터넷 이전 신청" aria-label="이사 준비 항목 추가">
+        <button type="submit">추가</button>
+      </form>
+      <p class="note-empty">생각날 때마다 추가하면 ‘직접 추가’ 묶음에 쌓여요.</p>
+    </section>
+
+  </div><!-- /panePrep -->
 
   <p class="foot">
     개포주공6·7단지 재건축 정비사업 · 이주계획 및 신탁등기 등 신청 안내<br>
-    체크 표시는 이 폰에 <b>자동 저장</b>되고, 인터넷이 끊겨도 <b>열려요</b>
+    체크 표시는 이 폰에 <b>자동 저장</b>돼요
   </p>
 </div>
 
@@ -1247,11 +1405,352 @@
     });
   })();
 
+  /* ================= 탭 ================= */
+  var K_TAB = "moving_tab";          // sessionStorage: "docs" | "prep"
+  var tabsEl = document.getElementById("tabs");
+  var paneDocs = document.getElementById("paneDocs");
+  var panePrep = document.getElementById("panePrep");
+
+  function measureTabh() {
+    var h = tabsEl ? tabsEl.offsetHeight : 0;
+    document.documentElement.style.setProperty("--tabh", (h || 52) + "px");
+  }
+
+  function setTab(t, persist) {
+    if (t !== "prep") t = "docs";
+    document.body.setAttribute("data-tab", t);
+    paneDocs.hidden = (t !== "docs");
+    panePrep.hidden = (t !== "prep");
+
+    var btns = tabsEl.querySelectorAll(".tab");
+    for (var i = 0; i < btns.length; i++) {
+      var sel = btns[i].getAttribute("data-tab") === t;
+      btns[i].setAttribute("aria-selected", sel ? "true" : "false");
+      btns[i].tabIndex = sel ? 0 : -1;
+    }
+    if (persist) { try { sessionStorage.setItem(K_TAB, t); } catch (e) {} }
+
+    measureTabh();
+
+    // 탭을 바꾸면 새 탭 내용이 바로 아래에 오도록 스크롤을 맞춘다.
+    // (.pane 은 sticky 가 아니라 offsetTop 이 고정값이다)
+    var pane = t === "prep" ? panePrep : paneDocs;
+    var y = pane.offsetTop - (tabsEl.offsetHeight || 0);
+    if (y < 0) y = 0;
+    if (window.scrollY > y) window.scrollTo(0, y);
+  }
+
+  tabsEl.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".tab");
+    if (!b) return;
+    setTab(b.getAttribute("data-tab"), true);
+  });
+
+  tabsEl.addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    var next = document.body.getAttribute("data-tab") === "prep" ? "docs" : "prep";
+    setTab(next, true);
+    var nb = tabsEl.querySelector('.tab[data-tab="' + next + '"]');
+    if (nb) nb.focus();
+    ev.preventDefault();
+  });
+
+  window.addEventListener("resize", measureTabh);
+
+  /* ================= 이사 준비 ================= */
+  var K_PDONE = "moving_prep_done_";     // moving_prep_done_<id> -> "1" | "0"
+  var K_PNOTE = "moving_prep_note_";     // moving_prep_note_<id> -> 한 줄 메모
+  var K_PCUSTOM = "moving_prep_custom";  // JSON [{id, text}]
+  var K_PFILTER = "moving_prep_filter";  // sessionStorage
+
+  var PREP = [
+    { id: 1,  cat: "deal", name: "중개수수료 협의하기", sub: "이사 갈 집 계약 · 요율 확인" },
+    { id: 2,  cat: "deal", name: "벽지 알아보기", sub: "교체 범위와 견적 확인" },
+    { id: 3,  cat: "deal", name: "입주청소 알아보기", sub: "입주일 앞 예약" },
+    { id: 4,  cat: "deal", name: "이사짐센터 알아보기", sub: "2~3곳 견적 비교" },
+    { id: 5,  cat: "home", name: "냉장고 알아보기", sub: "설치일 · 기존 제품 처리까지" },
+    { id: 6,  cat: "home", name: "두 자녀 책상·침대 구입하기", sub: "배송·조립 일정 확인" },
+    { id: 7,  cat: "home", name: "소파 알아보기", sub: "자리 실측 후 결정" },
+    { id: 8,  cat: "wrap", name: "전입신고", sub: "이사 후 14일 이내" },
+    { id: 9,  cat: "wrap", name: "관리비 정산하기", sub: "관리사무소 · 검진일 기준" },
+    { id: 10, cat: "wrap", name: "우유 끊기", sub: "우유업체에 해지 연락" },
+    { id: 11, cat: "wrap", name: "정수기 주소 교체하기", sub: "이전 설치 신청" },
+    { id: 12, cat: "wrap", name: "딜라이브 연락하기", sub: "이전 설치 · 해지 확인" },
+    { id: 13, cat: "wrap", name: "도시가스 연락하기", sub: "전출 정산 · 전입 신청" }
+  ];
+
+  var PREP_CATS = [
+    { key: "deal",   label: "계약·이사·청소" },
+    { key: "home",   label: "가구·가전" },
+    { key: "wrap",   label: "해지·주소변경·정산" },
+    { key: "custom", label: "내가 추가한 항목" }
+  ];
+  var PREP_EMO = { all: "전체", deal: "📝", home: "🛋", wrap: "🔑", custom: "✏️" };
+  var PREP_HINTS = {
+    all:    "체크하면 완료로 바뀌고, 메모는 항목마다 따로 저장돼요.",
+    deal:   "이사 전에 확정할 계약·업체 항목이에요.",
+    home:   "가구·가전은 배송·설치 일정까지 같이 정해 두세요.",
+    wrap:   "이사 전후로 연락할 해지·주소 변경·정산 항목이에요.",
+    custom: "직접 추가한 항목이에요."
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function pDone(id) { return lsGet(K_PDONE + id) === "1"; }
+
+  function readCustom() {
+    var raw = lsGet(K_PCUSTOM);
+    if (!raw) return [];
+    try {
+      var a = JSON.parse(raw);
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (x) { return x && x.id && x.text; });
+    } catch (e) { return []; }
+  }
+  function writeCustom(arr) { lsSet(K_PCUSTOM, JSON.stringify(arr)); }
+
+  function prepItems() {
+    var items = PREP.map(function (p) {
+      return { id: String(p.id), no: p.id, cat: p.cat, name: p.name, sub: p.sub, custom: false };
+    });
+    readCustom().forEach(function (c) {
+      items.push({ id: c.id, no: 0, cat: "custom", name: c.text, sub: "", custom: true });
+    });
+    return items;
+  }
+
+  function buildPrepCard(it) {
+    var done = pDone(it.id);
+    var note = lsGet(K_PNOTE + it.id) || "";
+    var el = document.createElement("article");
+    el.className = "pcard" + (done ? " done" : "");
+    el.setAttribute("data-pid", it.id);
+    el.innerHTML =
+      '<button class="tick" type="button" role="checkbox" aria-checked="' + (done ? "true" : "false") +
+        '" aria-label="' + esc(it.name) + ' 완료 표시">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>' +
+      "</button>" +
+      '<div class="pbody">' +
+        '<div class="phead">' +
+          '<span class="pno">' + (it.custom ? "＋" : (it.no < 10 ? "0" + it.no : it.no)) + "</span>" +
+          '<span class="pname">' + esc(it.name) + "</span>" +
+          '<span class="done-tag">완료</span>' +
+          (it.custom ? '<button class="pdel" type="button" aria-label="이 항목 삭제">×</button>' : "") +
+        "</div>" +
+        (it.sub ? '<p class="psub">' + esc(it.sub) + "</p>" : "") +
+        '<label class="pmemo"><span class="pen" aria-hidden="true">✎</span>' +
+          '<input type="text" data-pid="' + esc(it.id) + '" maxlength="80" value="' + esc(note) +
+          '" placeholder="업체·견적·연락처 메모" aria-label="' + esc(it.name) + ' 메모"></label>' +
+      "</div>";
+    return el;
+  }
+
+  var activePrepCat = "all";
+  try { activePrepCat = sessionStorage.getItem(K_PFILTER) || "all"; } catch (e) {}
+
+  function renderPrepChips(items) {
+    var box = document.getElementById("prepChips");
+    box.innerHTML = "";
+
+    var groups = [{ key: "all", label: "전체", n: items.length }];
+    PREP_CATS.forEach(function (g) {
+      var n = items.filter(function (i) { return i.cat === g.key; }).length;
+      if (!n) return;
+      groups.push({ key: g.key, label: PREP_EMO[g.key] + " " + g.label, n: n });
+    });
+
+    groups.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("data-cat", g.key);
+      b.setAttribute("aria-pressed", g.key === activePrepCat ? "true" : "false");
+      b.innerHTML = g.label + "<b>" + g.n + "</b>";
+      b.addEventListener("click", function () {
+        activePrepCat = g.key;
+        try { sessionStorage.setItem(K_PFILTER, activePrepCat); } catch (e) {}
+        renderPrep();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function groupCount(el) {
+    var cards = el.querySelectorAll(".pcard");
+    var d = 0;
+    for (var i = 0; i < cards.length; i++) if (cards[i].classList.contains("done")) d++;
+    var cnt = el.querySelector(".cnt");
+    if (cnt) cnt.innerHTML = "<b>" + d + "</b> / " + cards.length;
+  }
+
+  function updatePrepProgress(items) {
+    items = items || prepItems();
+    var total = items.length;
+    var done = items.filter(function (i) { return pDone(i.id); }).length;
+
+    document.getElementById("prepDone").textContent = done;
+    document.getElementById("prepTotal").textContent = total;
+    document.getElementById("prepFill").style.width = (total ? (done / total * 100) : 0) + "%";
+    var bar = document.getElementById("prepBar");
+    bar.setAttribute("aria-valuemax", total);
+    bar.setAttribute("aria-valuenow", done);
+    document.getElementById("tabPrepN").textContent = total;
+    document.getElementById("prepCheer").hidden = !(total > 0 && done === total);
+  }
+
+  function renderPrep() {
+    var items = prepItems();
+    var box = document.getElementById("prepList");
+
+    var valid = ["all"].concat(PREP_CATS.map(function (g) { return g.key; }));
+    if (valid.indexOf(activePrepCat) < 0) activePrepCat = "all";
+
+    box.innerHTML = "";
+    PREP_CATS.forEach(function (g) {
+      if (activePrepCat !== "all" && activePrepCat !== g.key) return;
+      var list = items.filter(function (i) { return i.cat === g.key; });
+      if (!list.length) {
+        if (g.key === "custom" && activePrepCat === "custom") {
+          box.insertAdjacentHTML("beforeend", '<div class="empty">추가한 항목이 없어요. 아래에서 추가해 보세요.</div>');
+        }
+        return;
+      }
+
+      var grp = document.createElement("div");
+      grp.className = "pgroup";
+      grp.setAttribute("data-cat", g.key);
+
+      var head = document.createElement("div");
+      head.className = "pgroup-head";
+      head.innerHTML = '<span class="pdot" aria-hidden="true"></span><h2>' + g.label + "</h2>" +
+        '<span class="cnt"><b>0</b> / ' + list.length + "</span>";
+      grp.appendChild(head);
+
+      var body = document.createElement("div");
+      body.className = "pgroup-body";
+      list.forEach(function (it) { body.appendChild(buildPrepCard(it)); });
+      grp.appendChild(body);
+
+      groupCount(grp);
+      box.appendChild(grp);
+    });
+
+    updatePrepProgress(items);
+    renderPrepChips(items);
+    document.getElementById("prepHint").textContent = PREP_HINTS[activePrepCat] || PREP_HINTS.all;
+
+    var cc = readCustom().length;
+    document.getElementById("customCount").textContent = cc ? cc + "개 추가됨" : "";
+  }
+
+  function togglePrep(id) {
+    var key = K_PDONE + id;
+    var next = lsGet(key) === "1" ? "0" : "1";
+    lsSet(key, next);
+
+    var card = document.querySelector('.pcard[data-pid="' + id + '"]');
+    if (card) {
+      card.classList.toggle("done", next === "1");
+      var tick = card.querySelector(".tick");
+      if (tick) tick.setAttribute("aria-checked", next === "1" ? "true" : "false");
+      var grp = card.closest(".pgroup");
+      if (grp) groupCount(grp);
+    }
+    updatePrepProgress();
+  }
+
+  function removeCustom(id) {
+    writeCustom(readCustom().filter(function (c) { return c.id !== id; }));
+    lsDel(K_PDONE + id);
+    lsDel(K_PNOTE + id);
+    renderPrep();
+  }
+
+  var pTimers = {};
+  function savePrepNote(id, val) {
+    val = (val == null ? "" : String(val)).trim();
+    if (val) lsSet(K_PNOTE + id, val);
+    else lsDel(K_PNOTE + id);
+  }
+
+  (function initPrep() {
+    var list = document.getElementById("prepList");
+
+    list.addEventListener("input", function (ev) {
+      var inp = ev.target.closest("input[data-pid]");
+      if (!inp) return;
+      var id = inp.getAttribute("data-pid");
+      clearTimeout(pTimers[id]);
+      pTimers[id] = setTimeout(function () { savePrepNote(id, inp.value); }, 400);
+    });
+
+    list.addEventListener("change", function (ev) {
+      var inp = ev.target.closest("input[data-pid]");
+      if (!inp) return;
+      var id = inp.getAttribute("data-pid");
+      clearTimeout(pTimers[id]);
+      savePrepNote(id, inp.value);
+    });
+
+    list.addEventListener("click", function (ev) {
+      if (ev.target.closest(".pmemo")) return;   // 메모 입력 중에는 체크 안 됨
+      var card = ev.target.closest(".pcard");
+      if (!card) return;
+      var id = card.getAttribute("data-pid");
+
+      if (ev.target.closest(".pdel")) {
+        if (!card.classList.contains("confirm")) {
+          card.classList.add("confirm");
+          var del = card.querySelector(".pdel");
+          if (del) { del.dataset.orig = "×"; del.textContent = "삭제?"; }
+          setTimeout(function () {
+            card.classList.remove("confirm");
+            var d2 = card.querySelector(".pdel");
+            if (d2) d2.textContent = "×";
+          }, 2600);
+          return;
+        }
+        removeCustom(id);
+        return;
+      }
+
+      togglePrep(id);
+    });
+
+    document.getElementById("prepAddForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var inp = document.getElementById("prepAddInput");
+      var text = (inp.value || "").trim();
+      if (!text) return;
+
+      var arr = readCustom();
+      var id = "c" + Date.now() + Math.floor(Math.random() * 1000);
+      arr.push({ id: id, text: text });
+      writeCustom(arr);
+
+      inp.value = "";
+      inp.blur();
+      if (activePrepCat !== "all") {
+        activePrepCat = "all";
+        try { sessionStorage.setItem(K_PFILTER, "all"); } catch (e) {}
+      }
+      renderPrep();
+    });
+  })();
+
   /* ---------------- boot ---------------- */
   renderChips();
   renderList();
   updateProgress();
   renderNotes();
+  renderPrep();
+
+  var savedTab = null;
+  try { savedTab = sessionStorage.getItem(K_TAB); } catch (e) {}
+  setTab(savedTab === "prep" ? "prep" : "docs", false);
 
   /* ---------------- PWA (이 페이지만 제어하는 전용 서비스 워커) ---------------- */
   if ("serviceWorker" in navigator) {
