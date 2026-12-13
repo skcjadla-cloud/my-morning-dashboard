@@ -3,7 +3,7 @@
  * - 화면(moving.html): 네트워크 우선 → 실패하면 캐시 (인터넷이 끊겨도 체크리스트가 열린다)
  * - 매니페스트·아이콘: 캐시 우선 + 백그라운드 갱신
  */
-const CACHE = 'moving-shell-v1';
+const CACHE = 'moving-shell-v2';
 const SHELL = [
   './moving.html',
   './manifest-moving.json',

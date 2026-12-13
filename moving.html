@@ -589,7 +589,7 @@
         <p class="kicker">개포주공 6·7단지 재건축</p>
         <h1>이주·이사 준비 대시보드</h1>
         <p class="hero-sub sub-doc">기본 + 추가이주비 대출 · 신탁등기 신청 서류 17종</p>
-        <p class="hero-sub sub-prep">이사 전에 챙길 13가지 · 견적과 연락처 메모</p>
+        <p class="hero-sub sub-prep">이사 전에 챙길 16가지 · 견적과 연락처 메모</p>
       </div>
       <svg class="hero-ill" viewBox="0 0 140 96" aria-hidden="true">
         <ellipse class="sh" cx="70" cy="88" rx="52" ry="5.5"/>
@@ -631,7 +631,7 @@
     </button>
     <button class="tab" type="button" role="tab" id="tab-prep" data-tab="prep"
             aria-selected="false" aria-controls="panePrep" tabindex="-1">
-      <span class="ti" aria-hidden="true">🏡</span><span>이사 준비</span><span class="tn" id="tabPrepN">13</span>
+      <span class="ti" aria-hidden="true">🏡</span><span>이사 준비</span><span class="tn" id="tabPrepN">16</span>
     </button>
   </nav>
 
@@ -721,9 +721,9 @@
       <div class="inner">
         <div class="prog-top">
           <span class="t">이사 준비</span>
-          <span class="n"><span id="prepDone">0</span> <em>/ <span id="prepTotal">13</span> 완료</em></span>
+          <span class="n"><span id="prepDone">0</span> <em>/ <span id="prepTotal">16</span> 완료</em></span>
         </div>
-        <div class="bar" id="prepBar" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-label="이사 준비 진행률">
+        <div class="bar" id="prepBar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-label="이사 준비 진행률">
           <span id="prepFill"></span>
         </div>
         <p class="prep-cheer" id="prepCheer" hidden>🎉 이사 준비 다 끝났어요</p>
@@ -1476,7 +1476,10 @@
     { id: 10, cat: "wrap", name: "우유 끊기", sub: "우유업체에 해지 연락" },
     { id: 11, cat: "wrap", name: "정수기 주소 교체하기", sub: "이전 설치 신청" },
     { id: 12, cat: "wrap", name: "딜라이브 연락하기", sub: "이전 설치 · 해지 확인" },
-    { id: 13, cat: "wrap", name: "도시가스 연락하기", sub: "전출 정산 · 전입 신청" }
+    { id: 13, cat: "wrap", name: "도시가스 연락하기", sub: "전출 정산 · 전입 신청" },
+    { id: 14, cat: "deal", name: "사다리차 전화하기", sub: "들어가는 집 · 나오는 집" },
+    { id: 15, cat: "home", name: "인덕션 알아보기", sub: "전기 용량 · 설치 방식 확인" },
+    { id: 16, cat: "home", name: "로봇청소기 알아보기", sub: "층간 이동 · 배송 일정 확인" }
   ];
 
   var PREP_CATS = [
