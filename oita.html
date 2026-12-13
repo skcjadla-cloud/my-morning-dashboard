@@ -279,6 +279,38 @@
   .tick-sm{width:22px;height:22px;border-radius:8px;margin-top:0}
   .tick-sm svg{width:13px;height:13px}
 
+  /* ---------- 택시 안내 박스 ---------- */
+  .taxi{
+    margin-top:10px;padding:11px 11px 10px;border-radius:13px;
+    background:linear-gradient(165deg,#FFF8EA,#FFFCF4 88%);
+    border:1px solid #EFD9B6;box-shadow:0 2px 8px rgba(201,137,44,.08);
+  }
+  .taxi-h{margin:0 0 8px;font-size:12.3px;font-weight:800;color:#8A5E1C;letter-spacing:-.01em}
+  .taxi-opt{display:flex;gap:8px;margin-top:10px}
+  .taxi-opt:first-of-type{margin-top:0}
+  .taxi-n{
+    flex:none;width:19px;height:19px;border-radius:50%;background:#C9892C;color:#fff;
+    font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+  }
+  .taxi-b{flex:1;min-width:0}
+  .taxi-t{margin:0 0 3px;font-size:12.4px;font-weight:700;line-height:1.4;color:var(--ink)}
+  .taxi-l{margin:0 0 2px;font-size:11.8px;line-height:1.55;color:var(--ink)}
+  .jp{
+    display:block;margin:5px 0 0;padding:7px 9px;border-radius:9px;
+    background:#FFFDF7;border:1px dashed #E2C89A;
+  }
+  .jp .q{display:block;font-size:12.4px;font-weight:700;color:#7A5416;line-height:1.45;word-break:normal}
+  .jp .r{display:block;margin-top:2px;font-size:10.8px;color:#9A6B23;line-height:1.4}
+  .taxi-fare{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:9px;border-top:1px dashed #E8D3AE}
+  .taxi-fare span{
+    font-size:11px;font-weight:700;color:#7A5416;background:#FBEDD6;
+    border:1px solid #EFD9B6;border-radius:7px;padding:3px 7px;
+  }
+  @media (max-width:430px){
+    .jp .q{font-size:11.7px;letter-spacing:-.015em}
+    .taxi-h{font-size:12px}
+  }
+
   strong.b{font-weight:700;color:var(--ink)}
   .hl{color:var(--red);font-weight:800}
   .tl-card.urgent strong.b{color:#8E3A31}
@@ -486,7 +518,7 @@
   </div>
 
   <p class="foot">
-    2027 오이타·벳푸 3박 4일 · <b>벳푸 논</b> 기준 일정표(2026-12-06 개정 · 12/13 3일차 일반열차 반영)<br>
+    2027 오이타·벳푸 3박 4일 · <b>벳푸 논</b> 기준 일정표(2026-12-06 개정 · 12/13 3일차 일반열차·효탄온천 귀가·택시 안내 반영)<br>
     체크 표시는 이 폰에 <b>자동 저장</b>돼요 (검색엔진 비공개 페이지)
   </p>
 </div>
@@ -675,8 +707,36 @@
             "도미·연어 솥밥 1,480~1,880엔 · 지옥찜 580~780엔 · 단고지루 1,080엔"
           ],
           warn: ["만석이면 벳푸역 앞 편의점·체인점으로 대체합니다."] },
-        { t: "19:38", e: "19:54", id: "d1-11", title: "철륜버스센터 → 벳푸역", sub: "5번 버스 16분 · 온천에서 도보 8분",
-          body: ["버스가 없으면 택시 약 2,000엔"] },
+        { t: "19:30", e: "19:54", id: "d1-11", title: "효탄온천 → 철륜버스센터 → 벳푸역", kind: "move",
+          sub: "도보 6~8분(400m) → 버스 16~20분 · 택시 12~15분",
+          body: [
+            "**① 도보 6~8분** — 정문을 나와 **완만한 오르막길** 약 400m를 올라가면 **철륜(칸나와) 버스센터**",
+            "**② 버스 16~20분** — 철륜 버스센터에서 **5·2·7·41번** 탑승 → **JR 벳푸역 서쪽 출구** (숙소까지 도보 6~8분)",
+            "**20번(기타하마행)은 18:40 막차** — 저녁엔 5·2·7·41번으로 벳푸역 쪽으로 나오면 돼요"
+          ],
+          taxi: {
+            head: "🚕 효탄온천에서 택시 타는 법 2가지",
+            options: [
+              { t: "프런트 카운터에 요청 — 가장 추천",
+                lines: ["온천 후 피곤할 때 가장 편해요 · 입구 카운터 직원에게 그대로 보여주면 바로 불러줍니다 (보통 5~10분 내 도착)"],
+                jp: [
+                  { q: "「タクシーを1台呼んでいただけますか？」", r: "타쿠시-오 이치다이 욘데 이타다케마스카? · 택시 한 대 불러주시겠어요?" },
+                  { q: "「別府駅（べっぷえき）までお願いします」", r: "벳푸역까지 부탁합니다 · 숙소는 「BEPPU non(別府 乃音)」을 보여주면 돼요" }
+                ] },
+              { t: "우버(Uber) 앱으로 호출 — 한국 카드 자동결제",
+                lines: [
+                  "출발 **ひょうたん温泉 (Hyotan Onsen)** → 도착 **BEPPU non** 또는 **別府駅**",
+                  "벳푸시 정식 서비스 중 · 앱에 등록한 **한국 카드로 자동 결제**"
+                ],
+                jp: [{ q: "ひょうたん温泉 → BEPPU non / 別府駅", r: "앱에 목적지를 입력하면 일본어 없이 그대로 이동" }] }
+            ],
+            fare: ["약 12~15분", "약 2,000~2,300엔 (4인 탑승)", "숙소·역 앞까지"]
+          },
+          cost: "택시 4인 2,000~2,300엔 · 버스는 스고카 태그",
+          links: [
+            { l: "효탄온천 → 철륜버스센터 도보 지도", u: "https://maps.google.com/maps?saddr=Hyotan+Onsen,+Beppu,+Oita&daddr=Kannawa+Bus+Terminal,+Beppu,+Oita&dirflg=w" },
+            { l: "벳푸역 서쪽 출구 지도", u: "https://maps.google.com/?q=Beppu+Station+West+Exit+Bus+Terminal,+Oita" }
+          ] },
         { t: "20:05", e: "21:00", id: "d1-12", title: "돈키호테 벳푸점", sub: "09:00~02:00 연중무휴 · 숙소 도보 3분(160m)",
           body: ["면세는 여권 지참 · 간식·상비약·화장품·기념품", "무거운 짐은 사서 바로 숙소에 두고 다시 나와도 돼요"],
           warn: ["면세 카운터 운영 여부는 매장에서 확인."] },
@@ -708,9 +768,16 @@
           warn: ["[[정글버스는 양옆이 철망]] — 1월 초 장갑·두꺼운 겉옷 필수", "스노우타이어 온라인 재고가 0건 — 눈이 오면 매장 요청(+2,200엔) 또는 버스 전환"] },
         { t: "12:00", e: "12:40", id: "d2-7", title: "점심 (사파리 내 식당)" },
         { t: "12:45", e: "13:30", id: "d2-8", title: "벳푸 명반온천으로 복귀" },
-        { t: "13:45", e: "15:10", id: "d2-9", title: "명반 유노사토", cost: "4,800엔",
-          sub: "해발 350m 유황 노천 + 가족탕",
-          body: ["노천 800×3 + 400엔 · **가족탕 1시간 2,000엔(순번제)**", "湯の花小屋 견학 무료"] },
+        { t: "13:45", e: "15:10", id: "d2-9", title: "명반 유노사토 (湯の里)",
+          sub: "해발 350m 유황 노천 · 가족탕 4채(순번제) · 대노천암석탕",
+          body: [
+            "**사전 예약 불가 · 100% 현장 선착순(순번제)** — 입구 **기념품숍 카운터**에서 접수·결제하고 열쇠를 받아요",
+            "**가족탕 4채** — 1시간 **2,000엔** (오기야마 탕 **2,500엔**) · 4인 가족이 함께 들어가는 탕",
+            "**대노천암석탕(대욕장)** — 대기 없이 바로 입장 · 성인 **800엔** · 소아 **400엔**",
+            "**가족탕이 만실이면** 순번을 걸어두고 **유노하나 오두막(湯の花小屋) 무료 견학** + 매점(**삶은 달걀·사이다**)에서 기다리기"
+          ],
+          warn: ["[[유황 성분으로 은·금속이 변색]] — 은반지·목걸이 등 액세서리는 빼고 입욕"],
+          cost: "가족탕 2,000엔(오기야마 2,500엔) · 대욕장 성인 800·소아 400엔" },
         { t: "15:20", e: "16:40", id: "d2-10", title: "피의지옥 · 용권지옥", sub: "1일차 공통권 사용 · 명반에서 차 5분", body: ["08:00~17:00"] },
         { t: "16:45", e: "17:10", id: "d2-11", title: "주유 → 유메타운 벳푸", sub: "차 15분 · 무료 주차 1,612대" },
         { t: "17:10", e: "18:15", id: "d2-12", title: "유메타운 쇼핑",
@@ -803,6 +870,22 @@
       return '<a class="lnk" href="' + esc(k.u) + '" target="_blank" rel="noopener noreferrer">' + esc(k.l) + "</a>";
     }).join("") + "</div>";
   }
+  function taxiHTML(t) {
+    if (!t) return "";
+    var opts = (t.options || []).map(function (o, i) {
+      var lines = (o.lines || []).map(function (l) { return '<p class="taxi-l">' + rich(l) + "</p>"; }).join("");
+      var jp = (o.jp || []).map(function (j) {
+        return '<span class="jp"><span class="q">' + esc(j.q) + "</span>" +
+          (j.r ? '<span class="r">' + esc(j.r) + "</span>" : "") + "</span>";
+      }).join("");
+      return '<div class="taxi-opt"><span class="taxi-n">' + (i + 1) + '</span>' +
+        '<div class="taxi-b"><p class="taxi-t">' + esc(o.t) + "</p>" + lines + jp + "</div></div>";
+    }).join("");
+    var fare = (t.fare && t.fare.length)
+      ? '<div class="taxi-fare">' + t.fare.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div>"
+      : "";
+    return '<div class="taxi"><p class="taxi-h">' + esc(t.head || "🚕 택시로 바로 가기") + "</p>" + opts + fare + "</div>";
+  }
   function warnHTML(list, head) {
     if (!list || !list.length) return "";
     return '<div class="warn"><div class="ch">' + esc(head || "꼭 확인") + "</div><ul>" +
@@ -849,6 +932,7 @@
               (s.q ? "" : "") + esc(s.title) + '</span></h3>' + tickHTML(s.id, s.title, true) + "</div>" +
             (s.sub ? '<p class="tc-sub">' + esc(s.sub) + "</p>" : "") +
             (li ? '<ul class="tlist">' + li + "</ul>" : "") +
+            taxiHTML(s.taxi) +
             warnHTML(s.warn) +
             (s.cost ? '<span class="cost">' + esc(s.cost) + "</span>" : "") +
             linksHTML(s.links) +
