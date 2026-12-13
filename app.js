@@ -295,9 +295,13 @@
     }
     const rows = items.map((t) => {
       const level = ['urgent', 'soon', 'watch', 'deadline'].indexOf(t.level) >= 0 ? t.level : 'soon';
-      const link = t.link && t.link.url
-        ? `<a class="task-link" href="${esc(t.link.url)}" target="_blank" rel="noopener noreferrer">${esc(t.link.label || '열기')} →</a>`
-        : '';
+      const linkArr = Array.isArray(t.links)
+        ? t.links.filter((l) => l && l.url)
+        : (t.link && t.link.url ? [t.link] : []);
+      const linkAnchor = (l, cls) => `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label || '열기')} →</a>`;
+      const link = linkArr.length > 1
+        ? `<div class="task-links">${linkArr.map((l) => linkAnchor(l, 'task-link task-link--mini')).join('')}</div>`
+        : (linkArr.length ? linkAnchor(linkArr[0], 'task-link') : '');
       return `
         <article class="task task--${level}">
           <div class="task-top">
