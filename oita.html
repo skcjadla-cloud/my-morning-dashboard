@@ -306,9 +306,43 @@
     font-size:11px;font-weight:700;color:#7A5416;background:#FBEDD6;
     border:1px solid #EFD9B6;border-radius:7px;padding:3px 7px;
   }
+
+  /* ---------- 가는 길·주문법 안내 박스 ---------- */
+  .guide{
+    margin-top:10px;padding:11px 11px 10px;border-radius:13px;
+    background:linear-gradient(165deg,#EDF7F2,#FBFDFC 90%);
+    border:1px solid rgba(119,191,163,.5);box-shadow:0 2px 8px rgba(45,120,96,.07);
+  }
+  .guide.order{
+    background:linear-gradient(165deg,#FFF8EC,#FFFCF6 90%);
+    border-color:#EFD9B6;box-shadow:0 2px 8px rgba(201,137,44,.08);
+  }
+  .guide-h{margin:0 0 8px;font-size:12.3px;font-weight:800;color:var(--mint-ink);letter-spacing:-.01em;line-height:1.4}
+  .guide.order .guide-h{color:#8A5E1C}
+  .guide ol{margin:0;padding:0;list-style:none}
+  .guide li{display:flex;gap:8px;margin-top:9px}
+  .guide li:first-child{margin-top:0}
+  .guide .gn{
+    flex:none;width:18px;height:18px;border-radius:50%;background:var(--mint-deep);color:#fff;
+    font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+  }
+  .guide.order .gn{background:#C9892C}
+  .guide .gb{flex:1;min-width:0}
+  .guide .gt{margin:0;font-size:12.3px;font-weight:700;line-height:1.42;color:var(--ink)}
+  .guide .gd{margin:2px 0 0;font-size:11.6px;line-height:1.5;color:var(--ink-2)}
+  .guide-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(119,191,163,.45)}
+  .guide.order .guide-chips{border-top-color:#E8D3AE}
+  .guide-chips span{
+    font-size:11px;font-weight:700;color:var(--mint-ink);background:rgba(119,191,163,.16);
+    border:1px solid rgba(119,191,163,.4);border-radius:7px;padding:3px 7px;
+  }
+  .guide.order .guide-chips span{color:#7A5416;background:#FBEDD6;border-color:#EFD9B6}
+
   @media (max-width:430px){
     .jp .q{font-size:11.7px;letter-spacing:-.015em}
     .taxi-h{font-size:12px}
+    .guide-h{font-size:12px}
+    .guide .gt{font-size:12px}
   }
 
   strong.b{font-weight:700;color:var(--ink)}
@@ -893,13 +927,35 @@
       sub: "토모나가팡야 → 체크아웃 → 오이타공항 → 인천",
       stops: [
         { t: "08:30", e: "09:10", id: "d4-1", title: "토모나가팡야 (100년 전통 빵집)",
-          sub: "숙소 도보 약 10분 · 치요마치 2-29",
+          sub: "숙소 도보 14분 · 약 1.0km 평지 · 치요마치 2-29",
           body: [
             "**08:30~18:00 · 일·공휴일 휴무** → 1/1·1/3 휴무, [[1/2 영업 여부는 인스타 확인]]",
-            "[[현금만 가능]] · 오픈런 30분 대기",
-            "단팥빵 · 멜론빵 · 버터프랑스 · 강아지빵 인기"
+            "[[현금만 가능]] · 단팥빵 · 멜론빵 · 버터프랑스 · 강아지빵 인기"
+          ],
+          guide: [
+            { tone: "walk", head: "🚶 가는 길 — 도보 14분 · 약 1.0km · 대부분 평지",
+              steps: [
+                { t: "숙소 → 남쪽으로 약 250m",
+                  d: "골목으로 내려가 **県道645号** 큰길로 나와요 (벳푸역·유메타운 쪽)" },
+                { t: "やよい天狗通り(야요이텐구도리) 약 400m 직진",
+                  d: "큰길에서 이어지는 길 — 계속 직진하면 돼요" },
+                { t: "流川通り(나가레카와도오리)를 건너 楠湯通り 약 150m",
+                  d: "**가게는 왼쪽** — 앞에 줄 서 있으면 바로 보여요" }
+              ],
+              chips: ["왕복 도보 약 30분", "08:30 출발하면 08:44 도착"] },
+            { tone: "order", head: "🥐 주문법 — 바인더에 적고, 번호 불리면 결제",
+              steps: [
+                { t: "입구에서 번호표 + 주문서(바인더) 받기",
+                  d: "바인더에 **주문서와 연필**이 끼워져 있어요 — 영어·한글 주문서도 있어요" },
+                { t: "줄 서면서 원하는 빵 **개수**를 적기",
+                  d: "종류별 개수만 적으면 돼요 — 단팥빵 · 멜론빵 · 버터프랑스 · 강아지빵" },
+                { t: "번호가 불리면 주문서를 직원에게 건네고 현금 결제",
+                  d: "**후불 현금** — 카드는 안 돼요. 빵은 그 자리에서 받아요" }
+              ],
+              chips: ["회전 빨라 보통 15~25분", "현금만"] }
           ],
           links: [
+            { l: "도보 지도 (숙소→토모나가팡야)", u: "https://maps.google.com/maps?saddr=BEPPU+non,+Kitahama,+Beppu,+Oita&daddr=Tomonaga+Pan,+Chiyomachi,+Beppu,+Oita&dirflg=w" },
             { l: "후기·메뉴 블로그", u: "https://m.blog.naver.com/jjini_0410/223727164194" },
             { l: "공식 인스타", u: "https://www.instagram.com/tomonaga_panya/" }
           ] },
@@ -948,6 +1004,22 @@
       : "";
     return '<div class="taxi"><p class="taxi-h">' + esc(t.head || "🚕 택시로 바로 가기") + "</p>" + opts + fare + "</div>";
   }
+  function guideHTML(list) {
+    if (!list || !list.length) return "";
+    return list.map(function (g) {
+      var steps = (g.steps || []).map(function (s, i) {
+        return '<li><span class="gn">' + (i + 1) + "</span>" +
+          '<div class="gb"><p class="gt">' + rich(s.t) + "</p>" +
+          (s.d ? '<p class="gd">' + rich(s.d) + "</p>" : "") + "</div></li>";
+      }).join("");
+      var chips = (g.chips && g.chips.length)
+        ? '<div class="guide-chips">' + g.chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>"
+        : "";
+      return '<div class="guide' + (g.tone === "order" ? " order" : "") + '">' +
+        '<p class="guide-h">' + esc(g.head) + "</p>" +
+        (steps ? "<ol>" + steps + "</ol>" : "") + chips + "</div>";
+    }).join("");
+  }
   function warnHTML(list, head) {
     if (!list || !list.length) return "";
     return '<div class="warn"><div class="ch">' + esc(head || "꼭 확인") + "</div><ul>" +
@@ -994,6 +1066,7 @@
               (s.q ? "" : "") + esc(s.title) + '</span></h3>' + tickHTML(s.id, s.title, true) + "</div>" +
             (s.sub ? '<p class="tc-sub">' + esc(s.sub) + "</p>" : "") +
             (li ? '<ul class="tlist">' + li + "</ul>" : "") +
+            guideHTML(s.guide) +
             taxiHTML(s.taxi) +
             warnHTML(s.warn) +
             (s.cost ? '<span class="cost">' + esc(s.cost) + "</span>" : "") +
