@@ -115,8 +115,8 @@
   .tab{
     appearance:none;cursor:pointer;position:relative;min-width:0;
     display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;
-    font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;
-    padding:9px 2px;border-radius:14px;
+    font-family:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;
+    padding:10px 2px;border-radius:14px;
     border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);
     transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
     overflow:hidden;
@@ -323,7 +323,7 @@
   @media (min-width:720px){
     h1{font-size:26px}
     .hero{padding:22px 22px 16px}
-    .tab{font-size:12px;padding:9px 3px;gap:4px}
+    .tab{font-size:13px;padding:10px 3px}
     .tab .ti{font-size:14px}
     .tl-item{grid-template-columns:64px 1fr;gap:18px}
     .tl::before{left:68px}
@@ -375,24 +375,19 @@
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="오이타 여행 대시보드">
     <button class="tab" type="button" role="tab" id="tab-prep" data-tab="prep"
-            aria-selected="true" aria-controls="panePrep" tabindex="0">
-      <span class="ti" aria-hidden="true">📋</span><span>출국 전</span><span class="tn" id="tabPrepN" hidden></span>
+            aria-selected="true" aria-controls="panePrep" tabindex="0"><span>출국 전</span><span class="tn" id="tabPrepN" hidden></span>
     </button>
     <button class="tab" type="button" role="tab" id="tab-d1" data-tab="d1"
-            aria-selected="false" aria-controls="paneD1" tabindex="-1">
-      <span class="ti" aria-hidden="true">🌊</span><span>1일차</span>
+            aria-selected="false" aria-controls="paneD1" tabindex="-1"><span>1일차</span>
     </button>
     <button class="tab" type="button" role="tab" id="tab-d2" data-tab="d2"
-            aria-selected="false" aria-controls="paneD2" tabindex="-1">
-      <span class="ti" aria-hidden="true">🚙</span><span>2일차</span>
+            aria-selected="false" aria-controls="paneD2" tabindex="-1"><span>2일차</span>
     </button>
     <button class="tab" type="button" role="tab" id="tab-d3" data-tab="d3"
-            aria-selected="false" aria-controls="paneD3" tabindex="-1">
-      <span class="ti" aria-hidden="true">🐒</span><span>3일차</span>
+            aria-selected="false" aria-controls="paneD3" tabindex="-1"><span>3일차</span>
     </button>
     <button class="tab" type="button" role="tab" id="tab-d4" data-tab="d4"
-            aria-selected="false" aria-controls="paneD4" tabindex="-1">
-      <span class="ti" aria-hidden="true">🥐</span><span>4일차</span>
+            aria-selected="false" aria-controls="paneD4" tabindex="-1"><span>4일차</span>
     </button>
   </nav>
 
@@ -840,7 +835,7 @@
 
     var head = '<div class="day-head">' +
       '<span class="dfix">' + esc(d.fix) + "</span>" +
-      '<div class="dtxt"><h2>' + esc(d.date) + " · " + esc(d.title) + "</h2><p>" + esc(d.sub) + "</p></div>" +
+      '<div class="dtxt"><h2>' + esc(d.emo) + " " + esc(d.date) + " · " + esc(d.title) + "</h2><p>" + esc(d.sub) + "</p></div>" +
       '<span class="dcnt" id="cnt-' + key + '"><b>0</b>/' + total + "</span>" +
       "</div>";
 
