@@ -72,8 +72,8 @@
   .hero-txt{flex:1;min-width:0}
   .kicker{margin:0 0 2px;font-size:11.5px;letter-spacing:.06em;color:var(--mint-ink);font-weight:700}
   h1{
-    margin:0;font-family:'Jua','Pretendard',sans-serif;font-size:23px;line-height:1.28;
-    letter-spacing:-.01em;font-weight:400;
+    margin:0;font-family:'Jua','Pretendard',sans-serif;font-size:21.5px;line-height:1.28;
+    letter-spacing:-.02em;font-weight:400;
   }
   .hero-sub{margin:5px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
   .dday{
@@ -121,7 +121,7 @@
     transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
   }
   .tab:active{transform:scale(.985)}
-  .tab .ti{font-size:15px;line-height:1.15}
+  .tab .ti{display:block;height:16px;line-height:16px;font-size:14px}
   .tab .tn{
     position:absolute;top:-4px;right:2px;min-width:16px;height:16px;padding:0 4px;
     border-radius:999px;background:var(--red);color:#fff;font-size:9.5px;font-weight:700;
@@ -169,7 +169,7 @@
   .pcard:last-child{margin-bottom:0}
   .pcard.urgent{background:var(--red-bg);border-color:var(--red-line);border-left:3px solid var(--red)}
   .pcard.done{background:linear-gradient(180deg,var(--mint-2),var(--card) 92%);border-color:rgba(119,191,163,.6)}
-  .pcard.urgent.done{background:linear-gradient(180deg,var(--mint-2),var(--card) 92%)}
+  .pcard.urgent.done{background:linear-gradient(180deg,var(--mint-2),var(--card) 92%);border-left-color:var(--red)}
   .pcard.done .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
   .pcard.done .tick svg{stroke:#fff}
   .pcard.done .tick svg path{stroke-dashoffset:0}
@@ -323,7 +323,7 @@
     h1{font-size:26px}
     .hero{padding:22px 22px 16px}
     .tab{font-size:12px;padding:8px 3px}
-    .tab .ti{font-size:16px}
+    .tab .ti{height:17px;line-height:17px;font-size:15px}
     .tl-item{grid-template-columns:64px 1fr;gap:18px}
     .tl::before{left:68px}
     .tl-item::before{left:64px}
@@ -337,7 +337,7 @@
     <div class="hero-top">
       <div class="hero-txt">
         <p class="kicker">2027 겨울방학 · 4인 가족</p>
-        <h1>오이타 · 벳푸 3박 4일</h1>
+        <h1>오이타·벳푸 3박 4일</h1>
         <p class="hero-sub">2027. 1. 1(금) ~ 1. 4(월) · 성인 2 · 중2 1 · 초4 1</p>
       </div>
       <div class="dday" id="ddBox">
