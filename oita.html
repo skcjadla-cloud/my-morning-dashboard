@@ -114,14 +114,15 @@
   }
   .tab{
     appearance:none;cursor:pointer;position:relative;min-width:0;
-    display:flex;flex-direction:column;align-items:center;gap:1px;
+    display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;
     font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;
-    padding:7px 2px 6px;border-radius:14px;
+    padding:9px 2px;border-radius:14px;
     border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);
     transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
+    overflow:hidden;
   }
   .tab:active{transform:scale(.985)}
-  .tab .ti{display:block;height:16px;line-height:16px;font-size:14px}
+  .tab .ti{font-size:13px;line-height:1;flex:none}
   .tab .tn{
     position:absolute;top:-4px;right:2px;min-width:16px;height:16px;padding:0 4px;
     border-radius:999px;background:var(--red);color:#fff;font-size:9.5px;font-weight:700;
@@ -322,8 +323,8 @@
   @media (min-width:720px){
     h1{font-size:26px}
     .hero{padding:22px 22px 16px}
-    .tab{font-size:12px;padding:8px 3px}
-    .tab .ti{height:17px;line-height:17px;font-size:15px}
+    .tab{font-size:12px;padding:9px 3px;gap:4px}
+    .tab .ti{font-size:14px}
     .tl-item{grid-template-columns:64px 1fr;gap:18px}
     .tl::before{left:68px}
     .tl-item::before{left:64px}
