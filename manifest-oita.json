@@ -1,0 +1,20 @@
+{
+  "name": "오이타·벳푸 3박 4일",
+  "short_name": "오이타여행",
+  "description": "2027년 1월 1~4일 오이타·벳푸 4인 가족여행 — 출국 전 체크, 일자별 일정, 가는 법·맛집·지도 링크",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./oita.html",
+  "scope": "./oita.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5EA",
+  "theme_color": "#FAF5EA",
+  "categories": ["travel", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "assets/oita-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/oita-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/oita-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

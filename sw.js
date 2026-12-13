@@ -96,6 +96,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 오이타·벳푸 여행 대시보드(oita.html)도 전용 서비스워커(sw-oita.js)가 맡는다.
+  // 여기서 페이지 이동을 가로채면 index.html 캐시가 여행 페이지로 덮어써지므로 그대로 통과시킨다.
+  if (url.pathname.endsWith('/oita.html') || url.pathname.endsWith('/manifest-oita.json') ||
+      url.pathname.indexOf('oita-icon-') > -1 || url.pathname.endsWith('/sw-oita.js')) {
+    return;
+  }
+
   // 페이지 이동은 네트워크 우선, 실패 시 캐시된 껍데기
   if (request.mode === 'navigate') {
     event.respondWith(

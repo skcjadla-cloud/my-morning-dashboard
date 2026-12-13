@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오이타·벳푸 3박 4일</title>
+<meta name="description" content="2027년 1월 1~4일 오이타·벳푸 4인 가족여행 — 출국 전 체크, 일자별 일정, 가는 법·맛집·지도 링크">
+<meta name="theme-color" content="#FAF5EA">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="오이타여행">
+<link rel="manifest" href="./manifest-oita.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/oita-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/oita-icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./assets/oita-icon-192.png">
+<style>
+  :root{
+    --paper:#FAF5EA;
+    --paper-2:#F4EDDD;
+    --card:#FFFCF4;
+    --ink:#38463F;
+    --ink-2:#7B8A81;
+    --line:#E8DFCC;
+    --line-2:#F0E9D9;
+    --mint:#77BFA3;
+    --mint-2:#DCEFE4;
+    --mint-ink:#2E6B57;
+    --mint-deep:#5AA488;
+    --gold:#C9892C;
+    --peach:#E9B58A;
+    --red:#C0443A;
+    --red-bg:#FDF1EF;
+    --red-line:#F1D3CE;
+    --shadow:0 6px 20px rgba(120,104,72,.09);
+    --shadow-sm:0 2px 8px rgba(120,104,72,.07);
+    --dot:rgba(120,104,72,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--paper);color-scheme:light}
+  body{
+    margin:0;
+    font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size:18px 18px;
+    background-position:0 0;
+    line-height:1.5;
+    overflow-x:hidden;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    word-break:keep-all;
+  }
+  .wrap{max-width:740px;margin:0 auto;padding:0 16px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;margin:16px 0 12px;padding:18px 16px 14px;
+    border-radius:24px;
+    background:linear-gradient(160deg,var(--card),var(--paper-2));
+    border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(130px 90px at 100% 0%, rgba(119,191,163,.18), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-top{display:flex;align-items:flex-start;gap:10px;position:relative;z-index:1}
+  .hero-txt{flex:1;min-width:0}
+  .kicker{margin:0 0 2px;font-size:11.5px;letter-spacing:.06em;color:var(--mint-ink);font-weight:700}
+  h1{
+    margin:0;font-family:'Jua','Pretendard',sans-serif;font-size:23px;line-height:1.28;
+    letter-spacing:-.01em;font-weight:400;
+  }
+  .hero-sub{margin:5px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+  .dday{
+    flex:none;text-align:center;min-width:76px;padding:8px 8px 7px;border-radius:16px;
+    background:var(--mint-2);border:1px solid rgba(119,191,163,.45);color:var(--mint-ink);
+  }
+  .dday .dd-n{display:block;font-family:'Jua','Pretendard',sans-serif;font-size:22px;line-height:1.1;letter-spacing:-.01em}
+  .dday .dd-l{display:block;font-size:10.5px;color:var(--mint-ink);opacity:.85;margin-top:2px}
+  .dday.now{background:#FBEEDC;border-color:#EFD9B6;color:#9A6B23}
+  .dday.now .dd-l{color:#9A6B23}
+  .dday.over{background:var(--paper-2);border-color:var(--line);color:var(--ink-2)}
+  .dday.over .dd-l{color:var(--ink-2)}
+
+  .prog{margin-top:13px;position:relative;z-index:1}
+  .prog-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .prog-top .t{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.01em}
+  .prog-top .n{margin-left:auto;font-family:'Jua','Pretendard',sans-serif;font-size:14px;color:var(--mint-ink)}
+  .prog-top .n em{font-style:normal;color:var(--ink-2);font-size:11.5px;font-family:'Pretendard',sans-serif}
+  .bar{height:7px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line-2);overflow:hidden}
+  .bar span{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,var(--mint),var(--mint-deep));
+    transition:width .35s cubic-bezier(.3,.9,.3,1)}
+
+  .sum{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;position:relative;z-index:1}
+  .sum-row{display:flex;gap:8px;font-size:11.8px;line-height:1.5;margin-bottom:7px}
+  .sum-row:last-child{margin-bottom:0}
+  .sum-row .k{flex:none;font-weight:700;color:var(--mint-ink);font-size:11.5px;min-width:52px}
+  .sum-row .v{flex:1;min-width:0;color:var(--ink)}
+  .sum-row .v b{font-weight:700}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:env(safe-area-inset-top, 0px);z-index:30;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
+    margin:0 -16px 10px;padding:8px 16px 9px;
+    background:linear-gradient(var(--paper) 82%, rgba(0,0,0,0));
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .tab{
+    appearance:none;cursor:pointer;position:relative;min-width:0;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;
+    padding:7px 2px 6px;border-radius:14px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);
+    transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
+  }
+  .tab:active{transform:scale(.985)}
+  .tab .ti{font-size:15px;line-height:1.15}
+  .tab .tn{
+    position:absolute;top:-4px;right:2px;min-width:16px;height:16px;padding:0 4px;
+    border-radius:999px;background:var(--red);color:#fff;font-size:9.5px;font-weight:700;
+    line-height:16px;text-align:center;box-shadow:0 1px 4px rgba(192,68,58,.35);
+  }
+  .tab .tn[hidden]{display:none}
+  .tab[aria-selected="true"]{
+    background:var(--mint-2);border-color:var(--mint);color:var(--mint-ink);
+    box-shadow:0 2px 10px rgba(119,191,163,.22);
+  }
+  .tab:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+  .pane{display:block}
+  .pane[hidden]{display:none !important}
+
+  /* ---------- day head ---------- */
+  .day-head{
+    display:flex;align-items:center;gap:10px;margin:2px 0 12px;
+    padding:12px 14px;border-radius:18px;
+    background:linear-gradient(135deg,var(--mint-2),var(--card) 88%);
+    border:1px solid rgba(119,191,163,.5);box-shadow:var(--shadow-sm);
+  }
+  .day-head .dfix{
+    flex:none;font-family:'Jua','Pretendard',sans-serif;font-size:12px;color:#fff;
+    background:var(--mint-deep);border-radius:10px;padding:6px 8px;line-height:1.2;text-align:center;
+  }
+  .day-head .dtxt{flex:1;min-width:0}
+  .day-head h2{
+    margin:0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;line-height:1.3;letter-spacing:-.01em;
+  }
+  .day-head p{margin:2px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.4}
+  .day-head .dcnt{
+    flex:none;font-size:11px;color:var(--mint-ink);background:var(--card);
+    border:1px solid rgba(119,191,163,.5);border-radius:999px;padding:3px 8px;
+  }
+  .day-head .dcnt b{font-weight:700}
+
+  /* ---------- prep cards ---------- */
+  .pcard{
+    position:relative;display:flex;align-items:flex-start;gap:11px;
+    padding:13px 13px 13px 12px;margin-bottom:9px;
+    border-radius:17px;border:1px solid var(--line);background:var(--card);
+    box-shadow:var(--shadow-sm);transition:background .2s,border-color .2s;
+  }
+  .pcard:last-child{margin-bottom:0}
+  .pcard.urgent{background:var(--red-bg);border-color:var(--red-line);border-left:3px solid var(--red)}
+  .pcard.done{background:linear-gradient(180deg,var(--mint-2),var(--card) 92%);border-color:rgba(119,191,163,.6)}
+  .pcard.urgent.done{background:linear-gradient(180deg,var(--mint-2),var(--card) 92%)}
+  .pcard.done .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .pcard.done .tick svg{stroke:#fff}
+  .pcard.done .tick svg path{stroke-dashoffset:0}
+  .pbody{flex:1;min-width:0}
+  .phead{display:flex;align-items:flex-start;gap:5px}
+  .ptitle{
+    margin:0;flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
+  }
+  .pcard.urgent .ptitle{color:#B33F35}
+  .pcard.done .ptitle{text-decoration:line-through;text-decoration-thickness:1.5px;
+    text-decoration-color:var(--mint-deep);color:var(--ink-2)}
+  .done-tag{
+    display:none;flex:none;font-size:10px;font-weight:700;letter-spacing:.02em;
+    color:#fff;background:var(--mint-deep);padding:2px 7px;border-radius:999px;margin-top:1px;
+  }
+  .pcard.done .done-tag{display:inline-block}
+  .pmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+  .bdg{
+    font-size:10.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:7px;
+    background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line-2);white-space:nowrap;
+  }
+  .pcard.urgent .bdg{background:#FBE3E0;color:#B33F35;border-color:#F2C9C4}
+  .bdg.mint{background:var(--mint-2);color:var(--mint-ink);border-color:rgba(119,191,163,.4)}
+  .pwhen{font-size:11px;color:var(--ink-2)}
+
+  .plist{margin:8px 0 0;padding:0;list-style:none}
+  .plist li{position:relative;padding-left:10px;font-size:12.5px;line-height:1.55;margin-bottom:4px}
+  .plist li:last-child{margin-bottom:0}
+  .plist li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--mint)}
+
+  .warn{
+    margin-top:9px;font-size:12.2px;line-height:1.55;
+    background:#FDF3F1;border:1px solid var(--red-line);border-radius:11px;padding:9px 10px;
+  }
+  .warn .ch{font-size:10.5px;font-weight:700;color:var(--red);letter-spacing:.03em;margin-bottom:4px}
+  .warn ul{margin:0;padding:0;list-style:none}
+  .warn li{position:relative;padding-left:11px;margin-bottom:3px;color:#7C3A32}
+  .warn li:last-child{margin-bottom:0}
+  .warn li::before{content:"·";position:absolute;left:2px;top:-1px;color:var(--red);font-weight:700}
+
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .lnk{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;text-decoration:none;
+    color:var(--mint-ink);background:var(--card);
+    border:1px solid rgba(119,191,163,.55);border-radius:10px;padding:6px 9px;line-height:1.2;
+  }
+  .lnk:active{background:var(--mint-2)}
+  .lnk::after{content:"↗";font-size:10px;opacity:.7}
+  .pcard.urgent .lnk{color:#B33F35;border-color:#F2C9C4}
+
+  .tick{
+    appearance:none;cursor:pointer;flex:none;width:26px;height:26px;margin-top:1px;
+    border-radius:9px;border:2px solid var(--line);background:var(--card);
+    display:grid;place-items:center;padding:0;transition:all .18s;
+  }
+  .tick svg{width:16px;height:16px;fill:none;stroke:var(--card);stroke-width:2.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .tick svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .22s ease .04s}
+
+  /* ---------- timeline ---------- */
+  .tl{position:relative;margin-top:2px}
+  .tl::before{
+    content:"";position:absolute;left:59px;top:10px;bottom:16px;width:2px;
+    background:var(--line);border-radius:2px;
+  }
+  .tl-item{position:relative;display:grid;grid-template-columns:56px 1fr;gap:14px;margin-bottom:10px}
+  .tl-item::before{
+    content:"";position:absolute;left:55px;top:16px;width:10px;height:10px;border-radius:50%;
+    background:var(--card);border:2.5px solid var(--mint);z-index:1;
+  }
+  .tl-item.urgent::before{border-color:var(--red)}
+  .tl-item.move::before{border-color:var(--mint-deep);background:var(--mint-2)}
+  .tl-time{
+    padding-top:11px;text-align:right;
+    font-family:'Jua','Pretendard',sans-serif;font-size:12px;color:var(--mint-ink);line-height:1.25;
+  }
+  .tl-time .te{display:block;font-size:10px;color:var(--ink-2);font-family:'Pretendard',sans-serif;margin-top:1px}
+  .tl-card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:11px 12px;box-shadow:var(--shadow-sm);transition:background .2s,border-color .2s;
+  }
+  .tl-line{display:grid;grid-template-columns:56px 1fr;gap:14px}
+  .tl-card.urgent{background:var(--red-bg);border-color:var(--red-line);border-left:3px solid var(--red)}
+  .tl-card.move{background:linear-gradient(160deg,var(--mint-2),var(--card) 90%);border-color:rgba(119,191,163,.55)}
+  .tl-card.done{background:linear-gradient(180deg,var(--mint-2),var(--card) 92%);border-color:rgba(119,191,163,.6)}
+  .tl-card.done .tc-title span.tx{color:var(--ink-2);text-decoration:line-through;
+    text-decoration-thickness:1.5px;text-decoration-color:var(--mint-deep)}
+  .tl-card.done .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .tl-card.done .tick svg{stroke:#fff}
+  .tl-card.done .tick svg path{stroke-dashoffset:0}
+
+  .tc-head{display:flex;align-items:flex-start;gap:7px}
+  .tc-title{
+    margin:0;flex:1;min-width:0;font-size:13.8px;font-weight:700;line-height:1.4;letter-spacing:-.01em;
+  }
+  .tl-card.urgent .tc-title{color:#B33F35}
+  .tc-title .em{margin-right:3px}
+  .tc-sub{margin:3px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.45}
+  .tlist{margin:7px 0 0;padding:0;list-style:none}
+  .tlist li{position:relative;padding-left:10px;font-size:12.2px;line-height:1.55;margin-bottom:3px;color:var(--ink)}
+  .tlist li:last-child{margin-bottom:0}
+  .tlist li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--mint)}
+  .cost{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:var(--mint-ink);
+    background:var(--mint-2);border:1px solid rgba(119,191,163,.4);border-radius:7px;padding:3px 7px}
+  .tick-sm{width:22px;height:22px;border-radius:8px;margin-top:0}
+  .tick-sm svg{width:13px;height:13px}
+
+  strong.b{font-weight:700;color:var(--ink)}
+  .hl{color:var(--red);font-weight:800}
+  .tl-card.urgent strong.b{color:#8E3A31}
+
+  /* ---------- paper section ---------- */
+  .sec{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow-sm);padding:15px 15px 14px;margin:16px 0;
+  }
+  .sec-head{display:flex;align-items:center;gap:8px;margin:0 0 11px}
+  .sec-head h2{
+    margin:0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;letter-spacing:-.01em;
+  }
+  .sec-head .sm{margin-left:auto;font-size:11px;color:var(--ink-2)}
+  .rows{list-style:none;margin:0;padding:0}
+  .rows li{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line-2)}
+  .rows li:first-child{padding-top:2px}
+  .rows li:last-child{border-bottom:0;padding-bottom:0}
+  .rows .rk{
+    flex:none;width:92px;font-size:12px;font-weight:700;color:var(--mint-ink);line-height:1.45;
+  }
+  .rows .rv{flex:1;min-width:0;font-size:12.2px;line-height:1.5}
+  .rows .rv b{font-weight:700}
+  .rows .rv .sub2{display:block;font-size:11px;color:var(--ink-2);margin-top:1px}
+
+  table.money{width:100%;border-collapse:collapse;font-size:12px}
+  table.money th,table.money td{padding:7px 4px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+  table.money th{font-size:10.5px;color:var(--ink-2);font-weight:700;letter-spacing:.02em;border-bottom:1px solid var(--line)}
+  table.money td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.money tr.total td{border-bottom:0;border-top:2px solid var(--line);font-weight:700;color:var(--mint-ink);padding-top:9px}
+  table.money tr.total td.n{color:var(--mint-ink)}
+  .money-note{margin:9px 0 0;font-size:11px;color:var(--ink-2);line-height:1.5}
+
+  .etc{list-style:none;margin:0;padding:0}
+  .etc li{position:relative;padding-left:13px;font-size:12.2px;line-height:1.55;margin-bottom:7px}
+  .etc li:last-child{margin-bottom:0}
+  .etc li::before{content:"";position:absolute;left:2px;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--peach)}
+
+  .foot{text-align:center;font-size:10.5px;color:var(--ink-2);margin:22px 0 0;line-height:1.7}
+  .foot b{color:var(--mint-ink)}
+
+  @media (min-width:720px){
+    h1{font-size:26px}
+    .hero{padding:22px 22px 16px}
+    .tab{font-size:12px;padding:8px 3px}
+    .tab .ti{font-size:16px}
+    .tl-item{grid-template-columns:64px 1fr;gap:18px}
+    .tl::before{left:68px}
+    .tl-item::before{left:64px}
+  }
+</style>
+</head>
+<body data-tab="prep">
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-txt">
+        <p class="kicker">2027 겨울방학 · 4인 가족</p>
+        <h1>오이타 · 벳푸 3박 4일</h1>
+        <p class="hero-sub">2027. 1. 1(금) ~ 1. 4(월) · 성인 2 · 중2 1 · 초4 1</p>
+      </div>
+      <div class="dday" id="ddBox">
+        <span class="dd-n" id="ddNum">D-19</span>
+        <span class="dd-l" id="ddLabel">출발까지</span>
+      </div>
+    </div>
+
+    <div class="prog">
+      <div class="prog-top">
+        <span class="t">출국 전 체크</span>
+        <span class="n"><b id="prepDone">0</b> <em>/ <span id="prepTotal">9</span></em></span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="출국 전 체크 진행률">
+        <span id="prepFill"></span>
+      </div>
+    </div>
+
+    <div class="sum">
+      <div class="sum-row">
+        <span class="k">✈️ 항공</span>
+        <span class="v">1/1 <b>7C1811</b> 인천 T1 11:05 → 오이타 13:00<br>1/4 <b>7C1812</b> 오이타 14:00 → 인천 T1 15:45</span>
+      </div>
+      <div class="sum-row">
+        <span class="k">🏨 숙소</span>
+        <span class="v"><b>벳푸 논</b>(BEPPU non) 3박 · 기타하마 3-5-6<br>무인 셀프 체크인 15:00~24:00 / 체크아웃 10:00</span>
+      </div>
+      <div class="sum-row">
+        <span class="k">💰 예산</span>
+        <span class="v">4인 <b>2,603,728원</b> (식비·쇼핑 별도)</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="오이타 여행 대시보드">
+    <button class="tab" type="button" role="tab" id="tab-prep" data-tab="prep"
+            aria-selected="true" aria-controls="panePrep" tabindex="0">
+      <span class="ti" aria-hidden="true">📋</span><span>출국 전</span><span class="tn" id="tabPrepN" hidden></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-d1" data-tab="d1"
+            aria-selected="false" aria-controls="paneD1" tabindex="-1">
+      <span class="ti" aria-hidden="true">🌊</span><span>1일차</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-d2" data-tab="d2"
+            aria-selected="false" aria-controls="paneD2" tabindex="-1">
+      <span class="ti" aria-hidden="true">🚙</span><span>2일차</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-d3" data-tab="d3"
+            aria-selected="false" aria-controls="paneD3" tabindex="-1">
+      <span class="ti" aria-hidden="true">🐒</span><span>3일차</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-d4" data-tab="d4"
+            aria-selected="false" aria-controls="paneD4" tabindex="-1">
+      <span class="ti" aria-hidden="true">🥐</span><span>4일차</span>
+    </button>
+  </nav>
+
+  <div class="pane" id="panePrep" role="tabpanel" aria-labelledby="tab-prep" tabindex="0">
+    <div class="day-head">
+      <span class="dfix">체크<br>리스트</span>
+      <div class="dtxt">
+        <h2>출국 전 챙길 것</h2>
+        <p>체크하면 이 폰에 저장돼요 · 빨간 칸은 꼭 확인</p>
+      </div>
+      <span class="dcnt" id="cnt-prep"><b>0</b>/9</span>
+    </div>
+    <div id="prepList"></div>
+  </div>
+
+  <div class="pane" id="paneD1" role="tabpanel" aria-labelledby="tab-d1" tabindex="0" hidden></div>
+  <div class="pane" id="paneD2" role="tabpanel" aria-labelledby="tab-d2" tabindex="0" hidden></div>
+  <div class="pane" id="paneD3" role="tabpanel" aria-labelledby="tab-d3" tabindex="0" hidden></div>
+  <div class="pane" id="paneD4" role="tabpanel" aria-labelledby="tab-d4" tabindex="0" hidden>
+    <div id="dayD4"></div>
+
+    <section class="sec" aria-labelledby="food-h">
+      <div class="sec-head">
+        <h2 id="food-h">🍴 맛집 · 식당 정리</h2>
+        <span class="sm">식비 4일 4.3만~6.5만 엔</span>
+      </div>
+      <ul class="rows">
+        <li><span class="rk">1/1 점심</span><span class="rv">오이타공항 3층 식당가 — 로열호스트 · なゝ瀬 · 味噌亭 · すし処宙<span class="sub2">10:00~19:30 (LO 19:00) · 간단히는 1층 세븐일레븐</span></span></li>
+        <li><span class="rk">1/1 저녁</span><span class="rv">효탄온천 안 <b>겐센 쇼쿠도 조한케이</b><span class="sub2">11:00~22:00 (주문 마감 21:00) · 12/26~1/4 예약 불가·현장 선착순 → 17시 전후 권장</span></span></li>
+        <li><span class="rk">1/2 점심</span><span class="rv">아프리칸 사파리 내 식당<span class="sub2">관람 중간에 간단히</span></span></li>
+        <li><span class="rk">1/2 저녁</span><span class="rv">유메타운 벳푸 레스토랑가<span class="sub2">11:00~21:00 · 쇼핑과 함께</span></span></li>
+        <li><span class="rk">1/3 점심</span><span class="rv">우미타마고 내 식당<span class="sub2">관람 직후 12:20~13:10</span></span></li>
+        <li><span class="rk">1/3 저녁</span><span class="rv">아뮤플라자 4층 아뮤시티다이닝<span class="sub2">11:00~22:00</span></span></li>
+        <li><span class="rk">1/4 아침</span><span class="rv"><b>토모나가팡야</b> 빵 + 편의점<span class="sub2">08:30~ · 현금만 · 일·공휴일 휴무</span></span></li>
+        <li><span class="rk">간식</span><span class="rv">돈키호테 벳푸점 (간식·상비약)<span class="sub2">숙소 도보 3분 · 09:00~02:00 연중무휴</span></span></li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="res-h">
+      <div class="sec-head">
+        <h2 id="res-h">🏨 숙소 · 예약 요약</h2>
+      </div>
+      <ul class="rows">
+        <li><span class="rk">항공</span><span class="rv">제주항공 4인 왕복 (성인 3 + 소아 1, 위탁 15kg 포함)<span class="sub2">1/1 7C1811 인천 T1 11:05 → 오이타 13:00 · 1/4 7C1812 오이타 14:00 → 인천 T1 15:45 · 1,219,150원</span></span></li>
+        <li><span class="rk">숙소</span><span class="rv"><b>벳푸 논</b> (BEPPU non · BEPPU 乃音)<span class="sub2">오이타현 벳푸시 기타하마 3-5-6 (〒874-0920) · 벳푸역 도보 약 8분(600m)</span><span class="sub2">트윈룸 더블침대 2개 · 33㎡ · 금연 · 주방·전자레인지·냉장고 · 무료 주차 8대</span><span class="sub2">무인 셀프 체크인 15:00~24:00 / 체크아웃 10:00 · <b>짐 보관 불가</b> · 현지 결제 카드만</span><span class="sub2">아고다 3박 880,728원 · 12/26까지 결제 없음 · 12/28 전 무료취소</span></span></li>
+        <li><span class="rk">렌터카</span><span class="rv">토요타렌터카 벳푸역앞점<span class="sub2">다노유마치 10-29 · 0977-25-0077 · 08:00~20:00 연중무휴 · 숙소 도보 10분</span><span class="sub2">1/2 08:30 픽업 ~ 19:00 반납 · C1 클래스 · 82,900원</span></span></li>
+        <li><span class="rk">전화</span><span class="rv">효탄온천 0977-66-0527 <span class="sub2">신정 운영·가족탕 문의</span></span></li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="money-h">
+      <div class="sec-head">
+        <h2 id="money-h">💰 예산 (식비·쇼핑 제외)</h2>
+        <span class="sm">1엔 = 8.23원</span>
+      </div>
+      <table class="money">
+        <thead><tr><th>구분</th><th style="text-align:right">금액</th></tr></thead>
+        <tbody>
+          <tr><td>항공 4인 왕복</td><td class="n">1,219,150</td></tr>
+          <tr><td>숙소 벳푸 논 3박</td><td class="n">880,728</td></tr>
+          <tr><td>렌터카 C1 (NOC·주유 포함)</td><td class="n">82,900</td></tr>
+          <tr><td>에어라이너 왕복</td><td class="n">92,200</td></tr>
+          <tr><td>벳푸역 ↔ 해지옥앞 왕복</td><td class="n">22,550</td></tr>
+          <tr><td>3일차 교통 (타카사키야마 편도 + 오이타역 버스 + JR)</td><td class="n">33,100</td></tr>
+          <tr><td>지옥온천 공통권 7곳</td><td class="n">59,300</td></tr>
+          <tr><td>효탄온천 대욕장</td><td class="n">33,400</td></tr>
+          <tr><td>아프리칸 사파리</td><td class="n">67,500</td></tr>
+          <tr><td>우미타마고 4인</td><td class="n">74,100</td></tr>
+          <tr><td>타카사키야마 + 사루코레일</td><td class="n">16,300</td></tr>
+          <tr><td>명반 유노사토 (노천+가족탕)</td><td class="n">39,500</td></tr>
+          <tr class="total"><td>합계 (4인)</td><td class="n">2,621,000원</td></tr>
+        </tbody>
+      </table>
+      <p class="money-note">
+        일정표 원안 합계는 2,603,728원이고, 3일차 교통을 실제 동선(타카사키야마 편도 980엔 + 우미타마고앞→오이타역 1,680엔 + JR 1,360엔 = 4,020엔)으로 넣어 약 2,621,000원으로 계산했습니다.
+        식비 4일 43,000~65,000엔(약 35만~53만원)과 쇼핑은 별도입니다 — 식비 포함 약 296만~314만원.
+      </p>
+    </section>
+
+    <section class="sec" aria-labelledby="unk-h">
+      <div class="sec-head">
+        <h2 id="unk-h">⚠️ 미확인 · 주의</h2>
+        <span class="sm">현장에서 한 번 더</span>
+      </div>
+      <ul class="etc">
+        <li><b>에어라이너 1/1·1/4 시각표</b>는 연말연시 다이어(2026-12-24~2027-01-04) 기준 — 탑승일 재확인 권장.</li>
+        <li><b>카메노이 5번(1/1) · 오이타교통 2계통(1/3)</b>은 신정 기간 임시 다이어 가능성이 있어요.</li>
+        <li><b>효탄온천 신정 운영</b> — 연중무휴 09:00~25:00로 확인했으나 당일 전화(0977-66-0527) 권장.</li>
+        <li><b>타카사키야마 초등 요금</b>은 250엔 / 무료 자료가 갈립니다 — 현장 확인.</li>
+        <li><b>돈키호테 면세 카운터</b> 운영 여부는 매장 확인(여권 지참).</li>
+        <li><b>유메타운 벳푸</b> 1/2은 정상 영업, 1/1은 예년 10:00~20:00 단축이었어요.</li>
+        <li><b>아뮤플라자 오이타</b>는 층·요일별 마감이 달라 20:00에 닫는 매장도 있습니다.</li>
+        <li><b>토모나가팡야 1/2 영업 여부</b>는 인스타(@tomonaga_panya) 확인 — 연시 휴무가 1/2까지면 1/4이 첫 영업일.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="foot">
+    2027 오이타·벳푸 3박 4일 · <b>벳푸 논</b> 기준 일정표(2026-12-06 개정) + 12/13 확인 사항<br>
+    체크 표시는 이 폰에 <b>자동 저장</b>돼요 (검색엔진 비공개 페이지)
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 저장 ================= */
+  var K = "oita_trip_checks_v1";
+
+  function readChecks() {
+    try {
+      var o = JSON.parse(localStorage.getItem(K) || "{}");
+      return (o && typeof o === "object") ? o : {};
+    } catch (e) { return {}; }
+  }
+  function isOn(id) { return readChecks()[id] === 1 || readChecks()[id] === true; }
+  function setCheck(id, on) {
+    var o = readChecks();
+    if (on) o[id] = 1; else delete o[id];
+    try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function rich(s) {
+    return esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="b">$1</strong>')
+      .replace(/\[\[([^\]]+)\]\]/g, '<strong class="hl">$1</strong>');
+  }
+
+  /* ================= 데이터 ================= */
+  var PREP = [
+    {
+      id: "p1", urgent: true, title: "교통카드 준비 — 스고카 또는 니모카 1종",
+      badges: ["🚨 아들 유인창구 필수", "현지 구매"], when: "1일차 벳푸역 도착 직후",
+      lines: [
+        "둘 중 **1종만** 사도 공항버스·시내버스·JR 전 노선에서 그대로 찍혀요. 1장 **2,000엔**(보증금 500 + 충전 1,500, 현금).",
+        "이미 스이카·파스모·이코카 등 일본 교통카드가 있으면 새로 사지 않아도 되고, 그 카드로 **오이타공항 공항버스부터** 바로 탈 수 있어요.",
+        "1일차 공항버스(에어라이너)는 발권기·컨택리스 카드로 탑승 → **JR 벳푸역(연중무휴 · 창구 07:00~19:00 · 발권기 04:50~23:20)에서 스고카 구매**"
+      ],
+      warn: [
+        "[[초4 아드님: 자동발권기 불가.]] 반드시 유인 창구(미도리노마도구치/버스센터)에서 **여권 제시** 후 소아용 구매",
+        "[[3일차 오이타→벳푸 특급(소닉·니치린)은 특급권 별도 구매 필수.]] 일반열차는 운임 340엔 태그만(특급권 지정석 1,030엔 · 한산기 830엔)",
+        "버스는 **뒷문 승차(톡) → 앞문 하차(톡)** — 현금이면 뒷문에서 정리권을 뽑아요"
+      ],
+      links: [
+        { l: "발권기 구매 사진 가이드", u: "https://m.blog.naver.com/heetoro/220956557822" },
+        { l: "유인 창구 발급 후기", u: "https://m.blog.naver.com/faith_fe/222951239248" },
+        { l: "스고카·소아용 규정 정리", u: "https://japanpin.com/fukuoka/guides/ic-cards" }
+      ]
+    },
+    {
+      id: "p2", title: "인천공항 T1 출국 준비 (연휴 피크)",
+      badges: ["12/31 ~ 1/1"], when: "12/31(목) ~ 1/1(금) 08:00",
+      lines: [
+        "**12/31(목) 11:05 이후 모바일 체크인** — 7C1811, 수속 마감은 출발 1시간 전 10:05",
+        "**ICN 스마트패스 가족 4인 사전 등록**(7세 이상) — 보안검색 줄을 줄여요",
+        "**1/1 08:00~08:30 공항 도착 권장** — 신정 연휴 첫날이라 수속·면세가 붐빕니다"
+      ]
+    },
+    {
+      id: "p3", title: "국제운전면허증 발급", badges: ["렌터카 예약 완료"], when: "출국 전",
+      lines: [
+        "토요타렌터카 벳푸역앞점 예약 완료 — 1/2 08:30 픽업",
+        "픽업 때 **국제운전면허증 + 한국 실물면허증 + 여권 + 신용카드** 4가지 지참",
+        "운전면허시험장·경찰서에서 발급(여권용 사진 필요) — 유효기간은 발급일부터 1년"
+      ]
+    },
+    {
+      id: "p4", title: "비짓 재팬 웹 4인 QR 등록", badges: ["출국 1~2일 전"], when: "12/30~12/31",
+      lines: [
+        "가족 **4인 각자** 입국·세관 QR을 만들어 두면 공항에서 종이 신고서 없이 통과",
+        "여권 정보 그대로 입력 — 아이들도 각자 등록해요",
+        "입국 심사·세관은 한 화면에서 순서대로"
+      ],
+      links: [{ l: "비짓 재팬 웹", u: "https://services.digital.go.jp/ko/visit-japan-web/" }]
+    },
+    {
+      id: "p5", title: "벳푸 논 결제·무료취소 마감 확인", badges: ["12/26 결제", "12/28 취소"], when: "12/26 이후 결제 / 12/28 전 취소",
+      lines: [
+        "아고다 **후지불** — 12/26까지 결제 없음, **12/28 전까지 무료취소**",
+        "현지 결제도 **카드만** 됩니다(현금 불가)",
+        "예약 확인서에서 취소 기한 한 번 더 확인"
+      ]
+    },
+    {
+      id: "p6", title: "우미타마고 웹티켓 예매 (선택)", badges: ["4인 -460엔"], when: "1/3(일) 전",
+      lines: [
+        "현장 9,000엔 → 아소뷰 웹티켓 4인 **8,540엔**",
+        "**당일 16:59까지 무료취소** — 일정이 흔들려도 부담 없어요",
+        "타카사키야마·아프리칸 사파리는 예약 없이 **현장 발권**"
+      ],
+      links: [{ l: "아소뷰 우미타마고", u: "https://www.asoview.com/item/ticket/ticket0000058914/" }]
+    },
+    {
+      id: "p7", title: "벳푸 지옥온천 할인권 인쇄·저장", badges: ["현금만", "5명까지"], when: "1/1(금) 오전",
+      lines: [
+        "공통권 4인 7,200엔 → **6,600엔** (성인 200엔·어린이 100엔씩 할인)",
+        "공식 할인권 페이지를 **인쇄하거나 폰 화면으로 저장**해 가세요",
+        "결제는 **현금만** · 5명까지 적용"
+      ],
+      links: [{ l: "지옥온천 할인권", u: "https://www.beppu-jigoku.com/discount/" }]
+    },
+    {
+      id: "p8", title: "엔화 현금 + eSIM + 여행자보험", badges: ["출국 전"], when: "출국 전",
+      lines: [
+        "**엔화 3~4만 엔** — 빵집·할인권·시장처럼 현금 전용 결제용",
+        "eSIM은 출국 전 설치하고 **활성화 시점**을 확인",
+        "여행자보험 4인 가입(가족 단위 특약 확인)"
+      ]
+    },
+    {
+      id: "p9", title: "벳푸 논 '짐 보관 불가' 대비", badges: ["주의"], when: "1일차 · 4일차",
+      lines: [
+        "무인 아파트먼트라 **체크인 전·후 짐 보관이 안 됩니다**(얼리 체크인·레이트 체크아웃도 없음)",
+        "1일차는 **15:00 이후** 체크인 — 그 전까지 캐리어와 함께 이동",
+        "1/4 10:00 체크아웃 후 캐리어를 들고 공항버스를 탑니다"
+      ]
+    }
+  ];
+
+  var DAYS = {
+    d1: {
+      fix: "1일차", date: "1/1 (금)", emo: "🌊",
+      title: "도착 · 지옥온천 · 효탄온천",
+      sub: "인천 → 오이타공항 → 벳푸 논 → 효탄온천 · 돈키호테",
+      stops: [
+        { t: "08:00", e: "08:30", id: "d1-1", title: "인천공항 T1 도착 · 체크인·수하물",
+          body: ["7C1811 · 11:05 출발 (수속 마감 10:05)", "연휴 피크라 **08:00~08:30 도착** 권장 · 스마트패스로 보안검색 통과"] },
+        { t: "11:05", e: "13:00", id: "d1-2", title: "7C1811 인천 T1 → 오이타공항", cost: "비행 1시간 55분",
+          body: ["제주항공 · 위탁 15kg 포함 4인"] },
+        { t: "13:00", e: "13:50", id: "d1-3", title: "입국·수하물 → 3층 식당가 점심",
+          body: ["로열호스트 · なゝ瀬 · 味噌亭 · すし処宙 (10:00~19:30, LO 19:00)", "간단히 먹으려면 **1층 세븐일레븐**(06:30~막편 도착까지)"] },
+        { t: "14:05", e: "14:58", id: "d1-4", title: "공항버스 에어라이너 → 벳푸역앞", cost: "4인 왕복 11,200엔",
+          sub: "B계통(벳푸역행) 53분",
+          body: [
+            "도착 로비 안내소 옆 발권기 — **[한국어] 지원 · 카드/현금** (성인 1,600엔 · 소아 800엔)",
+            "**2번 승강장**에서 대기 → **K계통(벳푸 기타하마)·B계통(벳푸역)** 중 먼저 오는 버스",
+            "[[X·Z계통은 벳푸를 안 거치고 오이타역으로 갑니다 — 타지 않기]]"
+          ],
+          warn: ["13:30발도 있지만 3층에서 점심을 먹으려면 14:05발이 편해요.", "비행기가 크게 지연되면 지옥온천을 1곳으로 줄이고 효탄온천으로 바로 갑니다."],
+          links: [
+            { l: "7C1811 실제 탑승 후기", u: "https://m.blog.naver.com/jjini_0410/223722978364" },
+            { l: "2번 승강장·귀국 정류장", u: "https://m.blog.naver.com/cutyjin0320/223404261095" },
+            { l: "발권기·줄 서기 팁", u: "https://m.blog.naver.com/jhjh9753/223710358838" }
+          ] },
+        { t: "14:58", e: "15:15", id: "d1-5", title: "벳푸 논 무인 셀프 체크인", sub: "벳푸역 동쪽 출구 → 도보 8분 (600m)",
+          body: ["로비 셀프 체크인 단말(15:00~24:00) — 1~2분이면 끝", "캐리어 두고 다시 역으로 · [[체크인 전 짐 보관은 안 됩니다]]"] },
+        { t: "15:15", e: "15:20", id: "d1-6", title: "JR 벳푸역에서 스고카 구매", kind: "move",
+          body: ["어른·중2 따님: **SUGOCA 지원 발권기**에서 바로 구매", "[[초4 아드님: 미도리노마도구치 창구에서 여권 제시]] → 소아용 발급", "연중무휴 · 창구 07:00~19:00 · 발권기 04:50~23:20"] },
+        { t: "15:25", e: "15:45", id: "d1-7", title: "카메노이 5번 → 해지옥앞", cost: "4인 왕복 2,740엔",
+          sub: "벳푸역 서쪽 출구 3번 승강장 · 20분",
+          body: [
+            "숙소 앞 **벳푸 기타하마 ①번 정류장**에서 **20번(칸나와행)**을 타면 약 24분 만에 「지고쿠바라·효탄온천」 앞 — 숙소에서 도보 3~5분이라 이쪽이 더 가까워요",
+            "서쪽 출구 3번에서는 **2·5·7·41번**도 같은 방면",
+            "**뒷문 승차(톡) → 앞문 하차(톡)**"
+          ],
+          warn: ["15:25는 조금 빠듯 — 놓치면 20분 간격 다음 편을 타면 됩니다."],
+          links: [
+            { l: "벳푸역 서쪽 출구 지도", u: "https://maps.google.com/?q=Beppu+Station+West+Exit+Bus+Terminal,+Oita" },
+            { l: "벳푸 기타하마 정류장", u: "https://maps.google.com/?q=Beppu+Kitahama+Bus+Stop,+Beppu,+Oita" }
+          ] },
+        { t: "15:45", e: "16:45", id: "d1-8", title: "지옥온천 1~2곳", cost: "공통권 7,200엔",
+          sub: "해지옥 → 오니이시보즈지옥",
+          body: [
+            "08:00~17:00 연중무휴",
+            "공통권은 **구매일 + 다음 날 2일 유효** → 피의지옥·용권지옥은 2일차 오후에",
+            "할인권을 쓰면 4인 6,600엔"
+          ],
+          warn: ["지옥을 4곳만 볼 계획이면 개별 입장(성인 400~450엔·어린이 200~250엔)이 조금 더 쌀 수 있어요. 5곳 이상이면 공통권이 유리."] },
+        { t: "16:45", e: "16:50", id: "d1-9", title: "지옥온천 → 효탄온천 이동", kind: "move",
+          body: [
+            "**우미지옥 → 가마도·오니이시보즈지옥 → 시라이케지옥**으로 내려온 뒤 **미유키자카 내리막길 도보 6~8분**이면 효탄온천",
+            "우미지옥에서 바로 걸으면 **도보 13~15분(약 1km)** — 중간에 온천 찜질집·상점이 있어 지루하지 않아요",
+            "비가 오거나 아이들이 지치면 **택시 3~4분(기본요금)**"
+          ],
+          links: [{ l: "도보 길 지도", u: "https://maps.google.com/maps?saddr=Umi+Jigoku,+Beppu,+Oita&daddr=Hyotan+Onsen,+Beppu,+Oita&dirflg=w" }] },
+        { t: "16:50", e: "19:30", id: "d1-10", title: "효탄온천 + 온천 안 식당", cost: "입욕 4,060엔",
+          sub: "겐센 쇼쿠도 조한케이 · 09:00~25:00",
+          body: [
+            "대욕장 + 노천 + 증기탕 (가족탕은 1주 전 예약제)",
+            "식당 11:00~22:00 · 주문 마감 21:00 — **12/26~1/4는 예약 불가, 현장 선착순** → **17시 전후 입장 권장**",
+            "도미·연어 솥밥 1,480~1,880엔 · 지옥찜 580~780엔 · 단고지루 1,080엔"
+          ],
+          warn: ["만석이면 벳푸역 앞 편의점·체인점으로 대체합니다."] },
+        { t: "19:38", e: "19:54", id: "d1-11", title: "철륜버스센터 → 벳푸역", sub: "5번 버스 16분 · 온천에서 도보 8분",
+          body: ["버스가 없으면 택시 약 2,000엔"] },
+        { t: "20:05", e: "21:00", id: "d1-12", title: "돈키호테 벳푸점", sub: "09:00~02:00 연중무휴 · 숙소 도보 3분(160m)",
+          body: ["면세는 여권 지참 · 간식·상비약·화장품·기념품", "무거운 짐은 사서 바로 숙소에 두고 다시 나와도 돼요"],
+          warn: ["면세 카운터 운영 여부는 매장에서 확인."] },
+        { t: "21:05", e: "", id: "d1-13", title: "벳푸 논 복귀 (도보 3분)" }
+      ]
+    },
+
+    d2: {
+      fix: "2일차", date: "1/2 (토)", emo: "🚙",
+      title: "렌터카 · 사파리 · 명반온천",
+      sub: "토요타렌터카 → 아프리칸 사파리 → 명반 유노사토 → 유메타운",
+      stops: [
+        { t: "07:30", e: "", id: "d2-1", title: "조식 (편의점·베이커리)", sub: "숙소에 주방·전자레인지·냉장고 있음" },
+        { t: "08:18", e: "08:30", id: "d2-2", title: "숙소 출발 → 렌터카 지점", sub: "도보 약 10분 (700m)" },
+        { t: "08:30", e: "08:40", id: "d2-3", title: "토요타렌터카 벳푸역앞점 픽업", cost: "10,070엔",
+          body: [
+            "[[지참: 국제운전면허증 · 한국 실물면허증 · 여권 · 신용카드]] — 4가지 모두 있어야 인수",
+            "C1 클래스 · NOC 가입 · 지점 08:00~20:00 연중무휴 (0977-25-0077)"
+          ] },
+        { t: "08:40", e: "09:25", id: "d2-4", title: "동큐슈도 별부IC → 우사시 아지무", sub: "약 45분 · 34km" },
+        { t: "09:25", e: "09:30", id: "d2-5", title: "아프리칸 사파리 도착", cost: "4인 8,200엔",
+          body: ["1~2월 접수 08:50~15:30 / 개장 09:15 / [[폐장 16:00]]", "주차 무료 1,500대"] },
+        { t: "09:30", e: "12:00", id: "d2-6", title: "자차 관람 + 산책로 먹이주기",
+          body: [
+            "자가 차량으로 사파리존 1~2바퀴 + 산책로 먹이주기",
+            "정글버스(선택) 1,500엔/인 · 겨울 막차 15:20 · **현장 선착순**",
+            "12~2월은 16:00 폐장이라 **오전 도착이 핵심**"
+          ],
+          warn: ["[[정글버스는 양옆이 철망]] — 1월 초 장갑·두꺼운 겉옷 필수", "스노우타이어 온라인 재고가 0건 — 눈이 오면 매장 요청(+2,200엔) 또는 버스 전환"] },
+        { t: "12:00", e: "12:40", id: "d2-7", title: "점심 (사파리 내 식당)" },
+        { t: "12:45", e: "13:30", id: "d2-8", title: "벳푸 명반온천으로 복귀" },
+        { t: "13:45", e: "15:10", id: "d2-9", title: "명반 유노사토", cost: "4,800엔",
+          sub: "해발 350m 유황 노천 + 가족탕",
+          body: ["노천 800×3 + 400엔 · **가족탕 1시간 2,000엔(순번제)**", "湯の花小屋 견학 무료"] },
+        { t: "15:20", e: "16:40", id: "d2-10", title: "피의지옥 · 용권지옥", sub: "1일차 공통권 사용 · 명반에서 차 5분", body: ["08:00~17:00"] },
+        { t: "16:45", e: "17:10", id: "d2-11", title: "주유 → 유메타운 벳푸", sub: "차 15분 · 무료 주차 1,612대" },
+        { t: "17:10", e: "18:15", id: "d2-12", title: "유메타운 쇼핑",
+          sub: "유니클로 · GU · ABC마트 · 다이소 · 칼디 · 食品館",
+          body: ["전문점 10:00~21:00 / 식품 09:30~21:00", "숙소에서 도보 11분(800m)"],
+          warn: ["1/2(토)은 정상 영업이지만 1/1은 예년 10:00~20:00 단축이었어요."] },
+        { t: "18:15", e: "19:00", id: "d2-13", title: "저녁 (유메타운 레스토랑가)", sub: "11:00~21:00" },
+        { t: "19:05", e: "19:15", id: "d2-14", title: "렌터카 반납 → 벳푸 논", sub: "지점 영업 20:00까지 · 숙소 도보 10분",
+          body: ["산 짐은 차에 두고 **숙소 앞에서 내린 뒤** 반납하면 편해요"] }
+      ]
+    },
+
+    d3: {
+      fix: "3일차", date: "1/3 (일)", emo: "🐒",
+      title: "타카사키야마 · 우미타마고 · 아뮤",
+      sub: "원숭이 공원 → 수족관 → 오이타역 쇼핑 → JR로 벳푸",
+      stops: [
+        { t: "08:00", e: "", id: "d3-1", title: "조식" },
+        { t: "08:22", e: "08:40", id: "d3-2", title: "숙소 → 벳푸역앞 버스정류장", sub: "동쪽 출구 · 도보 8분" },
+        { t: "08:44", e: "08:55", id: "d3-3", title: "오이타교통 2계통 → 타카사키야마", cost: "4인 편도 980엔",
+          sub: "오이타역앞행 · 11분" },
+        { t: "09:00", e: "10:10", id: "d3-4", title: "타카사키야마 자연동물원", cost: "입장 1,500엔 + 사루코레일 480엔",
+          body: ["09:00~17:00 · 입장 16:30까지 · 원숭이 떼", "입장은 **현장 발권**"],
+          warn: ["초등학생 요금은 자료가 갈립니다(250엔 또는 무료) — 현장 확인", "1/3 일요일은 오이타시 **휴일 패밀리 할인** 대상일 수 있어요 — 승차할 때 \"패밀리 와리\"라고 말해 보세요"] },
+        { t: "10:15", e: "12:20", id: "d3-5", title: "우미타마고 수족관", cost: "4인 9,000엔 / 웹 8,540엔",
+          sub: "타카사키야마에서 길 건너 도보 3분",
+          body: ["09:00~17:00 · 입관 16:30까지 · 1/3 정상영업", "공식 웹티켓을 예매했다면 QR로 입장"],
+          links: [{ l: "아소뷰 웹티켓", u: "https://www.asoview.com/item/ticket/ticket0000058914/" }] },
+        { t: "12:20", e: "13:10", id: "d3-6", title: "점심 (수족관 내 식당)" },
+        { t: "13:20", e: "13:45", id: "d3-7", title: "우미타마고앞 → 오이타역앞", cost: "4인 1,680엔",
+          sub: "AS54 · AS60 · AS71 · 약 25분" },
+        { t: "13:50", e: "17:40", id: "d3-8", title: "아뮤플라자 오이타", sub: "JR 오이타역 직결",
+          body: ["1층 豊後にわさき市場 09:30~21:00 · 4층 다이닝 11:00~22:00", "기념품·쇼핑"],
+          warn: ["층·요일별 마감이 달라 20:00에 닫는 매장도 있어요."] },
+        { t: "17:40", e: "18:50", id: "d3-9", title: "저녁 (4층 아뮤시티다이닝)", sub: "11:00~22:00" },
+        { t: "18:55", e: "19:10", id: "d3-10", title: "JR 오이타역 → 벳푸역", cost: "4인 1,360엔",
+          kind: "urgent", sub: "니치린·소닉 12분 · 20~30분 간격",
+          body: ["일반열차만 **스고카 태그**(운임 340엔)로 탑승"],
+          warn: ["[[특급열차(소닉·니치린)는 특급권 별도 구매 필수!]] 지정석 1,030엔 · 한산기 830엔 — 승차 전에 매표기에서 특급권을 사야 합니다"] },
+        { t: "19:20", e: "", id: "d3-11", title: "벳푸 논 복귀 (도보 8분)",
+          body: ["여유 있으면 다케가와라온천 300/100엔, 22:30까지 — 숙소에서 도보 10분"] }
+      ]
+    },
+
+    d4: {
+      fix: "4일차", date: "1/4 (월)", emo: "🥐",
+      title: "귀국 · 빵집 · 공항버스",
+      sub: "토모나가팡야 → 체크아웃 → 오이타공항 → 인천",
+      stops: [
+        { t: "08:30", e: "09:10", id: "d4-1", title: "토모나가팡야 (100년 전통 빵집)",
+          sub: "숙소 도보 약 10분 · 치요마치 2-29",
+          body: [
+            "**08:30~18:00 · 일·공휴일 휴무** → 1/1·1/3 휴무, [[1/2 영업 여부는 인스타 확인]]",
+            "[[현금만 가능]] · 오픈런 30분 대기",
+            "단팥빵 · 멜론빵 · 버터프랑스 · 강아지빵 인기"
+          ],
+          links: [
+            { l: "후기·메뉴 블로그", u: "https://m.blog.naver.com/jjini_0410/223727164194" },
+            { l: "공식 인스타", u: "https://www.instagram.com/tomonaga_panya/" }
+          ] },
+        { t: "09:20", e: "09:40", id: "d4-2", title: "짐 정리 · 조식",
+          body: ["[[짐 보관 서비스 없음]] — 캐리어를 들고 나옵니다", "빵 + 편의점 커피로 간단히"] },
+        { t: "09:40", e: "09:48", id: "d4-3", title: "체크아웃 (마감 10:00)", sub: "벳푸역까지 도보 8분(600m)" },
+        { t: "10:07", e: "11:03", id: "d4-4", title: "에어라이너 → 오이타공항", sub: "B계통 · 56분 · 1일차 왕복권 사용",
+          body: [
+            "**벳푸 기타하마 3번 정류장**(숙소 도보 3~5분)에서 타면 역까지 안 걸어가도 돼요 — 버스가 벳푸역보다 몇 분 먼저 지나가니 10:00쯤 나가 대기",
+            "벳푸역에서 타려면 **서쪽 출구 4번 정류장**"
+          ],
+          warn: ["[[11:02편은 1/5부터만 운행]] — 1/4이 속한 연말연시 다이어(12/24~1/4)에는 없습니다", "11:27 대안은 공항 12:23 도착으로 여유 1시간 37분뿐 — 14:00 출발엔 촉박", "1/4은 신정 연휴 마지막 날 — 공항·도로가 붐빌 수 있어요"] },
+        { t: "11:05", e: "13:30", id: "d4-5", title: "체크인·수속·면세점", sub: "출발까지 2시간 57분 여유" },
+        { t: "14:00", e: "15:45", id: "d4-6", title: "7C1812 오이타 → 인천 T1", cost: "비행 1시간 45분" },
+        { t: "17:30", e: "", id: "d4-7", title: "인천 입국·수하물 → 서울 귀가", sub: "저녁 7시 전후 도착" }
+      ]
+    }
+  };
+
+  /* ================= 렌더 ================= */
+  function tickHTML(id, label, small) {
+    return '<button class="tick' + (small ? " tick-sm" : "") + '" type="button" role="checkbox" ' +
+      'aria-checked="' + (isOn(id) ? "true" : "false") + '" data-id="' + esc(id) + '" ' +
+      'aria-label="' + esc(label) + ' 완료 표시">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button>';
+  }
+  function linksHTML(links) {
+    if (!links || !links.length) return "";
+    return '<div class="links">' + links.map(function (k) {
+      return '<a class="lnk" href="' + esc(k.u) + '" target="_blank" rel="noopener noreferrer">' + esc(k.l) + "</a>";
+    }).join("") + "</div>";
+  }
+  function warnHTML(list, head) {
+    if (!list || !list.length) return "";
+    return '<div class="warn"><div class="ch">' + esc(head || "꼭 확인") + "</div><ul>" +
+      list.map(function (w) { return "<li>" + rich(w) + "</li>"; }).join("") + "</ul></div>";
+  }
+
+  function renderPrep() {
+    var box = document.getElementById("prepList");
+    box.innerHTML = PREP.map(function (p) {
+      var badges = (p.badges || []).map(function (b) { return '<span class="bdg">' + esc(b) + "</span>"; }).join("");
+      var lines = (p.lines || []).map(function (s) { return "<li>" + rich(s) + "</li>"; }).join("");
+      return '<article class="pcard' + (p.urgent ? " urgent" : "") + (isOn(p.id) ? " done" : "") +
+          '" data-card="' + esc(p.id) + '">' +
+        tickHTML(p.id, p.title, false) +
+        '<div class="pbody">' +
+          '<div class="phead"><h3 class="ptitle">' + esc(p.title) + '</h3><span class="done-tag">완료</span></div>' +
+          '<div class="pmeta">' + badges + (p.when ? '<span class="pwhen">' + esc(p.when) + "</span>" : "") + "</div>" +
+          (lines ? '<ul class="plist">' + lines + "</ul>" : "") +
+          warnHTML(p.warn) +
+          linksHTML(p.links) +
+        "</div>" +
+      "</article>";
+    }).join("");
+  }
+
+  function renderDay(key) {
+    var d = DAYS[key];
+    var pane = document.getElementById(key === "d1" ? "paneD1" : key === "d2" ? "paneD2" : key === "d3" ? "paneD3" : "dayD4");
+    var total = d.stops.length;
+
+    var head = '<div class="day-head">' +
+      '<span class="dfix">' + esc(d.fix) + "</span>" +
+      '<div class="dtxt"><h2>' + esc(d.date) + " · " + esc(d.title) + "</h2><p>" + esc(d.sub) + "</p></div>" +
+      '<span class="dcnt" id="cnt-' + key + '"><b>0</b>/' + total + "</span>" +
+      "</div>";
+
+    var items = d.stops.map(function (s) {
+      var kind = s.kind || "";
+      var li = (s.body || []).map(function (b) { return "<li>" + rich(b) + "</li>"; }).join("");
+      return '<div class="tl-item' + (kind ? " " + kind : "") + '">' +
+          '<div class="tl-time">' + esc(s.t) + (s.e ? '<span class="te">' + esc(s.e) + "</span>" : "") + "</div>" +
+          '<article class="tl-card' + (kind ? " " + kind : "") + (isOn(s.id) ? " done" : "") + '" data-card="' + esc(s.id) + '">' +
+            '<div class="tc-head"><h3 class="tc-title"><span class="tx">' +
+              (s.q ? "" : "") + esc(s.title) + '</span></h3>' + tickHTML(s.id, s.title, true) + "</div>" +
+            (s.sub ? '<p class="tc-sub">' + esc(s.sub) + "</p>" : "") +
+            (li ? '<ul class="tlist">' + li + "</ul>" : "") +
+            warnHTML(s.warn) +
+            (s.cost ? '<span class="cost">' + esc(s.cost) + "</span>" : "") +
+            linksHTML(s.links) +
+          "</article>" +
+        "</div>";
+    }).join("");
+
+    pane.insertAdjacentHTML("afterbegin", head + '<div class="tl">' + items + "</div>");
+    updateDayCount(key);
+  }
+
+  function updateDayCount(key) {
+    var d = DAYS[key];
+    var el = document.getElementById("cnt-" + key);
+    if (!el) return;
+    var done = d.stops.filter(function (s) { return isOn(s.id); }).length;
+    el.innerHTML = "<b>" + done + "</b>/" + d.stops.length;
+  }
+
+  function updatePrepProgress() {
+    var total = PREP.length;
+    var done = PREP.filter(function (p) { return isOn(p.id); }).length;
+    document.getElementById("prepDone").textContent = done;
+    document.getElementById("prepTotal").textContent = total;
+    document.getElementById("prepFill").style.width = (total ? done / total * 100 : 0) + "%";
+    var bar = document.querySelector(".bar");
+    if (bar) { bar.setAttribute("aria-valuemax", total); bar.setAttribute("aria-valuenow", done); }
+    var cnt = document.getElementById("cnt-prep");
+    if (cnt) cnt.innerHTML = "<b>" + done + "</b>/" + total;
+
+    var left = total - done;
+    var tn = document.getElementById("tabPrepN");
+    if (tn) { tn.hidden = left === 0; tn.textContent = left; }
+  }
+
+  /* 체크 토글 */
+  function onTick(ev) {
+    var btn = ev.target.closest(".tick");
+    if (!btn) return;
+    ev.preventDefault();
+    var id = btn.getAttribute("data-id");
+    var on = !isOn(id);
+    setCheck(id, on);
+
+    var card = document.querySelector('.pcard[data-card="' + id + '"]') ||
+               document.querySelector('.tl-card[data-card="' + id + '"]');
+    if (card) card.classList.toggle("done", on);
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+
+    updatePrepProgress();
+    if (id.indexOf("d1-") === 0) updateDayCount("d1");
+    if (id.indexOf("d2-") === 0) updateDayCount("d2");
+    if (id.indexOf("d3-") === 0) updateDayCount("d3");
+    if (id.indexOf("d4-") === 0) updateDayCount("d4");
+  }
+  document.addEventListener("click", onTick);
+
+  /* ================= D-day ================= */
+  function dayDiff(a, b) {
+    var x = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+    var y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((y - x) / 86400000);
+  }
+  function renderDday() {
+    var today = new Date();
+    var start = new Date(2027, 0, 1);
+    var end = new Date(2027, 0, 4);
+    var toStart = dayDiff(today, start);
+    var toEnd = dayDiff(today, end);
+
+    var num = document.getElementById("ddNum");
+    var lab = document.getElementById("ddLabel");
+    var box = document.getElementById("ddBox");
+    box.className = "dday";
+
+    if (toStart > 0) {
+      num.textContent = "D-" + toStart;
+      lab.textContent = "출발까지";
+    } else if (toEnd >= 0) {
+      var n = dayDiff(start, today) + 1;
+      num.textContent = n + "일차";
+      lab.textContent = toEnd === 0 ? "마지막 날" : "여행 중";
+      box.className = "dday now";
+    } else {
+      num.textContent = "완료";
+      lab.textContent = "다녀왔어요";
+      box.className = "dday over";
+    }
+  }
+
+  /* ================= 탭 ================= */
+  var tabsEl = document.getElementById("tabs");
+  var PANES = { prep: "panePrep", d1: "paneD1", d2: "paneD2", d3: "paneD3", d4: "paneD4" };
+  var K_TAB = "oita_trip_tab";
+
+  function setTab(t, persist) {
+    if (!PANES[t]) t = "prep";
+    document.body.setAttribute("data-tab", t);
+    Object.keys(PANES).forEach(function (k) {
+      var el = document.getElementById(PANES[k]);
+      if (el) el.hidden = (k !== t);
+    });
+    var btns = tabsEl.querySelectorAll(".tab");
+    for (var i = 0; i < btns.length; i++) {
+      var sel = btns[i].getAttribute("data-tab") === t;
+      btns[i].setAttribute("aria-selected", sel ? "true" : "false");
+      btns[i].tabIndex = sel ? 0 : -1;
+    }
+    if (persist) { try { sessionStorage.setItem(K_TAB, t); } catch (e) {} }
+
+    var pane = document.getElementById(PANES[t]);
+    var y = pane.offsetTop - (tabsEl.offsetHeight || 0);
+    if (y < 0) y = 0;
+    if (window.scrollY > y) window.scrollTo(0, y);
+  }
+
+  tabsEl.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".tab");
+    if (!b) return;
+    setTab(b.getAttribute("data-tab"), true);
+  });
+  tabsEl.addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    var order = ["prep", "d1", "d2", "d3", "d4"];
+    var cur = document.body.getAttribute("data-tab");
+    var i = order.indexOf(cur);
+    var next = order[(i + (ev.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
+    setTab(next, true);
+    var nb = tabsEl.querySelector('.tab[data-tab="' + next + '"]');
+    if (nb) nb.focus();
+    ev.preventDefault();
+  });
+
+  /* ================= 부팅 ================= */
+  renderPrep();
+  renderDay("d1");
+  renderDay("d2");
+  renderDay("d3");
+  renderDay("d4");
+  updatePrepProgress();
+  renderDday();
+
+  var savedTab = null;
+  try { savedTab = sessionStorage.getItem(K_TAB); } catch (e) {}
+  setTab(savedTab && PANES[savedTab] ? savedTab : "prep", false);
+
+  /* 이 페이지에만 적용되는 전용 서비스 워커 */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      try {
+        navigator.serviceWorker.register("./sw-oita.js", { scope: "./oita.html" }).catch(function () {});
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
