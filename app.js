@@ -67,6 +67,11 @@
       .replace(/'/g, '&#39;');
   }
 
+  // **강조** 문법을 붉은 굵은 글씨로 (esc 뒤에 적용하므로 안전)
+  function rich(value) {
+    return esc(value).replace(/\*\*([^*]+)\*\*/g, '<strong class="hl">$1</strong>');
+  }
+
   let toastTimer = null;
   function toast(message, isError = false) {
     el.toast.textContent = message;
@@ -299,8 +304,8 @@
             <span class="badge badge--${level}">${esc(t.badge || '')}</span>
             ${t.when ? `<span class="task-when">${esc(t.when)}</span>` : ''}
           </div>
-          <p class="task-title">${esc(t.title || '')}</p>
-          ${t.detail ? `<p class="task-detail">${esc(t.detail)}</p>` : ''}
+          <p class="task-title">${rich(t.title || '')}</p>
+          ${t.detail ? `<p class="task-detail">${rich(t.detail)}</p>` : ''}
           ${link}
         </article>`;
     }).join('');
