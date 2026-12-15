@@ -15,7 +15,7 @@
 index.html               잠금 화면 + 대시보드 껍데기
 styles.css               크림·라벤더 모바일 테마
 app.js                   PBKDF2 유도 · AES-GCM 복호화 · 렌더링
-sw.js                    서비스 워커 (am-shell-v8 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
+sw.js                    서비스 워커 (am-shell-v10 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
 manifest.webmanifest     PWA 매니페스트
 house-illustration.png   3층 아지트 일러스트 (글자 없는 순수 그림)
 icon-*.png               앱 아이콘 (리본 곰돌이 · 192/512/maskable/180)
@@ -38,6 +38,25 @@ tools/make_moving_icons.py  아이콘 PNG 생성(Pillow) 스크립트
 주소: <https://skcjadla-cloud.github.io/my-morning-dashboard/moving.html>
 체크·메모는 브라우저 localStorage(`move_*`)에 기기별로 저장되므로, 링크를 받은 사람의 체크는 그 사람 폰에만 남는다.
 `sw.js` 는 `moving.html`·`manifest-moving.json`·`moving-icon-*` 요청을 가로채지 않고 통과시킨다.
+
+## 겨울방학 공부 대시보드 (`study.html`)
+
+초4(2027년 초5) 아들이 겨울방학(2026-12-24~2027-01-31) 동안 스스로 쓰는 공부 페이지.
+`index.html`·`moving.html`·`oita.html` 과 매니페스트·서비스 워커·캐시를 섞지 않는 별도 PWA다.
+
+```
+study.html                게임시간 / 공부 달력·엄마의 한마디 / 오늘 할 공부 3단, 6과목·요일별 구분,
+                          예상·실제 시간 타이머, 사진 인증
+manifest-study.json       이 페이지 전용 매니페스트 (start_url = ./study.html, standalone)
+sw-study.js               이 페이지 전용 서비스 워커 (study-shell-v1 · scope: ./study.html)
+assets/study-icon-*.png   몽글이 얼굴 아이콘 180 / 192 / 512 / maskable-512
+tools/make_study_icons.py 아이콘 PNG 생성(Pillow) 스크립트
+```
+
+주소: <https://skcjadla-cloud.github.io/my-morning-dashboard/study.html>
+체크·시간·사진·엄마의 한마디는 브라우저 localStorage(`study_*`)에만 남고 어디로도 전송되지 않는다.
+저장소에는 이름·연락처·주소 같은 개인정보가 없다(공개 저장소).
+`sw.js` 는 `study.html`·`manifest-study.json`·`study-icon-*` 요청을 가로채지 않고 통과시킨다.
 
 ## 데이터 갱신
 

@@ -4,7 +4,7 @@
  * - data.enc.json: 항상 네트워크에서 최신으로 (캐시 금지, no-store)
  *   → 아침마다 데이터를 새로 올리면 앱을 새로 열 때 바로 반영된다.
  */
-const SHELL_CACHE = 'am-shell-v9';
+const SHELL_CACHE = 'am-shell-v10';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -29,7 +29,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL_CACHE && k.indexOf('moving-') !== 0).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL_CACHE && k.indexOf('moving-') !== 0 &&
+        k.indexOf('oita-') !== 0 && k.indexOf('study-') !== 0).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -100,6 +101,13 @@ self.addEventListener('fetch', (event) => {
   // 여기서 페이지 이동을 가로채면 index.html 캐시가 여행 페이지로 덮어써지므로 그대로 통과시킨다.
   if (url.pathname.endsWith('/oita.html') || url.pathname.endsWith('/manifest-oita.json') ||
       url.pathname.indexOf('oita-icon-') > -1 || url.pathname.endsWith('/sw-oita.js')) {
+    return;
+  }
+
+  // 겨울방학 공부 대시보드(study.html)도 전용 서비스워커(sw-study.js)가 맡는다.
+  // 여기서 페이지 이동을 가로채면 index.html 캐시가 공부 페이지로 덮어써지므로 그대로 통과시킨다.
+  if (url.pathname.endsWith('/study.html') || url.pathname.endsWith('/manifest-study.json') ||
+      url.pathname.indexOf('study-icon-') > -1 || url.pathname.endsWith('/sw-study.js')) {
     return;
   }
 
