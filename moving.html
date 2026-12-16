@@ -361,6 +361,73 @@
   }
   .memo .pen{flex:none}
 
+  /* ---------- 소득증빙 p.50 ---------- */
+  .inc{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+  .inc-top{display:flex;align-items:center;gap:6px;margin-bottom:7px;min-width:0}
+  .inc-top .pg{
+    flex:none;font-size:9.5px;font-weight:700;letter-spacing:.02em;
+    color:#A76C34;background:#FBEDE0;border:1px solid #F2DCC6;
+    padding:2px 5px;border-radius:6px;
+  }
+  .inc-top h4{
+    margin:0;flex:1;min-width:0;
+    font-family:'Jua','Pretendard',sans-serif;font-weight:400;
+    font-size:13.5px;line-height:1.3;color:var(--ink);
+  }
+  .inc-top .cnt{
+    flex:none;font-family:'Jua',sans-serif;font-size:11.5px;color:var(--mint-ink);
+  }
+  .inc-tabs{
+    display:flex;gap:5px;overflow-x:auto;min-width:0;
+    padding:0 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .inc-tabs::-webkit-scrollbar{display:none}
+  .inc-tab{
+    appearance:none;cursor:pointer;flex:none;font-family:inherit;
+    font-size:11px;font-weight:700;padding:6px 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+    white-space:nowrap;transition:background .16s,border-color .16s,color .16s;
+  }
+  .inc-tab[aria-pressed="true"]{
+    background:var(--mint-2);border-color:rgba(119,191,163,.55);color:var(--mint-ink);
+    box-shadow:0 0 0 3px rgba(119,191,163,.12);
+  }
+  .inc-lead{margin:7px 0 0;font-size:11.3px;line-height:1.45;color:var(--ink-2)}
+  .inc-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .inc-item{
+    display:flex;gap:8px;align-items:flex-start;
+    padding:8px 9px;border-radius:11px;
+    background:var(--paper-2);border:1px solid var(--line-2);
+    transition:background .16s,border-color .16s;
+  }
+  .inc-item .tick{width:20px;height:20px;border-radius:7px;margin-top:0}
+  .inc-item .tick svg{width:12px;height:12px}
+  .inc-item.on{background:var(--mint-2);border-color:rgba(119,191,163,.45)}
+  .inc-item.on .tick{background:var(--mint-deep);border-color:var(--mint-deep)}
+  .inc-item.on .tick svg path{stroke-dashoffset:0}
+  .inc-item .tx{flex:1;min-width:0;font-size:12.2px;line-height:1.42;padding-top:1px}
+  .inc-item .mt{display:block;font-size:10.8px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+  .inc-sub{list-style:none;margin:4px 0 0;padding:0}
+  .inc-sub li{
+    position:relative;padding-left:9px;font-size:10.8px;
+    color:var(--ink-2);line-height:1.45;margin-top:3px;
+  }
+  .inc-sub li::before{
+    content:"";position:absolute;left:1px;top:.62em;
+    width:3px;height:3px;border-radius:50%;background:var(--ink-2);
+  }
+  .inc-note{
+    margin:8px 0 0;font-size:11px;line-height:1.45;
+    color:#8A5A21;background:#FDF3E7;border:1px dashed #EBD3B6;
+    border-radius:9px;padding:7px 9px;
+  }
+  .inc-warn{
+    margin-top:8px;font-size:11.2px;line-height:1.5;
+    color:#7A5227;background:#FBEDE0;border:1px solid #F2DCC6;
+    border-radius:11px;padding:8px 10px;
+  }
+  .inc-warn b{color:#8A5A21}
+
   .chev{
     appearance:none;background:none;border:0;padding:0;flex:none;cursor:pointer;
     width:22px;height:22px;margin-top:2px;
@@ -696,6 +763,7 @@
       <li>이주비 대출 관련 <b>가압류·가처분·가등기·개인간(대부업체 포함) 근저당권</b> 등 등기부상 제한물권은 해당 은행에 문의하세요.</li>
       <li><b>해외거주자(내국인)·영주권자·시민권자</b>는 조합 담당 법무사와 개별 상담이 필요합니다.</li>
       <li><b>추가이주비 대여금</b> 입부서류의 유효기간은 <b>3개월</b>입니다.</li>
+      <li><b>소득증빙자료를 제외한 모든 서류</b>는 은행 유효기간이 <b>1개월 이내</b>예요. <b>기본이주비 지급 요청 전에</b> 은행에 서류를 한 번 더 제출해야 대출금을 받을 수 있으니, 해당 금융기관 담당직원에게 미리 확인하세요.</li>
     </ul>
   </section>
 
@@ -764,6 +832,8 @@
   var K_DATE = "move_submit_date";  // "20" | "22"
   var K_NOTES = "move_custom_notes"; // JSON array of note ids
   var K_NOTE = "move_note_";        // move_note_<id> -> {text, done}
+  var K_INC = "move_inc_";          // move_inc_<유형>_<번호> -> "1"
+  var K_INC_TYPE = "move_inc_type"; // sessionStorage: 선택한 소득 유형
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1032,15 +1102,17 @@
     {
       id: 16,
       name: "소득증빙자료",
-      sub: "대출심사용",
+      sub: "대출심사용 · 유형별 서류는 아래 정리",
       total: "1부",
       places: ["은행"],
       split: "은행 1",
+      income: true,
       groups: [
         { who: "은행", rows: ["대출심사용 (이주비대출)"] }
       ],
       cautions: [
-        "소득증빙자료 참고 — 은행에 확인"
+        "내 소득 유형을 골라 서류를 준비 (안내문 p.50)",
+        "서류 종류는 은행에 한 번 더 확인"
       ]
     },
     {
@@ -1056,6 +1128,70 @@
       cautions: [
         "개포주공6·7단지아파트 담보대출이 있으면 기존 대출 금융기관에서 발급"
       ]
+    }
+  ];
+
+  /* ---- 소득증빙자료 유형별 서류 (안내문 p.50) ---- */
+  var INCOME = [
+    {
+      key: "salary", label: "급여소득자",
+      lead: "직장인 — 재직증명서와 최근 2개년 소득금액증명원이 핵심이에요.",
+      items: [
+        { t: "건강보험자격득실확인서", m: "공단·정부24" },
+        { t: "건강·장기요양보험료 납부확인서", m: "최근 1년치 · 공단·정부24" },
+        { t: "재직증명서", m: "회사 직인 날인" },
+        { t: "소득금액증명원 — 2024년·2025년 (최근 2개년)", m: "2027년 3월 이후 신청자는 2026년분 추가" }
+      ],
+      note: "1년 미만 재직 시 — 월 급여명세서(입사일 이후 전체, 회사명판·직인 날인)와 급여통장 급여이체 거래내역서를 함께 제출"
+    },
+    {
+      key: "biz", label: "사업소득자",
+      lead: "사업자 — 사업자등록증과 2개년 소득금액증명원을 준비해요.",
+      items: [
+        { t: "건강보험자격득실확인서", m: "공단·정부24" },
+        { t: "건강·장기요양보험료 납부확인서", m: "최근 1년치 · 공단·정부24" },
+        { t: "사업자등록증" },
+        { t: "소득금액증명원 — 2024년·2025년 (최근 2개년)" }
+      ],
+      note: ""
+    },
+    {
+      key: "free", label: "프리랜서",
+      lead: "보험모집인 등 — 위촉계약서로 소득 활동을 확인해요.",
+      items: [
+        { t: "건강보험자격득실확인서", m: "공단·정부24" },
+        { t: "건강·장기요양보험료 납부확인서", m: "최근 1년치 · 공단·정부24" },
+        { t: "위촉계약서 등 확인 서류" },
+        { t: "소득금액증명원 — 2024년·2025년 (최근 2개년)" }
+      ],
+      note: ""
+    },
+    {
+      key: "pension", label: "연금소득자",
+      lead: "연금 수급자 — 연금증서와 2개년 수급내역을 준비해요.",
+      items: [
+        { t: "건강보험자격득실확인서", m: "공단·정부24" },
+        { t: "건강·장기요양보험료 납부확인서", m: "최근 1년치 · 공단·정부24" },
+        { t: "연금증서", m: "연금수급권자 확인서 등" },
+        { t: "연금수급내역 — 2024년·2025년 (최근 2개년)", m: "또는 연금수령 통장 입금내역" }
+      ],
+      note: ""
+    },
+    {
+      key: "none", label: "무소득(기타)",
+      lead: "소득이 없을 때 — 납세사실없음 증명과 ①·②·③ 중 1개를 내요.",
+      items: [
+        { t: "세무서(홈택스) 사실증명원 — 납세사실없음", m: "건강보험자격득실확인서상 직장피부양자면 발급 생략 가능" },
+        {
+          t: "아래 ①·②·③ 중 증빙 가능한 1개를 함께 제출",
+          s: [
+            "① 건강보험자격득실확인서 + 건강·장기요양보험료 납부확인서(최근 1년치) — 지역가입자 지역세대주만 인정, 미납금 없어야 함",
+            "② 최근 1년의 국민연금 산정용 가입내역 확인서 — 공단 발급분, 미납금액 없어야 함",
+            "③ 최근년도 연말정산용 카드사용금액 확인서 — 홈택스 발급"
+          ]
+        }
+      ],
+      note: ""
     }
   ];
 
@@ -1171,6 +1307,7 @@
     }
 
     var memo = d.memo ? '<div class="memo"><span class="pen">✎</span><span>' + d.memo + "</span></div>" : "";
+    var inc = d.income ? incomeShell() : "";
 
     el.innerHTML =
       '<button class="tick" type="button" role="checkbox" aria-checked="' + (isDone(d.id) ? "true" : "false") +
@@ -1187,7 +1324,7 @@
         "</div>" +
         '<div class="tags"><span class="bdg copies">' + d.total + "</span>" + places + "</div>" +
         '<div class="split">' + d.split + "</div>" +
-        '<div class="detail">' + groups + cautions + memo + "</div>" +
+        '<div class="detail">' + groups + cautions + memo + inc + "</div>" +
       "</div>" +
       '<button class="chev" type="button" aria-label="상세 보기" aria-expanded="false">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>' +
@@ -1213,6 +1350,97 @@
 
     var hint = document.getElementById("filterHint");
     hint.textContent = HINTS[cat.key] || HINTS.all;
+
+    renderIncome();
+  }
+
+  /* ---------------- 소득증빙 p.50 ---------------- */
+  var incType = "salary";
+  try { incType = sessionStorage.getItem(K_INC_TYPE) || "salary"; } catch (e) {}
+
+  function incomeGroup(key) {
+    for (var i = 0; i < INCOME.length; i++) {
+      if (INCOME[i].key === key) return INCOME[i];
+    }
+    return INCOME[0];
+  }
+
+  function incKey(type, i) { return K_INC + type + "_" + i; }
+
+  function incomeShell() {
+    return '<div class="inc" role="group" aria-label="소득증빙자료 유형별 서류">' +
+      '<div class="inc-top"><span class="pg">p.50</span>' +
+        '<h4>유형별 소득증빙자료</h4><span class="cnt" data-inc-cnt></span></div>' +
+      '<div class="inc-tabs" role="group" aria-label="소득 유형 선택"></div>' +
+      '<p class="inc-lead"></p>' +
+      '<ul class="inc-list"></ul>' +
+      '<p class="inc-note" hidden></p>' +
+      '<div class="inc-warn">소득증빙자료를 <b>제외한 모든 서류</b>는 은행 유효기간이 ' +
+        '<b>1개월 이내</b>예요. <b>기본이주비 지급 요청 전에</b> 은행에 서류를 한 번 더 ' +
+        '제출해야 대출금을 받을 수 있으니 담당직원에게 미리 확인하세요.</div>' +
+      "</div>";
+  }
+
+  function renderIncome() {
+    var box = document.querySelector(".inc");
+    if (!box) return;
+    var g = incomeGroup(incType);
+
+    var tabs = box.querySelector(".inc-tabs");
+    if (tabs) {
+      tabs.innerHTML = INCOME.map(function (x) {
+        return '<button class="inc-tab" type="button" data-it="' + x.key + '" aria-pressed="' +
+          (x.key === g.key ? "true" : "false") + '">' + esc(x.label) + "</button>";
+      }).join("");
+    }
+
+    var lead = box.querySelector(".inc-lead");
+    if (lead) lead.textContent = g.lead || "";
+
+    var list = box.querySelector(".inc-list");
+    if (list) {
+      var done = 0;
+      list.innerHTML = g.items.map(function (it, i) {
+        var on = lsGet(incKey(g.key, i)) === "1";
+        if (on) done++;
+        var subs = "";
+        if (it.s && it.s.length) {
+          subs = '<ul class="inc-sub">' + it.s.map(function (s) {
+            return "<li>" + esc(s) + "</li>";
+          }).join("") + "</ul>";
+        }
+        return '<li class="inc-item' + (on ? " on" : "") + '" data-inc-i="' + i + '">' +
+          '<button class="tick" type="button" role="checkbox" aria-checked="' + (on ? "true" : "false") +
+            '" aria-label="' + esc(it.t) + ' 준비 완료">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>' +
+          "</button>" +
+          '<div class="tx">' + esc(it.t) +
+            (it.m ? '<span class="mt">' + esc(it.m) + "</span>" : "") + subs +
+          "</div></li>";
+      }).join("");
+
+      var cnt = box.querySelector("[data-inc-cnt]");
+      if (cnt) cnt.textContent = done + " / " + g.items.length;
+    }
+
+    var note = box.querySelector(".inc-note");
+    if (note) {
+      if (g.note) { note.textContent = "※ " + g.note; note.hidden = false; }
+      else { note.textContent = ""; note.hidden = true; }
+    }
+  }
+
+  function toggleInc(i) {
+    var g = incomeGroup(incType);
+    var key = incKey(g.key, i);
+    lsSet(key, lsGet(key) === "1" ? "0" : "1");
+    renderIncome();
+  }
+
+  function setIncType(t) {
+    incType = incomeGroup(t).key;
+    try { sessionStorage.setItem(K_INC_TYPE, incType); } catch (e) {}
+    renderIncome();
   }
 
   function updateProgress() {
@@ -1242,6 +1470,15 @@
     var card = ev.target.closest(".card");
     if (!card) return;
     var id = parseInt(card.getAttribute("data-id"), 10);
+
+    /* 소득증빙 유형 패널 안에서는 카드를 접지 않는다 */
+    if (ev.target.closest(".inc")) {
+      var itab = ev.target.closest(".inc-tab");
+      if (itab) { setIncType(itab.getAttribute("data-it")); return; }
+      var iitem = ev.target.closest(".inc-item");
+      if (iitem) { toggleInc(parseInt(iitem.getAttribute("data-inc-i"), 10)); return; }
+      return;
+    }
 
     if (ev.target.closest(".tick")) {
       toggleDoc(id);
