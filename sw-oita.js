@@ -3,7 +3,7 @@
  * - 화면(oita.html): 네트워크 우선 → 실패하면 캐시 (일본 현지에서 인터넷이 약해도 일정이 열린다)
  * - 매니페스트·아이콘: 캐시 우선 + 백그라운드 갱신
  */
-const CACHE = 'oita-shell-v12';
+const CACHE = 'oita-shell-v13';
 const SHELL = [
   './oita.html',
   './manifest-oita.json',
