@@ -75,6 +75,14 @@
     return esc(value).replace(/\*\*([^*]+)\*\*/g, '<strong class="hl">$1</strong>');
   }
 
+  // 그림(이모지) 없이 글자만 남긴다 — 예전 데이터에 들어간 이모지 배지도 화면에는 보이지 않게.
+  function plain(value) {
+    return String(value == null ? '' : value)
+      .replace(/\p{Extended_Pictographic}\uFE0F?/gu, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
   let toastTimer = null;
   function toast(message, isError = false) {
     el.toast.textContent = message;
@@ -317,7 +325,7 @@
       return `
         <article class="pin">
           <div class="pin-top">
-            <span class="pin-badge">${esc(t.badge || '📌 고정')}</span>
+            <span class="pin-badge">${esc(plain(t.badge) || '고정')}</span>
             ${t.when ? `<span class="pin-when">${esc(t.when)}</span>` : ''}
           </div>
           <h3 class="pin-title">${rich(t.title || '')}</h3>
@@ -399,7 +407,7 @@
             <p class="exp-title">${esc(it.title || '')}</p>
             ${it.when ? `<p class="exp-when">${esc(it.when)}</p>` : ''}
             ${it.detail ? `<p class="exp-detail">${esc(it.detail)}</p>` : ''}
-            ${it.alert ? `<p class="exp-alert">⏰ ${esc(it.alert)}</p>` : ''}
+            ${it.alert ? `<p class="exp-alert">${esc(plain(it.alert))}</p>` : ''}
             ${linkHtml}
           </article>`;
       }).join('');
@@ -505,8 +513,18 @@
   });
 
   if ('serviceWorker' in navigator) {
+    // 새 서비스 워커가 교체되어 제어권을 가져오면 한 번 새로고침해 새 화면을 바로 보여 준다.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     });
   }
 

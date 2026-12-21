@@ -1,10 +1,10 @@
-/* 다이어리 오피스 서비스 워커 (🐰 우사기 버터크림 리뉴얼)
+/* 다이어리 오피스 서비스 워커 (우사기 버터크림 리뉴얼)
  * - HTML/CSS/JS: 네트워크 우선 → 새 화면이 배포되면 다음 실행에 바로 보인다 (실패 시 캐시)
  * - 이미지(아이콘): 캐시 우선 + 백그라운드 갱신
  * - data.enc.json: 항상 네트워크에서 최신으로 (캐시 금지, no-store)
  *   → 아침마다 데이터를 새로 올리면 앱을 새로 열 때 바로 반영된다.
  */
-const SHELL_CACHE = 'am-shell-v11';
+const SHELL_CACHE = 'am-shell-v12';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -28,8 +28,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL_CACHE && k.indexOf('moving-') !== 0 &&
-        k.indexOf('oita-') !== 0 && k.indexOf('study-') !== 0).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys
+        // 구버전 am-shell-* 캐시(옛 index.html·house-illustration.png 등)를 모두 삭제한다.
+        // 다른 전용 페이지(moving-/oita-/study-)의 캐시는 건드리지 않는다.
+        .filter((k) => k !== SHELL_CACHE && !/^(moving|oita|study)-/.test(k))
+        .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

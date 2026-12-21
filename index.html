@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -26,12 +26,8 @@
 <section id="lock-screen" class="screen lock-screen" aria-label="잠금 화면">
   <div class="lock-glow lock-glow--a" aria-hidden="true"></div>
   <div class="lock-glow lock-glow--b" aria-hidden="true"></div>
-  <span class="lock-deco lock-deco--a" aria-hidden="true">🥕</span>
-  <span class="lock-deco lock-deco--b" aria-hidden="true">✨</span>
 
   <div class="lock-inner">
-    <div class="lock-mascot" aria-hidden="true"><span class="bunny-emoji">🐰</span></div>
-
     <h1 class="lock-title">다이어리 오피스</h1>
     <p class="lock-sub" id="lock-sub">PIN 4자리를 입력해 주세요</p>
 
@@ -61,7 +57,6 @@
 <!-- ───────────── 다이어리 오피스 ───────────── -->
 <section id="dashboard" class="screen dashboard" hidden aria-label="다이어리 오피스">
   <header class="office-head">
-    <div class="office-avatar" aria-hidden="true">🐰</div>
     <div class="office-id">
       <h1 class="office-title" id="greeting">사과열개 님의 다이어리 오피스</h1>
       <p class="office-date" id="today-label"></p>
@@ -75,10 +70,10 @@
     </div>
   </header>
 
-  <!-- 📌 매일 고정 (헤더 바로 아래 최상단) -->
+  <!-- 매일 고정 (헤더 바로 아래 최상단) -->
   <section class="card pinned-card" id="sec-pinned" aria-labelledby="h-pinned" hidden>
     <div class="card-head pinned-head">
-      <h2 id="h-pinned"><span class="pin-ribbon" aria-hidden="true">📌</span> 매일 고정</h2>
+      <h2 id="h-pinned">매일 고정</h2>
       <span class="chip chip--pink" id="chip-pinned"></span>
     </div>
     <div class="card-body pinned-body" id="slot-pinned"></div>
@@ -98,20 +93,17 @@
     </button>
   </div>
 
-  <!-- 층별 바로가기 (그림 없이 귀엽게) -->
+  <!-- 층별 바로가기 (그림 없이 글자·색감으로만) -->
   <nav class="floor-nav" aria-label="층별 바로가기">
     <button class="floor-tab floor-tab--3" type="button" data-target="sec-exp">
-      <span class="floor-emoji" aria-hidden="true">✨</span>
       <span class="floor-name">3F 체험 일정</span>
       <span class="floor-count"><b id="fb3-value">–</b>건</span>
     </button>
     <button class="floor-tab floor-tab--2" type="button" data-target="sec-tasks">
-      <span class="floor-emoji" aria-hidden="true">🥕</span>
       <span class="floor-name">2F 남은 할 일</span>
       <span class="floor-count"><b id="fb2-value">–</b>건</span>
     </button>
     <button class="floor-tab floor-tab--1" type="button" data-target="sec-events">
-      <span class="floor-emoji" aria-hidden="true">🐰</span>
       <span class="floor-name">1F 다가오는 일정</span>
       <span class="floor-count"><b id="fb1-value">–</b>건</span>
     </button>
@@ -157,6 +149,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
