@@ -1,17 +1,16 @@
-/* 다이어리 오피스 서비스 워커
+/* 다이어리 오피스 서비스 워커 (🐰 우사기 버터크림 리뉴얼)
  * - HTML/CSS/JS: 네트워크 우선 → 새 화면이 배포되면 다음 실행에 바로 보인다 (실패 시 캐시)
- * - 이미지(아지트 일러스트·아이콘): 캐시 우선 + 백그라운드 갱신
+ * - 이미지(아이콘): 캐시 우선 + 백그라운드 갱신
  * - data.enc.json: 항상 네트워크에서 최신으로 (캐시 금지, no-store)
  *   → 아침마다 데이터를 새로 올리면 앱을 새로 열 때 바로 반영된다.
  */
-const SHELL_CACHE = 'am-shell-v10';
+const SHELL_CACHE = 'am-shell-v11';
 const SHELL_FILES = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './house-illustration.png',
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',

@@ -1,23 +1,23 @@
-# 곰돌이 다이어리 오피스 (My Morning Dashboard)
+# 🐰 우사기 다이어리 오피스 (My Morning Dashboard)
 
 폰에서 여는 개인용 PWA 대시보드. 모든 개인 데이터는 **암호화된 `data.enc.json` 한 파일**에만 담기고,
 브라우저에서 PIN 을 입력해야 그 자리에서 복호화된다. 저장소에는 평문 개인정보가 없다.
 
-- 잠금 화면: 숫자 키패드 + 입력 점 4개
+- 잠금 화면: 🐰 마스코트 + 숫자 키패드 + 입력 점 4개
 - 복호화: Web Crypto — PBKDF2-SHA256(200,000회) → AES-256-GCM
-- 화면: 세이지 민트 톤 배경 + 곰돌이 아바타 헤더, 요약 2칸, 3층 아지트 일러스트(층별 배지 → 해당 섹션 이동)
-- 섹션(위에서부터): 3F 체험 일정 / 1F 다가오는 일정 / 2F 남은 할 일
+- 화면: 버터크림 파스텔 배경 + 🐰 우사기 아바타 헤더, 요약 2칸, 층별 바로가기(그림 없이)
+- 섹션(위에서부터): 📌 매일 고정(`pinned: true`, 2F에서 제외) → 3F 체험 일정 / 1F 다가오는 일정 / 2F 남은 할 일
 - 상단 버튼: 새로고침(`data.enc.json` 을 `cache: 'no-store'` 로 재조회), 잠금
 
 ## 구조
 
 ```
 index.html               잠금 화면 + 대시보드 껍데기
-styles.css               크림·라벤더 모바일 테마
-app.js                   PBKDF2 유도 · AES-GCM 복호화 · 렌더링
-sw.js                    서비스 워커 (am-shell-v10 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
+styles.css               우사기 버터크림 모바일 테마
+app.js                   PBKDF2 유도 · AES-GCM 복호화 · 렌더링(매일 고정 영역 포함)
+sw.js                    서비스 워커 (am-shell-v11 · HTML/CSS/JS 네트워크 우선, data.enc.json 은 항상 네트워크)
 manifest.webmanifest     PWA 매니페스트
-house-illustration.png   3층 아지트 일러스트 (글자 없는 순수 그림)
+house-illustration.png   3층 아지트 일러스트 (파일 보존, 화면에는 표시하지 않음)
 icon-*.png               앱 아이콘 (리본 곰돌이 · 192/512/maskable/180)
 data.enc.json            암호화된 대시보드 데이터
 update_data.py           평문 JSON → data.enc.json 생성 스크립트
@@ -84,7 +84,8 @@ PIN 은 코드에 저장하지 않는다. 인자로 주지 않으면 실행 중�
   ],
   "checklist": [
     { "level": "urgent | soon | watch | deadline", "badge": "", "when": "",
-      "title": "", "detail": "", "link": { "label": "", "url": "" } }
+      "title": "", "detail": "", "pinned": true,
+      "link": { "label": "", "url": "" }, "links": [ { "label": "", "url": "" } ] }
   ],
   "experiences": [
     { "child": "딸 | 아들", "field": "생명과학 | AI", "title": "", "when": "", "detail": "",

@@ -31,9 +31,12 @@
     fb1: document.getElementById('fb1-value'),
     fb2: document.getElementById('fb2-value'),
     fb3: document.getElementById('fb3-value'),
+    secPinned: document.getElementById('sec-pinned'),
+    slotPinned: document.getElementById('slot-pinned'),
     slotEvents: document.getElementById('slot-events'),
     slotTasks: document.getElementById('slot-tasks'),
     slotExp: document.getElementById('slot-exp'),
+    chipPinned: document.getElementById('chip-pinned'),
     chipEvents: document.getElementById('chip-events'),
     chipTasks: document.getElementById('chip-tasks'),
     chipExp: document.getElementById('chip-exp')
@@ -238,7 +241,9 @@
     state.pin = '';
     state.busy = false;
     state.locked = true;
-    [el.slotEvents, el.slotTasks, el.slotExp].forEach((n) => { n.innerHTML = ''; });
+    [el.slotPinned, el.slotEvents, el.slotTasks, el.slotExp].forEach((n) => { n.innerHTML = ''; });
+    el.secPinned.hidden = true;
+    setChip(el.chipPinned, '');
     el.statEvents.textContent = '–';
     el.statTasks.textContent = '–';
     el.statEventsFoot.textContent = '';
@@ -287,7 +292,44 @@
     return `<div class="event-list">${rows}</div>`;
   }
 
-  /* 2. 할 일 */
+  /* 2. 매일 고정 (pinned === true 항목만 최상단에) */
+  function isPinned(item) {
+    return !!(item && item.pinned === true);
+  }
+
+  function renderPinned(items) {
+    const pinned = Array.isArray(items) ? items.filter(isPinned) : [];
+    if (!el.secPinned) return;
+    if (!pinned.length) {
+      el.secPinned.hidden = true;
+      el.slotPinned.innerHTML = '';
+      setChip(el.chipPinned, '');
+      return;
+    }
+    el.secPinned.hidden = false;
+    const rows = pinned.map((t) => {
+      const linkArr = Array.isArray(t.links)
+        ? t.links.filter((l) => l && l.url)
+        : (t.link && t.link.url ? [t.link] : []);
+      const linkHtml = linkArr.length
+        ? `<div class="pin-links">${linkArr.map((l) => `<a class="pin-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label || '열기')}</a>`).join('')}</div>`
+        : '';
+      return `
+        <article class="pin">
+          <div class="pin-top">
+            <span class="pin-badge">${esc(t.badge || '📌 고정')}</span>
+            ${t.when ? `<span class="pin-when">${esc(t.when)}</span>` : ''}
+          </div>
+          <h3 class="pin-title">${rich(t.title || '')}</h3>
+          ${t.detail ? `<p class="pin-detail">${rich(t.detail)}</p>` : ''}
+          ${linkHtml}
+        </article>`;
+    }).join('');
+    el.slotPinned.innerHTML = rows;
+    setChip(el.chipPinned, `${pinned.length}건`);
+  }
+
+  /* 3. 할 일 (고정 항목 제외) */
   function renderChecklist(items) {
     if (!Array.isArray(items) || !items.length) {
       setChip(el.chipTasks, '');
@@ -319,7 +361,7 @@
     return rows;
   }
 
-  /* 3. 체험 일정 */
+  /* 4. 체험 일정 */
   function renderExperiences(experiences) {
     const trips = Array.isArray(experiences) ? experiences : [];
 
@@ -371,15 +413,16 @@
     return groupHtml;
   }
 
-  /* 아지트 층별 배지 + 요약 카드 */
+  /* 층별 바로가기 + 요약 카드 */
   function renderSummary() {
     const d = state.data || {};
     const events = Array.isArray(d.events) ? d.events : [];
     const tasks = Array.isArray(d.checklist) ? d.checklist : [];
+    const activeTasks = tasks.filter((t) => !isPinned(t));
     const experiences = Array.isArray(d.experiences) ? d.experiences : [];
 
     el.fb1.textContent = String(events.length);
-    el.fb2.textContent = String(tasks.length);
+    el.fb2.textContent = String(activeTasks.length);
     el.fb3.textContent = String(experiences.length);
 
     const next = events[0];
@@ -388,18 +431,20 @@
       ? `${next.date_label || ''} ${next.title || ''}`.trim()
       : '예정된 일정이 없어요';
 
-    const urgentCount = tasks.filter((t) => t.level === 'urgent').length;
-    el.statTasks.textContent = String(tasks.length);
+    const urgentCount = activeTasks.filter((t) => t.level === 'urgent').length;
+    el.statTasks.textContent = String(activeTasks.length);
     el.statTasksFoot.textContent = urgentCount
       ? `긴급 ${urgentCount}건`
-      : (tasks.length ? '마감 순서대로' : '챙길 일이 없어요');
+      : (activeTasks.length ? '마감 순서대로' : '챙길 일이 없어요');
   }
 
   function render() {
     const d = state.data || {};
+    const tasks = Array.isArray(d.checklist) ? d.checklist : [];
     renderStamp();
+    renderPinned(tasks);
     el.slotEvents.innerHTML = renderEvents(d.events);
-    el.slotTasks.innerHTML = renderChecklist(d.checklist);
+    el.slotTasks.innerHTML = renderChecklist(tasks.filter((t) => !isPinned(t)));
     el.slotExp.innerHTML = renderExperiences(d.experiences);
     renderSummary();
   }
