@@ -650,7 +650,7 @@
   }
 </style>
 </head>
-<body>
+<body data-tab="prep">
 <div class="wrap">
 
   <header class="hero">
@@ -695,17 +695,17 @@
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="이사 대시보드 탭">
-    <button class="tab" type="button" role="tab" id="tab-docs" data-tab="docs"
-            aria-selected="true" aria-controls="paneDocs" tabindex="0">
-      <span class="ti" aria-hidden="true">📋</span><span>이주 서류</span><span class="tn" id="tabDocsN">17</span>
-    </button>
     <button class="tab" type="button" role="tab" id="tab-prep" data-tab="prep"
-            aria-selected="false" aria-controls="panePrep" tabindex="-1">
+            aria-selected="true" aria-controls="panePrep" tabindex="0">
       <span class="ti" aria-hidden="true">🏡</span><span>이사 준비</span><span class="tn" id="tabPrepN">16</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-docs" data-tab="docs"
+            aria-selected="false" aria-controls="paneDocs" tabindex="-1">
+      <span class="ti" aria-hidden="true">📋</span><span>이주 서류</span><span class="tn" id="tabDocsN">완료</span>
     </button>
   </nav>
 
-  <div class="pane" id="paneDocs" role="tabpanel" aria-labelledby="tab-docs" tabindex="0">
+  <div class="pane" id="paneDocs" role="tabpanel" aria-labelledby="tab-docs" tabindex="0" hidden>
 
   <section class="paper" aria-labelledby="date-h">
     <div class="date-head">
@@ -786,7 +786,7 @@
   </section>
   </div><!-- /paneDocs -->
 
-  <div class="pane" id="panePrep" role="tabpanel" aria-labelledby="tab-prep" tabindex="0" hidden>
+  <div class="pane" id="panePrep" role="tabpanel" aria-labelledby="tab-prep" tabindex="0">
 
     <div class="sticky">
       <div class="inner">
@@ -1991,9 +1991,8 @@
   renderNotes();
   renderPrep();
 
-  var savedTab = null;
-  try { savedTab = sessionStorage.getItem(K_TAB); } catch (e) {}
-  setTab(savedTab === "prep" ? "prep" : "docs", false);
+  // 기본은 '이사 준비' 탭. 이주 서류 탭은 버튼을 눌러 언제든 볼 수 있다.
+  setTab("prep", false);
 
   /* ---------------- PWA (이 페이지만 제어하는 전용 서비스 워커) ---------------- */
   if ("serviceWorker" in navigator) {
