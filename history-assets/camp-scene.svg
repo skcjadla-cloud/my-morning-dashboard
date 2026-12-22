@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="동굴과 막집, 불을 피운 구석기 사람들의 상상 그림">
+          <rect x="0" y="0" width="800" height="460" fill="#F4F7FB"/>
+          <path d="M0,330 Q120,268 240,318 T480,312 T800,322 L800,460 L0,460 Z" fill="#E3EBF5" stroke="#13294B" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="696" cy="92" r="32" fill="#FFFFFF" stroke="#13294B" stroke-width="4"/>
+          <g stroke="#13294B" stroke-width="4" stroke-linecap="round">
+            <line x1="696" y1="34" x2="696" y2="20"/><line x1="748" y1="56" x2="760" y2="46"/><line x1="764" y1="92" x2="780" y2="92"/>
+            <line x1="748" y1="128" x2="760" y2="138"/><line x1="644" y1="128" x2="632" y2="138"/>
+          </g>
+          <path d="M540,108 q10,-10 20,0 q10,-10 20,0 M596,86 q8,-8 16,0 q8,-8 16,0" fill="none" stroke="#13294B" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 동굴 -->
+          <path d="M24,410 L24,252 Q24,172 100,162 Q176,172 176,252 L176,410 Z" fill="#FFFFFF" stroke="#13294B" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M64,410 L64,292 Q64,236 106,236 Q148,236 148,292 L148,410 Z" fill="#13294B"/>
+          <path d="M42,292 l18,14 M150,228 l14,12 M62,214 l14,-10" stroke="#13294B" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 작은 막집 -->
+          <path d="M566,410 Q566,350 620,340 Q674,350 674,410 Z" fill="#FFFFFF" stroke="#13294B" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M582,396 Q594,362 620,350 M606,402 Q614,370 620,356 M640,392 Q634,366 620,350" fill="none" stroke="#13294B" stroke-width="2.5" opacity="0.55"/>
+          <path d="M603,410 L603,390 Q603,375 620,375 Q637,375 637,390 L637,410 Z" fill="#13294B"/>
+          <path d="M612,344 L604,330 M628,344 L636,330" stroke="#13294B" stroke-width="4" stroke-linecap="round"/>
+          <!-- 큰 막집 -->
+          <path d="M300,410 Q300,304 392,292 Q484,304 484,410 Z" fill="#FFFFFF" stroke="#13294B" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M322,392 Q340,336 392,318 M350,404 Q362,348 392,326 M430,394 Q420,342 392,320 M404,402 Q400,362 392,338 M458,400 Q444,348 392,316" fill="none" stroke="#13294B" stroke-width="2.5" opacity="0.55"/>
+          <path d="M370,410 L370,382 Q370,362 392,362 Q414,362 414,382 L414,410 Z" fill="#13294B"/>
+          <path d="M384,298 L374,280 M400,298 L410,280" stroke="#13294B" stroke-width="4" stroke-linecap="round"/>
+          <!-- 불 -->
+          <g>
+            <path d="M226,410 L276,397 M226,397 L276,410" stroke="#13294B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M251,405 Q234,388 243,371 Q250,359 251,344 Q264,359 262,374 Q274,368 270,387 Q267,399 251,405 Z" fill="#FFFFFF" stroke="#13294B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M252,398 Q244,388 251,376 Q258,388 252,398 Z" fill="#13294B"/>
+            <circle cx="242" cy="334" r="3" fill="#13294B"/><circle cx="262" cy="325" r="2.5" fill="#13294B"/><circle cx="251" cy="314" r="2" fill="#13294B"/>
+          </g>
+          <!-- 앉아 있는 사람 -->
+          <g>
+            <circle cx="205" cy="350" r="12" fill="#FFFFFF" stroke="#13294B" stroke-width="4"/>
+            <path d="M194,346 Q205,332 216,346 Q205,340 194,346 Z" fill="#13294B"/>
+            <path d="M190,362 Q205,356 220,362 L228,404 L186,404 Z" fill="#D9E4F1" stroke="#13294B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M220,370 L238,382" stroke="#13294B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M188,404 L228,404" stroke="#13294B" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- 창을 든 사람 -->
+          <g>
+            <circle cx="524" cy="328" r="14" fill="#FFFFFF" stroke="#13294B" stroke-width="4"/>
+            <path d="M511,324 Q524,307 537,324 Q524,316 511,324 Z" fill="#13294B"/>
+            <path d="M508,345 L540,345 L545,390 L503,390 Z" fill="#D9E4F1" stroke="#13294B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M514,390 L508,410 M532,390 L538,410" stroke="#13294B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M536,352 L552,360" stroke="#13294B" stroke-width="4" stroke-linecap="round"/>
+            <path d="M548,364 L578,314" stroke="#13294B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M578,314 L587,298 L571,306 Z" fill="#13294B"/>
+          </g>
+          <!-- 사슴 -->
+          <g fill="none" stroke="#13294B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M730,344 Q748,334 764,344 Q770,350 762,358 L734,358 Q724,352 730,344 Z" fill="#E3EBF5"/>
+            <path d="M762,344 L774,326 L782,330"/>
+            <path d="M774,326 L774,310 M774,316 L766,308 M780,328 L788,318"/>
+            <path d="M738,358 L736,384 M758,358 L760,384 M746,358 L748,382"/>
+          </g>
+          <!-- 땅과 풀 -->
+          <path d="M0,410 L800,410" stroke="#13294B" stroke-width="5"/>
+          <path d="M60,410 l0,-14 M52,410 l0,-9 M68,410 l0,-9 M282,410 l0,-12 M274,410 l0,-8 M290,410 l0,-8 M500,410 l0,-12 M492,410 l0,-8 M508,410 l0,-8 M700,410 l0,-12 M692,410 l0,-8 M708,410 l0,-8" stroke="#13294B" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>

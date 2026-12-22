@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국사 신문</title>
+<meta name="description" content="한국사 신문 — 1일차 구석기 시대부터 71일차까지 일차별로 읽는 한국사 학습 신문">
+<meta name="theme-color" content="#13294B">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한국사 신문">
+<link rel="icon" type="image/png" sizes="192x192" href="history-assets/history-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="history-assets/history-icon-180.png">
+<style>
+  :root {
+    --navy: #13294B;
+    --ink: #151515;
+    --muted: #465a75;
+    --line: #C3CEDD;
+    --line-soft: #DDE5EF;
+    --tint: #F1F5FA;
+    --paper: #F6F2E9;
+    --white: #ffffff;
+    --ok: #1E6B4C;
+    --bad: #A33A2B;
+    --serif: 'Hahmlet', 'Noto Serif KR', Georgia, serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    --hand: 'Gaegu', 'Nanum Pen', 'Pretendard', sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, textarea { font: inherit; }
+  a { color: inherit; }
+
+  /* ===== 상단 고정 머리글 ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(246, 242, 233, 0.96);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top);
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; padding: 10px 16px 8px; }
+  .mast-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .mast-mini { font-family: var(--serif); font-weight: 800; font-size: 20px; letter-spacing: 0.1em; color: var(--navy); line-height: 1.2; }
+  .issue-meta { font-size: 12.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .jump {
+    display: flex; gap: 6px; margin-top: 8px; padding-bottom: 2px;
+    overflow-x: auto; min-width: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 11px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--white); color: var(--navy);
+    font-size: 13.5px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em;
+  }
+  .jump a:active { background: var(--tint); }
+
+  main { max-width: 980px; margin: 0 auto; padding: 14px 12px calc(34px + env(safe-area-inset-bottom)); }
+  .sheet {
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    border-radius: 3px;
+    padding: 22px 18px 26px;
+    margin-bottom: 16px;
+    scroll-margin-top: 118px;
+  }
+  @media (min-width: 760px) {
+    main { padding: 22px 20px calc(40px + env(safe-area-inset-bottom)); }
+    .sheet { padding: 34px 38px 38px; margin-bottom: 22px; }
+  }
+
+  /* ===== 제호 ===== */
+  .issue-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+    font-size: 12.5px; font-weight: 600; color: var(--navy); letter-spacing: 0.02em;
+    padding-bottom: 8px; border-bottom: 1.5px solid var(--navy);
+  }
+  .mast-title {
+    text-align: center; font-family: var(--serif); font-weight: 800;
+    font-size: clamp(30px, 8vw, 42px); letter-spacing: 0.24em; padding-left: 0.24em;
+    color: var(--navy); line-height: 1.05; margin: 16px 0 12px;
+  }
+  .double-rule { height: 7px; border-top: 3px solid var(--navy); border-bottom: 1px solid var(--navy); margin-bottom: 10px; }
+  .mast-topic { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; color: var(--navy); }
+  .topic-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; border: 1px solid var(--navy); padding: 2px 8px; white-space: nowrap; }
+  .topic-name { font-family: var(--serif); font-weight: 700; font-size: 16px; }
+
+  /* ===== 머리기사 ===== */
+  .kicker { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: 0.1em; margin: 18px 0 4px; }
+  h1.headline {
+    font-family: var(--serif); font-weight: 800; color: var(--navy);
+    font-size: clamp(29px, 8.4vw, 46px); line-height: 1.22; letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .deck { font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: clamp(16px, 4.4vw, 19px); line-height: 1.5; }
+  .byline { font-size: 12.5px; color: var(--muted); margin: 10px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .lead { font-weight: 500; font-size: 16.5px; line-height: 1.78; text-indent: 1em; margin: 0; color: var(--ink); }
+  .article p { font-family: var(--serif); font-weight: 500; font-size: 16.5px; line-height: 1.82; text-indent: 1em; margin: 0; color: var(--ink); }
+
+  .hero-grid { display: grid; gap: 18px; }
+  @media (min-width: 820px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr); gap: 30px; align-items: start; }
+  }
+  .hero-figure { margin: 18px 0 0; }
+  .hero-figure img {
+    display: block; width: 100%; height: clamp(260px, 56vw, 430px); object-fit: cover; object-position: 50% 44%;
+    border: 1px solid var(--navy); border-radius: 2px; background: #4b4f52;
+  }
+  figcaption { font-size: 12.5px; line-height: 1.55; color: #2a2a2a; margin-top: 8px; }
+  figcaption strong { color: var(--navy); font-weight: 800; }
+  .credit { display: block; font-size: 11.5px; color: #5b697b; margin-top: 2px; line-height: 1.4; }
+  .toolbox { margin-top: 14px; border: 1px solid var(--navy); background: var(--tint); padding: 14px 15px 15px; border-radius: 2px; }
+  .toolbox h3 { font-family: var(--serif); font-weight: 800; font-size: 18px; color: var(--navy); margin: 0 0 8px; padding-bottom: 7px; border-bottom: 1px solid var(--navy); }
+  .toolbox .mini { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+  .toolbox ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  .toolbox li { position: relative; padding-left: 13px; font-size: 14.5px; font-weight: 500; line-height: 1.6; }
+  .toolbox li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--navy); }
+
+  /* ===== 섹션 제목 ===== */
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+    border-bottom: 1.5px solid var(--navy); padding-bottom: 8px; margin: 28px 0 14px;
+  }
+  .sec-num { font-family: var(--serif); font-weight: 800; font-size: 22px; color: var(--navy); line-height: 1; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 800; font-size: clamp(20px, 5.4vw, 24px); color: var(--navy); margin: 0; line-height: 1.3; letter-spacing: -0.01em; }
+  .sec-sub { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+  /* ===== 생활 모습 ===== */
+  .life-intro { font-family: var(--serif); font-weight: 500; font-size: 16px; line-height: 1.8; text-indent: 1em; margin: 0 0 16px; }
+  .life-grid { display: grid; grid-template-columns: 1fr; gap: 16px 14px; }
+  @media (min-width: 520px) { .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 860px) { .life-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .life-card { border-top: 2px solid var(--navy); padding-top: 9px; min-width: 0; }
+  .life-card .cat { display: block; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 2px; }
+  .life-card h3 { font-family: var(--serif); font-weight: 800; font-size: 18px; color: var(--navy); margin: 0 0 6px; line-height: 1.35; }
+  .life-card p { font-size: 15px; line-height: 1.72; text-indent: 1em; margin: 0; color: var(--ink); }
+
+  .cont-title { font-family: var(--serif); font-weight: 800; font-size: 21px; color: var(--navy); margin: 4px 0 8px; line-height: 1.35; }
+  .life-cont p { font-family: var(--serif); font-weight: 500; font-size: 16px; line-height: 1.82; text-indent: 1em; margin: 0 0 2px; }
+  .life-cont-grid { display: grid; gap: 18px; }
+  @media (min-width: 820px) { .life-cont-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 28px; align-items: start; } }
+  .scene-fig { margin: 4px 0 0; }
+  .scene-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--navy); border-radius: 2px; }
+
+  .making { margin-top: 18px; border: 1px solid var(--navy); background: #F8FAFD; border-radius: 2px; padding: 14px 14px 16px; }
+  .making h3 { font-family: var(--serif); font-weight: 800; font-size: 18px; color: var(--navy); margin: 0 0 2px; }
+  .making .mini { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+  @media (min-width: 700px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .step img { flex: 0 0 auto; width: 46px; height: 34px; }
+  .step .st-label { font-size: 13px; line-height: 1.45; font-weight: 500; }
+  .step .st-label b { display: block; color: var(--navy); font-weight: 800; font-size: 13.5px; }
+
+  /* ===== 유적과 인물 ===== */
+  .heritage-grid { display: grid; gap: 24px; }
+  @media (min-width: 820px) { .heritage-grid { grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; } }
+  .heritage article h3 { font-family: var(--serif); font-weight: 800; font-size: 20px; color: var(--navy); line-height: 1.4; margin: 0 0 8px; }
+  .heritage article h3 small { display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 2px; }
+  .heritage article p { font-family: var(--serif); font-weight: 500; font-size: 15.8px; line-height: 1.8; text-indent: 1em; margin: 0; }
+  .people-box { margin-top: 12px; background: var(--tint); border: 1px solid var(--navy); border-radius: 2px; padding: 12px 14px; }
+  .people-box .pb-title { font-family: var(--serif); font-weight: 800; font-size: 16px; color: var(--navy); border-bottom: 1px solid var(--navy); padding-bottom: 5px; margin-bottom: 8px; }
+  .people-box dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13.5px; line-height: 1.55; }
+  .people-box dt { font-weight: 800; color: var(--navy); white-space: nowrap; }
+  .people-box dd { margin: 0; }
+  .site-photo { margin: 14px 0 0; }
+  .site-photo img { display: block; width: 100%; height: clamp(170px, 42vw, 260px); object-fit: cover; object-position: 50% 58%; border: 1px solid var(--navy); border-radius: 2px; }
+
+  /* ===== 역사 흐름 ===== */
+  .flow-wrap { border: 1px solid var(--navy); border-radius: 2px; padding: 14px 13px 15px; background: #fff; }
+  .flow-axis { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .flow-axis .line { flex: 1; height: 0; border-top: 2px solid var(--navy); position: relative; }
+  .flow-axis .line::after { content: ''; position: absolute; right: -1px; top: -5px; border-left: 8px solid var(--navy); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  .stages { display: grid; gap: 8px; }
+  @media (min-width: 760px) { .stages { grid-template-columns: 1fr 1fr 1fr; gap: 12px; align-items: stretch; } .stage-arrow { display: none; } }
+  .stage { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: #fff; }
+  .stage .st-head { background: var(--navy); color: #fff; padding: 8px 11px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; }
+  .stage .st-head b { font-family: var(--serif); font-weight: 800; font-size: 16px; }
+  .stage .st-head span { font-size: 12px; opacity: 0.92; }
+  .stage dl { margin: 0; padding: 10px 11px 11px; display: grid; grid-template-columns: 58px 1fr; gap: 6px 8px; font-size: 13.5px; line-height: 1.55; }
+  .stage dt { color: var(--navy); font-weight: 800; font-size: 12.5px; padding-top: 1px; }
+  .stage dd { margin: 0; }
+  .stage dd b { color: var(--navy); font-weight: 800; }
+  .stage-arrow { text-align: center; color: var(--navy); font-size: 18px; font-weight: 800; line-height: 1; }
+  .flow-note { margin-top: 12px; font-size: 13.5px; line-height: 1.65; color: #263a55; }
+  .flow-note b { color: var(--navy); }
+
+  /* ===== 핵심 용어 아코디언 ===== */
+  .terms-hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .term { border-bottom: 1px solid var(--line-soft); }
+  .term-btn {
+    width: 100%; min-height: 56px; padding: 12px 2px;
+    display: flex; align-items: center; gap: 8px; text-align: left;
+    background: transparent; border: 0; color: var(--ink); cursor: pointer;
+  }
+  .term-btn:active { background: var(--tint); }
+  .term-name { font-family: var(--serif); font-weight: 800; font-size: 18px; color: var(--navy); }
+  .term-tag { font-size: 12.5px; color: var(--muted); margin-left: 2px; }
+  .term-btn .chev { margin-left: auto; flex: 0 0 auto; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 500; color: var(--navy); line-height: 1; transition: transform 0.18s ease; }
+  .term.open .term-btn .chev { transform: rotate(45deg); background: var(--navy); color: #fff; border-color: var(--navy); }
+  .term-body { padding: 0 2px 14px; }
+  .term-body p { margin: 0; font-size: 15px; line-height: 1.72; background: var(--tint); border-left: 4px solid var(--navy); padding: 10px 12px; border-radius: 0 2px 2px 0; }
+
+  /* ===== 독해력 문제 ===== */
+  .quiz-hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .q { border: 1px solid var(--line); border-radius: 6px; padding: 14px 13px 14px; margin-bottom: 12px; background: #fff; }
+  .q .q-title { font-family: var(--serif); font-weight: 700; font-size: 16.5px; line-height: 1.55; margin: 0 0 10px; color: var(--ink); }
+  .q .q-title .qnum { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 6px; background: var(--navy); color: #fff; border-radius: 50%; font-family: var(--sans); font-weight: 700; font-size: 13px; vertical-align: 1px; }
+  .q .bogi { margin: 0 0 10px; font-size: 14.5px; line-height: 1.65; color: #222; }
+  .q .bogi span { font-weight: 800; color: var(--navy); margin-right: 4px; }
+  .opts { display: grid; gap: 7px; }
+  @media (min-width: 640px) and (max-width: 900px) { .opts { grid-template-columns: 1fr 1fr; } }
+  .opt {
+    display: flex; align-items: flex-start; gap: 8px; width: 100%; min-height: 48px;
+    padding: 10px 12px; text-align: left; line-height: 1.5; font-size: 14.8px; font-weight: 500;
+    background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+  }
+  .opt .mark { flex: 0 0 auto; color: var(--navy); font-weight: 800; }
+  .opt:active { background: var(--tint); }
+  .opt.selected { border: 2px solid var(--navy); background: var(--tint); padding: 9px 11px; }
+  .opt.correct { border: 2px solid var(--ok); background: #ECF6F0; padding: 9px 11px; }
+  .opt.correct .mark { color: var(--ok); }
+  .opt.wrong { border: 2px solid var(--bad); background: #FBF0EE; padding: 9px 11px; }
+  .opt.wrong .mark { color: var(--bad); }
+  .check-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px;
+    margin-top: 11px; padding: 0 18px; border: 0; border-radius: 6px;
+    background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .check-btn:active { transform: scale(0.99); opacity: 0.92; }
+  .q-result { margin-top: 10px; padding: 10px 12px; border-radius: 4px; font-size: 14.2px; line-height: 1.65; background: var(--tint); border-left: 4px solid var(--navy); }
+  .q-result strong { display: block; font-weight: 800; margin-bottom: 2px; color: var(--navy); }
+  .q-result.ok { border-left-color: var(--ok); background: #ECF6F0; }
+  .q-result.ok strong { color: var(--ok); }
+  .q-result.bad { border-left-color: var(--bad); background: #FBF0EE; }
+  .q-result.bad strong { color: var(--bad); }
+
+  /* ===== 상식 ===== */
+  .trivia { border: 1px solid var(--navy); background: var(--tint); border-radius: 2px; padding: 14px 15px 15px; margin-top: 16px; }
+  .trivia .tr-label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+  .trivia h3 { font-family: var(--serif); font-weight: 800; font-size: 19px; color: var(--navy); margin: 0 0 6px; line-height: 1.4; }
+  .trivia p { font-family: var(--serif); font-weight: 500; font-size: 15.2px; line-height: 1.78; text-indent: 1em; margin: 0; }
+
+  /* ===== 줄 노트 쓰기 ===== */
+  .write-grid { display: grid; gap: 14px; }
+  @media (min-width: 820px) { .write-grid { grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: stretch; } }
+  .write-box { border: 1px solid var(--navy); border-radius: 2px; padding: 14px 14px 14px; display: flex; flex-direction: column; }
+  .write-box h3 { font-family: var(--serif); font-weight: 800; font-size: 19px; color: var(--navy); margin: 0 0 4px; }
+  .write-box .prompt { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin: 0 0 8px; }
+  .note-input {
+    width: 100%; display: block; resize: vertical; border: 0; outline: none;
+    background-color: #fff;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--line) 33px, var(--line) 34px);
+    background-position: 0 0;
+    line-height: 34px; padding: 0 3px;
+    font-family: var(--hand); font-size: 21px; color: var(--navy);
+    min-height: 136px;
+  }
+  .note-input::placeholder { color: #8493a8; opacity: 1; font-family: var(--hand); }
+  .note-input:focus { background-color: #FBFCFE; }
+  .write-box.short .note-input { min-height: 102px; }
+  .saved-line { min-height: 18px; display: flex; justify-content: flex-end; margin-top: 4px; }
+  .saved { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  /* ===== 정답 및 해설 / 다음 호 ===== */
+  .answer-key { margin-top: 18px; border: 1px solid var(--navy); border-radius: 2px; background: #fff; }
+  .answer-key summary { min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-family: var(--serif); font-weight: 800; font-size: 17px; color: var(--navy); list-style: none; }
+  .answer-key summary::-webkit-details-marker { display: none; }
+  .answer-key summary::after { content: '+'; margin-left: auto; font-family: var(--sans); font-weight: 500; font-size: 21px; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .answer-key[open] summary::after { content: '−'; background: var(--navy); color: #fff; border-color: var(--navy); }
+  .answer-key .ak-body { padding: 0 14px 12px; }
+  .answer-key ol { margin: 0; padding: 0; list-style: none; }
+  .answer-key li { display: grid; grid-template-columns: 22px 26px 1fr; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line-soft); font-size: 14px; line-height: 1.65; }
+  .answer-key .no { font-family: var(--serif); font-weight: 800; color: var(--navy); }
+  .answer-key .key { font-weight: 800; color: var(--navy); }
+  .answer-key .exp { color: var(--ink); }
+
+  .next-box { margin-top: 16px; background: var(--navy); color: #fff; border-radius: 3px; padding: 16px 16px 17px; }
+  .next-box .n-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; opacity: 0.88; margin-bottom: 3px; }
+  .next-box h3 { font-family: var(--serif); font-weight: 800; font-size: 21px; margin: 0 0 7px; line-height: 1.35; }
+  .next-box p { font-family: var(--serif); font-weight: 500; font-size: 15px; line-height: 1.75; margin: 0; color: #fff; }
+  .next-box p b { font-weight: 800; }
+
+  /* ===== 4면: 한자 학습지 ===== */
+  .ws-top-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1.5px solid var(--navy); padding-bottom: 7px; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+  .ws-title { text-align: center; margin: 18px 0 6px; }
+  .ws-title h2 { font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 7vw, 36px); color: var(--navy); letter-spacing: 0.06em; margin: 0; line-height: 1.25; }
+  .ws-title p { font-size: 14px; color: var(--muted); margin: 5px 0 0; }
+  .ws-intro { border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); padding: 9px 4px; font-size: 13.5px; text-align: center; margin: 10px 0 16px; line-height: 1.6; }
+  .ws-intro b { color: var(--navy); }
+  .hanja-card { border: 1px solid var(--navy); border-radius: 2px; padding: 16px 14px 16px; margin-bottom: 16px; }
+  .hc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; border-bottom: 1px solid var(--navy); padding-bottom: 9px; margin-bottom: 12px; }
+  .hc-word { font-family: var(--serif); font-weight: 800; font-size: 34px; color: var(--navy); line-height: 1.1; letter-spacing: 0.05em; }
+  .hc-read { font-family: var(--serif); font-weight: 800; font-size: 19px; color: var(--navy); }
+  .hc-mean { font-size: 13.5px; font-weight: 500; color: var(--ink); margin-left: auto; }
+  @media (min-width: 820px) { .hc-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; align-items: start; } }
+  .char-row { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: #F8FAFD; border-radius: 2px; padding: 9px 12px; margin-bottom: 8px; }
+  .char-row .big-char { flex: 0 0 46px; text-align: center; font-family: var(--serif); font-weight: 700; font-size: 38px; line-height: 1.15; color: var(--navy); }
+  .char-row .char-info { font-size: 13.8px; line-height: 1.6; }
+  .char-row .char-info b { color: var(--navy); font-weight: 800; font-size: 15px; }
+  .example-box { border-left: 4px solid var(--navy); background: var(--tint); padding: 9px 11px; margin-top: 9px; font-family: var(--serif); font-weight: 500; font-size: 14.5px; line-height: 1.65; }
+  .example-box .ex-label { display: block; font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 2px; }
+  .example-box b { color: var(--navy); font-weight: 800; }
+
+  .write-area { margin-top: 14px; }
+  @media (min-width: 820px) { .write-area { margin-top: 0; } }
+  .write-row { display: grid; grid-template-columns: 46px repeat(4, minmax(0, 1fr)); gap: 5px; align-items: center; margin-bottom: 8px; }
+  @media (min-width: 520px) { .write-row { grid-template-columns: 62px repeat(4, 62px); gap: 6px; } }
+  .wr-label { font-size: 12px; font-weight: 800; color: var(--navy); line-height: 1.3; text-align: center; }
+  .wr-label small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .cell { aspect-ratio: 1 / 1; border: 1px solid #7b8ea6; position: relative; display: flex; align-items: center; justify-content: center; background: #fff; }
+  @media (min-width: 520px) { .cell { width: 62px; height: 62px; aspect-ratio: auto; } }
+  .cell::before, .cell::after { content: ''; position: absolute; background: #D3DCE8; }
+  .cell::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .cell::after { top: 50%; left: 0; right: 0; height: 1px; }
+  .cell .guide { position: relative; z-index: 1; font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 8vw, 36px); line-height: 1; color: #C3CEDB; }
+  .write-note { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+
+  .sentence-sec { border: 1px solid var(--navy); border-radius: 2px; padding: 15px 14px 15px; margin-top: 4px; }
+  .sentence-sec h3 { font-family: var(--serif); font-weight: 800; font-size: 19px; color: var(--navy); margin: 0 0 4px; }
+  .sentence-sec .s-prompt { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.55; }
+  .sentence-sec .s-prompt b { color: var(--navy); }
+  .word-bank { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .word-bank b { color: var(--navy); }
+  .hanja-tip { margin-top: 14px; border: 1px solid var(--navy); background: var(--tint); border-radius: 2px; padding: 11px 13px; font-size: 13.5px; line-height: 1.65; }
+  .hanja-tip b { color: var(--navy); font-weight: 800; }
+
+  .page-footer { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 10px 0; line-height: 1.7; }
+
+  /* ===== 일차 탭 (누적형) ===== */
+  .mast-line { display: flex; align-items: center; gap: 8px; }
+  .mast-now {
+    flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 12.5px; color: var(--muted); font-weight: 600;
+  }
+  .toc-btn {
+    flex: 0 0 auto; margin-left: auto; min-height: 44px; padding: 0 13px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--navy); border-radius: 3px; background: var(--white);
+    color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer;
+  }
+  .toc-btn:active { background: var(--tint); }
+  .toc-btn .bars { display: inline-flex; flex-direction: column; gap: 3px; }
+  .toc-btn .bars i { display: block; width: 13px; height: 1.5px; background: var(--navy); }
+  .day-tabs-wrap { min-width: 0; margin-top: 2px; }
+  .day-tabs {
+    position: relative; display: flex; gap: 5px; min-width: 0;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 1px 1px 5px;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex: 0 0 auto; min-height: 52px; padding: 5px 12px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border: 1px solid var(--line); border-bottom: 2px solid var(--line);
+    border-radius: 5px 5px 0 0; background: var(--white); color: var(--navy);
+    line-height: 1.15; cursor: pointer;
+  }
+  .day-tab .dt-num { font-family: var(--serif); font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .day-tab .dt-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; letter-spacing: -0.01em; }
+  .day-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .day-tab.active .dt-sub { color: rgba(255, 255, 255, 0.92); }
+  .day-tab:active { opacity: 0.9; }
+
+  .jump-inline { margin: 0 0 12px; padding-bottom: 0; }
+  .sheet { scroll-margin-top: calc(var(--head-h, 126px) + 10px); }
+
+  /* ===== 예고·예정 카드 ===== */
+  .preview-sheet { border-top: 4px solid var(--navy); }
+  .preview-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+  .preview-day { font-family: var(--serif); font-weight: 800; font-size: clamp(34px, 10vw, 46px); color: var(--navy); line-height: 1; letter-spacing: 0.01em; }
+  .preview-badge {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 27px; padding: 0 10px;
+    border: 1.5px solid var(--navy); border-radius: 2px; color: var(--navy);
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .preview-badge.soon { background: var(--navy); color: #fff; }
+  .preview-topic { font-family: var(--serif); font-weight: 800; font-size: clamp(23px, 6.2vw, 32px); color: var(--navy); line-height: 1.32; margin: 12px 0 6px; letter-spacing: -0.01em; }
+  .preview-deck { font-family: var(--serif); font-weight: 700; font-size: 16px; color: var(--navy); line-height: 1.55; margin: 0; }
+  .preview-block { margin-top: 20px; }
+  .preview-block > h3 { font-family: var(--serif); font-weight: 800; font-size: 18px; color: var(--navy); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1.5px solid var(--navy); }
+  .preview-block p { font-family: var(--serif); font-weight: 500; font-size: 15.8px; line-height: 1.8; margin: 0; }
+  .word-list { margin: 0; display: grid; gap: 8px; }
+  @media (min-width: 760px) { .word-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .word-list > div { min-width: 0; border: 1px solid var(--line); border-top: 2px solid var(--navy); border-radius: 2px; padding: 10px 12px 11px; background: #F8FAFD; }
+  .word-list dt { font-family: var(--serif); font-weight: 800; font-size: 17px; color: var(--navy); margin-bottom: 2px; }
+  .word-list dd { margin: 0; font-size: 14px; line-height: 1.65; }
+  .preview-status { margin-top: 20px; border: 1px dashed var(--navy); background: var(--tint); border-radius: 2px; padding: 13px 14px; display: grid; gap: 3px; }
+  .preview-status strong { font-family: var(--serif); font-weight: 800; font-size: 16px; color: var(--navy); line-height: 1.45; }
+  .preview-status span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .preview-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pv-btn {
+    flex: 1 1 140px; min-height: 46px; padding: 8px 12px; cursor: pointer;
+    border: 1px solid var(--navy); border-radius: 4px; background: var(--white);
+    color: var(--navy); font-size: 13.5px; font-weight: 700; line-height: 1.35;
+  }
+  .pv-btn:active { background: var(--tint); }
+  .pv-btn.next { background: var(--navy); color: #fff; }
+
+  /* ===== 목차(71일차) 모달 ===== */
+  body.toc-open { overflow: hidden; }
+  .toc-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: stretch; justify-content: center; }
+  .toc-backdrop { position: absolute; inset: 0; background: rgba(19, 41, 75, 0.58); }
+  .toc-sheet {
+    position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; max-width: 720px;
+    margin: 12px 10px calc(12px + env(safe-area-inset-bottom));
+    background: var(--white); border: 1px solid var(--navy); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 25, 45, 0.3);
+  }
+  .toc-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 14px; background: var(--navy); color: #fff; }
+  .toc-head h2 { font-family: var(--serif); font-weight: 800; font-size: 18px; margin: 0; letter-spacing: 0.02em; line-height: 1.3; }
+  .toc-close { flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 3px; background: transparent; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .toc-close:active { background: rgba(255, 255, 255, 0.16); }
+  .toc-stages { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--tint); }
+  .stage-chip { min-height: 44px; padding: 0 13px; border: 1px solid var(--navy); border-radius: 999px; background: var(--white); color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .stage-chip:active { background: var(--navy); color: #fff; }
+  .toc-list { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 14px 20px; }
+  .toc-stage { padding-top: 12px; scroll-margin-top: 6px; }
+  .toc-stage h3 {
+    font-family: var(--serif); font-weight: 800; font-size: 17px; color: var(--navy);
+    margin: 0 0 4px; padding-bottom: 7px; border-bottom: 1.5px solid var(--navy);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  }
+  .toc-stage h3 small { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--muted); margin-left: auto; }
+  .toc-stage ol { list-style: none; margin: 0; padding: 0; }
+  .toc-item {
+    width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 8px 2px;
+    border: 0; border-bottom: 1px solid var(--line-soft); background: transparent; text-align: left; color: var(--ink); cursor: pointer;
+  }
+  .toc-item:active { background: var(--tint); }
+  .toc-item .ti-no { flex: 0 0 28px; text-align: center; font-family: var(--serif); font-weight: 800; font-size: 14px; color: var(--navy); }
+  .toc-item .ti-t { flex: 1 1 auto; min-width: 0; font-size: 14.8px; font-weight: 600; line-height: 1.45; }
+  .toc-item .ti-badge { flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); }
+  .toc-item.is-current { background: var(--tint); }
+  .toc-item.is-current .ti-t { color: var(--navy); font-weight: 800; }
+  .toc-item.is-ready .ti-badge { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .toc-item.is-soon .ti-badge { border-color: var(--navy); color: var(--navy); }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="mast-line">
+      <span class="mast-mini">한국사 신문</span>
+      <span class="mast-now" id="mastNow">1일차 · 구석기 시대</span>
+      <button class="toc-btn" id="tocOpen" type="button" aria-haspopup="dialog" aria-controls="tocModal"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>목차</button>
+    </div>
+    <div class="day-tabs-wrap">
+      <div class="day-tabs" id="dayTabs" role="tablist" aria-label="일차별 탭"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div id="dayPanels">
+
+<!-- ==================== 1일차 · 제1호 (구석기 시대) ==================== -->
+<div class="day-panel" id="day-1" data-day="1" role="tabpanel" aria-labelledby="tab-1">
+
+<nav class="jump jump-inline" aria-label="1일차 면 바로 가기">
+  <a href="#p1">1면 기사</a>
+  <a href="#p2">생활·유적</a>
+  <a href="#p3">용어·문제</a>
+  <a href="#hanja">한자 학습지</a>
+</nav>
+
+<!-- ==================== 1면 ==================== -->
+<section class="sheet" id="p1" aria-label="1면">
+  <div class="issue-bar">
+    <span>2026년 12월 22일 화요일</span>
+    <span>제1호</span>
+    <span>1단계: 선사 시대와 고대 국가</span>
+  </div>
+  <div class="mast-title">한국사 신문</div>
+  <div class="double-rule"></div>
+  <div class="mast-topic">
+    <span class="topic-label">오늘의 역사 주제</span>
+    <span class="topic-name">1. 구석기 시대와 인류의 생활</span>
+  </div>
+
+  <div class="kicker">오늘의 커버 스토리</div>
+  <div class="hero-grid">
+    <article>
+      <h1 class="headline">70만 년 전 한반도에도 사람이 살았다고?</h1>
+      <div class="deck">한탄강에서 주운 돌멩이 하나, 세계 고고학의 생각을 바꾸다</div>
+      <div class="byline">글 · 한국사 신문 편집부</div>
+      <p class="lead">지금으로부터 약 70만 년 전, 한반도에도 사람들이 살기 시작했습니다. 그들은 돌을 깨서 도구를 만들고, 불을 피우고, 사냥과 채집을 하며 이곳저곳을 옮겨 다녔지요. 이름도 글도 남기지 않은 그들의 이야기는 어떻게 오늘날까지 전해졌을까요?</p>
+      <div class="article" style="margin-top: 12px;">
+        <p>경기도 연천의 한탄강은 넓은 현무암 대지 위를 굽이굽이 흐릅니다. 1978년, 이 강가에서 한 청년이 기이한 돌을 주웠습니다. 고고학을 공부한 적 있는 그렉 보웬은 그 돌을 프랑스의 유명한 고고학자에게 보여 주었고, 이내 전 세계 고고학자들이 이 작은 돌에 주목했습니다. 돌은 양쪽 가장자리를 정성껏 떼어 낸 ‘주먹도끼’였습니다.</p>
+        <p>그때까지만 해도 학자들은 동아시아에는 아프리카나 유럽처럼 잘 만든 주먹도끼가 없다고 믿었습니다. 그런데 한반도에서, 그것도 수십만 년 전의 강가에서 주먹도끼가 나온 것입니다. 한 번의 발견은 “동아시아에도 주먹도끼를 쓰던 사람들이 있었다”는 사실을 전 세계에 알렸습니다.</p>
+        <p>사실 구석기 시대 사람들은 이름도, 글도 남기지 않았습니다. 그러나 그들이 버리고 간 돌 하나, 숯 하나가 지금은 수십만 년 전 이야기를 들려주는 가장 중요한 ‘편지’가 되었습니다. 오늘은 그 편지를 한 장씩 풀어 보는 시간을 가져 봅시다.</p>
+      </div>
+    </article>
+    <aside>
+      <figure class="hero-figure">
+        <img src="history-assets/handaxe.jpg" alt="연천 전곡리에서 나온 주먹도끼">
+        <figcaption><strong>연천 전곡리 주먹도끼</strong> 국립중앙박물관에 전시된 모습이다. 양쪽 날을 고르게 다듬어 손에 쥐기 좋게 만든 돌도구다.
+          <span class="credit">사진 Ismoon / Wikimedia Commons · CC BY-SA 4.0</span>
+        </figcaption>
+      </figure>
+      <div class="toolbox">
+        <h3>주먹도끼, 이렇게 썼어요</h3>
+        <p class="mini">돌 하나로 여러 가지 일을 해낸 ‘만능 도구’였습니다.</p>
+        <ul>
+          <li>사냥할 때 짐승을 찌르기</li>
+          <li>잡은 짐승의 가죽 벗기기</li>
+          <li>고기와 열매 자르기</li>
+          <li>나무 베기와 뿌리 캐기</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">④</span>
+    <h2>그들은 어떻게 살았을까?</h2>
+    <span class="sec-sub">당시 사람들의 생활 모습과 역사적 배경</span>
+  </div>
+  <p class="life-intro">구석기 사람들은 한곳에 머물지 않고 먹을 것을 찾아 무리를 지어 옮겨 다니는 이동 생활을 했습니다. 한 무리는 몇십 명 안팎이었고, 어른과 아이가 함께 사냥하고 열매를 땄습니다.</p>
+  <div class="life-grid">
+    <div class="life-card">
+      <span class="cat">먹거리</span>
+      <h3>사냥과 채집</h3>
+      <p>사슴·멧돼지를 사냥하고 물고기를 잡았으며, 숲에서 열매와 뿌리를 모았습니다. 강가의 조개도 좋은 먹거리였지요. 자연에서 먹을 것을 직접 얻는 일을 ‘채집’이라고 해요. 빙하기에는 매머드 같은 큰 짐승도 살았습니다.</p>
+    </div>
+    <div class="life-card">
+      <span class="cat">불</span>
+      <h3>추위와 어둠을 이긴 힘</h3>
+      <p>불은 구석기 사람들에게 가장 고마운 도구였습니다. 추운 밤 몸을 녹이고, 고기를 구워 먹고, 어둠을 밝히고, 짐승이 다가오지 못하게 막아 주었지요. 불 덕분에 밤에도 가족과 이야기를 나눌 수 있었습니다.</p>
+    </div>
+    <div class="life-card">
+      <span class="cat">잠자리</span>
+      <h3>동굴과 막집</h3>
+      <p>잠잘 곳은 주로 동굴이나 바위 그늘 밑이었습니다. 나뭇가지와 짐승 가죽으로 기둥을 세워 막집을 짓기도 했지요. 공주 석장리 유적에서는 기둥을 세웠던 구멍과 불을 피웠던 화덕 자리가 발견되었습니다.</p>
+    </div>
+    <div class="life-card">
+      <span class="cat">옷</span>
+      <h3>짐승 가죽과 뼈바늘</h3>
+      <p>옷은 짐승의 가죽을 뼈바늘로 꿰매어 만들었습니다. 날이 추운 날에는 가죽을 여러 겹 겹쳐 입고, 발에도 가죽을 감아 추위를 막았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2면 ==================== -->
+<section class="sheet" id="p2" aria-label="2면">
+  <div class="issue-bar">
+    <span>한국사 신문 · 제1호</span>
+    <span>2면 · 구석기 시대와 인류의 생활</span>
+  </div>
+
+  <div class="sec-head" style="margin-top: 20px;">
+    <span class="sec-num">④</span>
+    <h2>도구 — 돌을 깨서 만든 만능 도구</h2>
+    <span class="sec-sub">이어서 · 생활 모습</span>
+  </div>
+  <div class="life-cont">
+    <div class="life-cont-grid">
+      <div>
+        <p>구석기 사람들이 쓴 돌도구는 모두 돌을 깨서 만든 석기(石器), 곧 뗀석기였습니다. 강가에서 단단한 강돌을 고르고, 다른 돌을 망치처럼 내리쳐 날카로운 조각을 떼어 낸 뒤, 조심조심 다듬어 날을 세우면 주먹도끼가 완성됩니다.</p>
+        <p>주먹도끼는 사냥, 가죽 벗기기, 고기 자르기, 뿌리 캐기까지 두루 쓰인 ‘만능 도구’였습니다. 시대가 흐르면서 도구는 점점 작고 정교해졌습니다. 중기에는 긁개와 밀개 같은 도구가 나왔고, 후기에는 얇은 돌날로 만든 슴베찌르개를 자루에 끼워 창처럼 썼습니다. 뼈바늘로 가죽옷을 꿰매기도 했지요.</p>
+      </div>
+      <figure class="scene-fig">
+        <img src="history-assets/camp-scene.svg" alt="동굴과 막집, 불을 피운 구석기 사람들의 상상 그림">
+        <figcaption><strong>상상 그림 · 동굴과 막집, 그리고 불.</strong> 구석기 사람들은 동굴이나 바위 그늘, 막집에 살며 불을 피워 추위와 어둠을 이겨 냈다.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="making">
+    <h3>주먹도끼는 이렇게 만들었어요</h3>
+    <p class="mini">큰 강돌 하나가 만능 도구로 바뀌는 과정</p>
+    <div class="steps">
+      <div class="step"><img src="history-assets/step-1.svg" alt=""><div class="st-label"><b>1. 강돌 고르기</b>단단한 강돌을 고른다.</div></div>
+      <div class="step"><img src="history-assets/step-2.svg" alt=""><div class="st-label"><b>2. 돌 떼기</b>돌망치로 날카로운 조각을 뗀다.</div></div>
+      <div class="step"><img src="history-assets/step-3.svg" alt=""><div class="st-label"><b>3. 양면 다듬기</b>조심조심 양쪽을 다듬는다.</div></div>
+      <div class="step"><img src="history-assets/step-4.svg" alt=""><div class="st-label"><b>4. 주먹도끼 완성</b>날을 세우면 다 쓸 수 있다.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">⑤</span>
+    <h2>역사를 바꾼 두 유적과 사람들</h2>
+    <span class="sec-sub">중요한 역사적 사건과 인물 소개</span>
+  </div>
+  <div class="heritage-grid">
+    <article>
+      <h3><small>경기 연천 · 1978년</small>전곡리, 한탄강에서 주운 주먹도끼</h3>
+      <p>1978년, 동두천에 주둔하던 미군 그렉 보웬은 한탄강 유원지에서 기이한 돌을 주웠습니다. 고고학을 공부했던 그는 이 돌을 프랑스의 석기 전문가에게 보냈고, 서울대학교 김원룡 교수와 영남대학교 정영화 교수가 ‘주먹도끼’임을 확인했습니다. 이듬해인 1979년 첫 발굴이 시작되었고, 전곡리 유적은 사적 제268호로 지정되었습니다. 지금은 전곡선사박물관에서 주먹도끼를 직접 볼 수 있습니다.</p>
+      <div class="people-box">
+        <div class="pb-title">인물 돋보기</div>
+        <dl>
+          <dt>그렉 보웬</dt><dd>고고학을 공부한 미군. 1978년 전곡리에서 주먹도끼를 처음 발견했다.</dd>
+          <dt>손보기 교수</dt><dd>연세대학교 교수. 1964년 공주 석장리 발굴을 이끌며 한국 구석기 연구의 길을 열었다.</dd>
+        </dl>
+      </div>
+    </article>
+    <article>
+      <h3><small>충남 공주 · 1964년</small>석장리, 남한 첫 구석기 발굴</h3>
+      <p>1963년 금강이 크게 넘친 뒤, 미국 고고학자 앨버트 모어 부부가 강가에서 뗀석기를 주웠습니다. 이듬해 연세대학교 손보기 교수가 현장을 찾았고, 1964년 11월 22일 남한에서 처음으로 구석기 유적 발굴이 시작되었습니다. 석장리에서는 전기·중기·후기 구석기 유물이 모두 나왔고, 기둥을 세운 움집터와 화덕도 발견되었습니다. 집터에서 나온 숯을 조사해 약 2만~3만 년 전에 사람이 살았다는 것도 알아냈습니다. 석장리 유적은 1990년 사적 제334호로 지정되었습니다.</p>
+      <figure class="site-photo">
+        <img src="history-assets/seokjangri.jpg" alt="공주 석장리 유적 전경">
+        <figcaption><strong>공주 석장리 유적 전경.</strong> 금강 변에 옛 사람들의 막집을 다시 지어 놓았다.
+          <span class="credit">사진 Korean Cultural Heritage / Wikimedia Commons · KOGL 제1유형</span>
+        </figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">⑥</span>
+    <h2>한눈에 보는 역사 흐름</h2>
+    <span class="sec-sub">뗀석기 발달과 구석기 시대 생활 변화</span>
+  </div>
+  <div class="flow-wrap">
+    <div class="flow-axis"><span>약 70만 년 전</span><span class="line"></span><span>약 1만 년 전</span></div>
+    <div class="stages">
+      <div class="stage">
+        <div class="st-head"><b>전기 구석기</b><span>약 70만 ~ 10만 년 전</span></div>
+        <dl>
+          <dt>대표 도구</dt><dd><b>주먹도끼, 찍개</b></dd>
+          <dt>만드는 법</dt><dd>큰 강돌을 돌망치로 깨서 양면을 다듬음</dd>
+          <dt>생활 모습</dt><dd>한 도구로 사냥·자르기·파기</dd>
+        </dl>
+      </div>
+      <div class="stage-arrow" aria-hidden="true">↓</div>
+      <div class="stage">
+        <div class="st-head"><b>중기 구석기</b><span>약 10만 ~ 4만 년 전</span></div>
+        <dl>
+          <dt>대표 도구</dt><dd><b>긁개, 밀개, 찌르개</b></dd>
+          <dt>만드는 법</dt><dd>돌에서 떼어 낸 조각을 잔손질함</dd>
+          <dt>생활 모습</dt><dd>도구마다 쓰임이 나뉘기 시작</dd>
+        </dl>
+      </div>
+      <div class="stage-arrow" aria-hidden="true">↓</div>
+      <div class="stage">
+        <div class="st-head"><b>후기 구석기</b><span>약 4만 ~ 1만 년 전</span></div>
+        <dl>
+          <dt>대표 도구</dt><dd><b>슴베찌르개, 좀돌날</b></dd>
+          <dt>만드는 법</dt><dd>얇은 돌날을 떼어 내고 작게 다듬음</dd>
+          <dt>생활 모습</dt><dd>사냥이 쉬워지고 바느질 발달</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="flow-note"><b>한 줄 정리:</b> 구석기 시대(약 70만~1만 년 전) 사람들은 무리를 지어 이동하며 사냥과 채집을 했고, 도구는 <b>큰 돌 → 떼어 낸 조각 → 얇은 돌날</b> 순서로 점점 작고 정교해졌다.</div>
+  </div>
+</section>
+
+<!-- ==================== 3면 ==================== -->
+<section class="sheet" id="p3" aria-label="3면">
+  <div class="issue-bar">
+    <span>한국사 신문 · 제1호</span>
+    <span>3면 · 오늘의 학습</span>
+  </div>
+
+  <div class="sec-head" style="margin-top: 20px;">
+    <span class="sec-num">⑦</span>
+    <h2>핵심 역사 용어</h2>
+    <span class="sec-sub">낱말을 누르면 쉬운 풀이가 펼쳐져요</span>
+  </div>
+  <p class="terms-hint">오늘 기사에 나온 꼭 알아 둘 낱말 6개입니다. 궁금한 낱말을 눌러 보세요.</p>
+  <div class="terms">
+    <div class="term">
+      <button class="term-btn" type="button" aria-expanded="false" aria-controls="term-1"><span class="term-name">구석기 시대</span><span class="term-tag">약 70만~1만 년 전</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="term-body" id="term-1" hidden><p>약 70만 년 전부터 1만 년 전까지, 돌을 깨서 만든 도구를 쓰고 사냥과 채집을 하며 살던 먼 옛 시대예요.</p></div>
+    </div>
+    <div class="term">
+      <button class="term-btn" type="button" aria-expanded="false" aria-controls="term-2"><span class="term-name">뗀석기</span><span class="term-tag">깨서 만든 돌도구</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="term-body" id="term-2" hidden><p>돌을 두드리거나 깨서 날을 만든 도구예요. ‘돌을 떼어 내어 만든 도구’라고 기억하면 쉬워요.</p></div>
+    </div>
+    <div class="term">
+      <button class="term-btn" type="button" aria-expanded="false" aria-controls="term-3"><span class="term-name">주먹도끼</span><span class="term-tag">양쪽을 떼어 낸 도구</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="term-body" id="term-3" hidden><p>큰 돌의 양쪽을 떼어 내 손에 쥐기 좋고 날카롭게 만든 도구예요. 사냥, 자르기, 파기 등 여러 일에 썼어요.</p></div>
+    </div>
+    <div class="term">
+      <button class="term-btn" type="button" aria-expanded="false" aria-controls="term-4"><span class="term-name">이동 생활</span><span class="term-tag">옮겨 다니며 살기</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="term-body" id="term-4" hidden><p>먹을 것을 찾아 무리를 지어 이곳저곳 옮겨 다니며 사는 생활이에요.</p></div>
+    </div>
+    <div class="term">
+      <button class="term-btn" type="button" aria-expanded="false" aria-controls="term-5"><span class="term-name">막집</span><span class="term-tag">움집</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="term-body" id="term-5" hidden><p>나뭇가지나 짐승 가죽으로 기둥을 세우고 지붕을 덮어 만든 임시 집이에요. 움집이라고도 해요.</p></div>
+    </div>
+    <div class="term">
+      <button class="term-btn" type="button" aria-expanded="false" aria-controls="term-6"><span class="term-name">채집</span><span class="term-tag">자연에서 얻기</span><span class="chev" aria-hidden="true">+</span></button>
+      <div class="term-body" id="term-6" hidden><p>열매, 뿌리, 조개, 물고기처럼 자연에서 먹을 것을 직접 얻는 일이에요.</p></div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-num">⑧</span>
+    <h2>독해력 문제</h2>
+    <span class="sec-sub">다섯 문제를 풀고 ‘정답 확인’을 눌러 보세요</span>
+  </div>
+  <p class="quiz-hint">보기를 하나 고른 뒤 <b>정답 확인</b> 버튼을 누르면 정답과 해설이 보여요. 정답은 아래 ⑫에도 모아 두었어요.</p>
+
+  <div class="quiz">
+    <div class="q" data-q="1">
+      <div class="q-title"><span class="qnum">1</span>이 글의 중심 내용으로 가장 알맞은 것은?</div>
+      <div class="opts" role="radiogroup" aria-label="1번 문제 보기">
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="1"><span class="mark">①</span><span>구석기 사람들은 농사를 지어 곡식을 먹었다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="2"><span class="mark">②</span><span>구석기 사람들은 돌 도구를 쓰며 이동 생활을 했다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="3"><span class="mark">③</span><span>구석기 시대에는 글자로 편지를 주고받았다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="4"><span class="mark">④</span><span>구석기 사람들은 한곳에 마을을 짓고 살았다.</span></button>
+      </div>
+      <button class="check-btn" type="button">정답 확인</button>
+      <div class="q-result" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="q" data-q="2">
+      <div class="q-title"><span class="qnum">2</span>구석기 사람들의 생활로 알맞지 않은 것은?</div>
+      <div class="opts" role="radiogroup" aria-label="2번 문제 보기">
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="1"><span class="mark">①</span><span>짐승의 가죽을 꿰매어 옷을 만들어 입었다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="2"><span class="mark">②</span><span>불을 피워 몸을 녹이고 고기를 익혀 먹었다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="3"><span class="mark">③</span><span>돌을 깨서 만든 도구를 사용했다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="4"><span class="mark">④</span><span>돌을 갈아 만든 간석기로 농사를 지었다.</span></button>
+      </div>
+      <button class="check-btn" type="button">정답 확인</button>
+      <div class="q-result" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="q" data-q="3">
+      <div class="q-title"><span class="qnum">3</span>전곡리에서 주먹도끼가 발견되었을 때 세계 고고학자들이 놀란 까닭은?</div>
+      <div class="opts" role="radiogroup" aria-label="3번 문제 보기">
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="1"><span class="mark">①</span><span>동아시아에는 주먹도끼가 없다던 생각이 틀렸기 때문이다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="2"><span class="mark">②</span><span>주먹도끼가 세계에서 가장 큰 돌이었기 때문이다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="3"><span class="mark">③</span><span>금으로 만든 왕관이 함께 발견되었기 때문이다.</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="4"><span class="mark">④</span><span>구석기 사람들이 벼농사를 지었다는 증거였기 때문이다.</span></button>
+      </div>
+      <button class="check-btn" type="button">정답 확인</button>
+      <div class="q-result" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="q" data-q="4">
+      <div class="q-title"><span class="qnum">4</span>구석기 도구가 만들어진 순서대로 바르게 나열한 것은?</div>
+      <div class="bogi">
+        <span>ㄱ.</span>긁개와 밀개 같은 작은 도구를 만들었다.<br>
+        <span>ㄴ.</span>커다란 주먹도끼와 찍개를 만들었다.<br>
+        <span>ㄷ.</span>슴베찌르개와 좀돌날을 만들었다.
+      </div>
+      <div class="opts" role="radiogroup" aria-label="4번 문제 보기">
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="1"><span class="mark">①</span><span>ㄱ → ㄴ → ㄷ</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="2"><span class="mark">②</span><span>ㄴ → ㄱ → ㄷ</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="3"><span class="mark">③</span><span>ㄷ → ㄱ → ㄴ</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="4"><span class="mark">④</span><span>ㄴ → ㄷ → ㄱ</span></button>
+      </div>
+      <button class="check-btn" type="button">정답 확인</button>
+      <div class="q-result" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="q" data-q="5">
+      <div class="q-title"><span class="qnum">5</span>이 글을 읽은 친구의 말로 가장 알맞은 것은?</div>
+      <div class="opts" role="radiogroup" aria-label="5번 문제 보기">
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="1"><span class="mark">①</span><span>“구석기 사람들은 편지를 많이 남겼구나.”</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="2"><span class="mark">②</span><span>“석장리 집터의 숯을 보고 살았던 때를 알 수 있구나.”</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="3"><span class="mark">③</span><span>“주먹도끼는 장식용으로만 썼구나.”</span></button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-opt="4"><span class="mark">④</span><span>“동아시아에는 원래 주먹도끼가 없었구나.”</span></button>
+      </div>
+      <button class="check-btn" type="button">정답 확인</button>
+      <div class="q-result" hidden aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="trivia">
+    <div class="tr-label">⑨ 오늘의 역사 상식</div>
+    <h3>한 번의 발견이 뒤집은 ‘모비우스의 선’</h3>
+    <p>1970년대까지만 해도 학자들은 “동아시아 사람들은 주먹도끼를 만들지 않았다”고 생각했습니다. 아프리카와 유럽에는 주먹도끼가 있고, 인도 동쪽 아시아에는 찍개만 있다는 ‘모비우스의 선’이라는 가설이었지요. 그런데 1978년 한반도 전곡리에서 주먹도끼가 나오면서 이 가설은 힘을 잃었습니다. 지금도 전곡리 주먹도끼는 세계 구석기 역사를 바꾼 발견으로 꼽힙니다.</p>
+  </div>
+
+  <div class="write-grid" style="margin-top: 20px;">
+    <div class="write-box">
+      <h3><span style="margin-right: 4px;">⑩</span>나의 생각과 의견</h3>
+      <p class="prompt">구석기 사람들의 생활 중 가장 인상 깊었던 점은 무엇인가요? 그렇게 생각한 까닭도 함께 써 보세요.</p>
+      <textarea class="note-input" id="thought" rows="4" aria-label="나의 생각과 의견" placeholder="여기에 내 생각을 써 보세요."></textarea>
+      <div class="saved-line"><span class="saved" id="save-thought" aria-live="polite"></span></div>
+    </div>
+    <div class="write-box short">
+      <h3><span style="margin-right: 4px;">⑪</span>한 문장 요약</h3>
+      <p class="prompt">오늘 배운 구석기 시대의 생활을 한 문장으로 정리해 보세요.</p>
+      <textarea class="note-input" id="summary" rows="3" aria-label="한 문장 요약" placeholder="한 문장으로 요약해 보세요."></textarea>
+      <div class="saved-line"><span class="saved" id="save-summary" aria-live="polite"></span></div>
+    </div>
+  </div>
+
+  <details class="answer-key">
+    <summary>⑫ 정답 및 해설 펼쳐 보기</summary>
+    <div class="ak-body">
+      <ol>
+        <li><span class="no">1</span><span class="key">②</span><span class="exp">중심 내용은 돌 도구를 쓰며 이동 생활을 한 구석기 사람들의 모습이다.</span></li>
+        <li><span class="no">2</span><span class="key">④</span><span class="exp">돌을 갈아 만든 간석기와 농사는 신석기 시대의 생활이다.</span></li>
+        <li><span class="no">3</span><span class="key">①</span><span class="exp">전곡리 주먹도끼는 동아시아에 주먹도끼가 없다던 옛 생각을 깨뜨렸다.</span></li>
+        <li><span class="no">4</span><span class="key">②</span><span class="exp">전기: 주먹도끼·찍개 → 중기: 긁개·밀개 → 후기: 슴베찌르개·좀돌날 순서이다.</span></li>
+        <li><span class="no">5</span><span class="key">②</span><span class="exp">기사에 “집터에서 나온 숯을 조사해 약 2만~3만 년 전에 사람이 살았다는 것도 알아냈다”고 하였다.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="next-box">
+    <div class="n-label">⑬ 다음 날 배울 역사 예고</div>
+    <h3>2. 신석기 시대와 농경의 시작</h3>
+    <p>구석기 사람들은 먹을 것을 찾아 이곳저곳을 떠돌았습니다. 그런데 기후가 따뜻해지고 사람들이 한곳에 머물며 돌을 갈아 만든 <b>간석기</b>를 쓰고, 씨앗을 심어 곡식을 기르기 시작하면 어떤 변화가 생길까요? 다음 날에는 농사가 시작되며 달라진 사람들의 생활을 만나 봅니다. <b>(미리 알면 좋은 낱말: 간석기, 토기, 정착 생활)</b></p>
+  </div>
+</section>
+
+<!-- ==================== 4면: 한자 학습지 ==================== -->
+<section class="sheet" id="hanja" aria-label="4면 한자 공부 학습지">
+  <div class="ws-top-line">
+    <span>한국사 신문 · 제1호</span>
+    <span>4면 · 한자 공부 학습지</span>
+  </div>
+  <div class="ws-title">
+    <h2>오늘의 한자 공부</h2>
+    <p>구석기 신문에 나온 두 단어를 손으로 써 보며 익혀요</p>
+  </div>
+  <div class="ws-intro">오늘의 한자어 <b>石器(석기)</b>와 <b>洞窟(동굴)</b> — 1회차는 흐린 글자를 따라 두 번, 2회차는 빈칸에 두 번 직접 써 보세요.</div>
+
+  <div class="hanja-card">
+    <div class="hc-head">
+      <span class="hc-word">石器</span>
+      <span class="hc-read">석기</span>
+      <span class="hc-mean">돌을 깨서 만든 도구 · ‘뗀석기’</span>
+    </div>
+    <div class="hc-grid">
+      <div>
+        <div class="char-row">
+          <div class="big-char">石</div>
+          <div class="char-info"><b>돌 석</b> · 부수 石(돌 석) · 5획<br>뜻: 돌, 돌로 만든 물건</div>
+        </div>
+        <div class="char-row">
+          <div class="big-char">器</div>
+          <div class="char-info"><b>그릇 기</b> · 부수 口(입 구) · 16획<br>뜻: 그릇, 도구</div>
+        </div>
+        <div class="example-box"><span class="ex-label">신문 속 쓰임</span>“구석기 사람들이 쓴 돌도구는 모두 돌을 깨서 만든 <b>석기(石器)</b>, 곧 뗀석기였습니다.”</div>
+      </div>
+      <div class="write-area">
+        <div class="write-row">
+          <div class="wr-label">1회차<small>따라쓰기</small></div>
+          <div class="cell"><span class="guide">石</span></div>
+          <div class="cell"><span class="guide">器</span></div>
+          <div class="cell"><span class="guide">石</span></div>
+          <div class="cell"><span class="guide">器</span></div>
+        </div>
+        <div class="write-row">
+          <div class="wr-label">2회차<small>직접쓰기</small></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        </div>
+        <div class="write-note">※ 1회차: 흐린 글자를 따라 ‘石器’ 두 번 → 2회차: 빈칸에 ‘石器’ 두 번 직접 쓰기</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hanja-card">
+    <div class="hc-head">
+      <span class="hc-word">洞窟</span>
+      <span class="hc-read">동굴</span>
+      <span class="hc-mean">땅속이나 바위에 뚫린 큰 구멍</span>
+    </div>
+    <div class="hc-grid">
+      <div>
+        <div class="char-row">
+          <div class="big-char">洞</div>
+          <div class="char-info"><b>구멍 동</b> · 부수 氵(물 수) · 9획<br>뜻: 구멍, 골짜기</div>
+        </div>
+        <div class="char-row">
+          <div class="big-char">窟</div>
+          <div class="char-info"><b>굴 굴</b> · 부수 穴(구멍 혈) · 13획<br>뜻: 굴, 움</div>
+        </div>
+        <div class="example-box"><span class="ex-label">신문 속 쓰임</span>“잠잘 곳은 주로 <b>동굴(洞窟)</b>이나 바위 그늘 밑이었습니다.”</div>
+      </div>
+      <div class="write-area">
+        <div class="write-row">
+          <div class="wr-label">1회차<small>따라쓰기</small></div>
+          <div class="cell"><span class="guide">洞</span></div>
+          <div class="cell"><span class="guide">窟</span></div>
+          <div class="cell"><span class="guide">洞</span></div>
+          <div class="cell"><span class="guide">窟</span></div>
+        </div>
+        <div class="write-row">
+          <div class="wr-label">2회차<small>직접쓰기</small></div>
+          <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        </div>
+        <div class="write-note">※ 1회차: 흐린 글자를 따라 ‘洞窟’ 두 번 → 2회차: 빈칸에 ‘洞窟’ 두 번 직접 쓰기</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sentence-sec">
+    <h3>한자어로 문장 만들기</h3>
+    <p class="s-prompt">오늘 배운 <b>‘석기’</b>와 <b>‘동굴’</b> 중 하나 이상을 넣어 짧은 문장을 써 보세요.</p>
+    <textarea class="note-input" id="hanjaSentence" rows="3" aria-label="한자어로 문장 만들기" placeholder="여기에 문장을 써 보세요."></textarea>
+    <div class="saved-line"><span class="saved" id="save-hanjaSentence" aria-live="polite"></span></div>
+    <div class="word-bank"><b>낱말 보기:</b> 석기, 동굴, 구석기, 주먹도끼, 이동 생활, 채집</div>
+  </div>
+
+  <div class="hanja-tip"><b>한자 상식 ·</b> ‘부수’는 한자의 뜻을 대표하는 부분이에요. 窟에는 ‘구멍’을 뜻하는 穴(구멍 혈)이 들어 있어 ‘굴’이라는 뜻을 가지게 되었지요.</div>
+</section>
+
+<p class="page-footer">한국사 신문 · 1일차(제1호) · 2026년 12월 22일 (화) · 1단계: 선사 시대와 고대 국가<br>다음 일차: 2일차 2. 신석기 시대와 농경의 시작</p>
+
+</div><!-- /1일차 -->
+
+<!-- ==================== 2일차 · 예고 (신석기 시대) ==================== -->
+<div class="day-panel" id="day-2" data-day="2" role="tabpanel" aria-labelledby="tab-2" hidden>
+  <section class="sheet preview-sheet" aria-label="2일차 예고">
+    <div class="issue-bar">
+      <span>한국사 신문 · 2일차 예고</span>
+      <span>1단계: 선사 시대와 고대 국가</span>
+    </div>
+    <div class="preview-top">
+      <span class="preview-day">2일차</span>
+      <span class="preview-badge soon">예고</span>
+    </div>
+    <h2 class="preview-topic">2. 신석기 시대와 농경의 시작</h2>
+    <p class="preview-deck">돌을 갈고, 흙으로 그릇을 빚고, 한곳에 머물기 시작한 사람들</p>
+
+    <div class="preview-block">
+      <h3>1일차와의 연결</h3>
+      <p>1일차에서 구석기 사람들은 먹을 것을 찾아 무리를 지어 옮겨 다니며 사냥과 채집을 했습니다. 약 1만 년 전, 날씨가 따뜻해지자 사람들은 한곳에 머물며 씨앗을 심어 곡식을 기르기 시작합니다. 농사가 시작되면서 사람들의 생활은 어떻게 달라졌을까요?</p>
+    </div>
+
+    <div class="preview-block">
+      <h3>미리 알면 좋은 낱말</h3>
+      <dl class="word-list">
+        <div>
+          <dt>간석기</dt>
+          <dd>돌을 갈아 날을 세운 도구예요. 돌을 깨서 만든 뗀석기(1일차)와 달리 매끈하고 날카로워, 곡식을 거두거나 땅을 일구는 데 썼어요.</dd>
+        </div>
+        <div>
+          <dt>토기</dt>
+          <dd>흙을 빚어 불에 구운 그릇이에요. 곡식을 저장하거나 음식을 끓이는 데 썼어요.</dd>
+        </div>
+        <div>
+          <dt>정착 생활</dt>
+          <dd>먹을 것을 찾아 떠돌지 않고, 한곳에 움집을 짓고 머물며 사는 생활이에요.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="preview-status">
+      <strong>아직 발행 전이에요 · 준비되면 이 탭에 채워져요</strong>
+      <span>1~4면 신문과 독해력 문제, 한자 학습지는 2일차가 발행되면 이 탭에 그대로 채워집니다.</span>
+    </div>
+
+    <div class="preview-nav">
+      <button type="button" class="pv-btn" data-goto="1">← 1일차 구석기 시대</button>
+      <button type="button" class="pv-btn next" data-goto="3">3일차 청동기 시대 →</button>
+    </div>
+  </section>
+</div>
+
+</div><!-- /#dayPanels -->
+
+<!-- 목차 모달 -->
+<div class="toc-modal" id="tocModal" role="dialog" aria-modal="true" aria-labelledby="tocTitle" hidden>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="toc-sheet">
+    <div class="toc-head">
+      <h2 id="tocTitle">한국사 신문 · 71일차 목차</h2>
+      <button class="toc-close" id="tocClose" type="button">닫기</button>
+    </div>
+    <div class="toc-stages" id="tocStages" role="group" aria-label="단계 바로 가기"></div>
+    <div class="toc-list" id="tocList"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 저장소 (미니앱 localStorage) ---------- */
+  var store = {
+    get: function (key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    },
+    set: function (key, value) {
+      try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+    }
+  };
+
+  /* ---------- 71일차 커리큘럼 ---------- */
+  var TOPICS = [
+    '구석기 시대와 인류의 생활',
+    '신석기 시대와 농경의 시작',
+    '청동기 시대와 계급의 발생',
+    '고조선의 건국과 성장',
+    '여러 나라의 성장',
+    '고구려의 건국과 발전',
+    '고구려의 영토 확장과 전성기',
+    '백제의 건국과 발전',
+    '백제의 전성기와 문화',
+    '신라의 건국과 발전',
+    '가야의 성장과 철기 문화',
+    '삼국의 경쟁과 통치 체제',
+    '신라의 삼국 통일',
+    '통일신라의 발전과 문화',
+    '발해의 건국과 발전',
+    '신라 말기의 사회 혼란',
+    '후백제와 후고구려의 등장',
+    '왕건의 고려 건국과 후삼국 통일',
+    '고려의 통치 체제와 발전',
+    '광종의 개혁 정치',
+    '고려의 문화와 불교',
+    '거란의 침입과 서희의 외교',
+    '여진과 금의 성장',
+    '문벌 귀족 사회와 무신 정권',
+    '몽골의 침입과 고려의 항쟁',
+    '원 간섭기와 공민왕의 개혁',
+    '고려의 문화유산과 과학 기술',
+    '신흥 무인 세력의 등장과 고려의 멸망',
+    '이성계의 조선 건국',
+    '한양 천도와 조선의 기틀',
+    '태종의 왕권 강화',
+    '세종대왕과 백성을 위한 정치',
+    '장영실과 과학 기술의 발전',
+    '훈민정음 창제',
+    '단종과 세조의 왕위 다툼',
+    '성종과 경국대전',
+    '연산군과 사화',
+    '조광조의 개혁 정치',
+    '사림의 성장과 붕당 정치',
+    '임진왜란과 이순신',
+    '정유재란과 조선의 극복',
+    '광해군의 중립 외교',
+    '인조반정과 정묘호란',
+    '병자호란과 삼전도의 굴욕',
+    '조선의 경제와 사회 변화',
+    '숙종의 환국 정치',
+    '영조의 탕평책',
+    '정조의 개혁 정치',
+    '실학의 발달과 정약용',
+    '서민 문화의 발달',
+    '세도 정치와 백성들의 생활',
+    '흥선대원군의 개혁 정책',
+    '조선의 개항과 강화도 조약',
+    '임오군란과 갑신정변',
+    '동학농민운동',
+    '갑오개혁과 을미개혁',
+    '대한제국의 수립과 광무개혁',
+    '독립협회와 만민공동회',
+    '을사늑약과 국권 침탈',
+    '안중근과 항일 의병 운동',
+    '일제강점기와 무단통치',
+    '3·1운동과 유관순',
+    '대한민국 임시정부 수립',
+    '독립운동과 청산리 대첩',
+    '광복과 대한민국 정부 수립',
+    '6·25 전쟁',
+    '4·19 혁명과 민주주의',
+    '5·16 군사정변과 유신 체제',
+    '5·18 민주화운동',
+    '6월 민주 항쟁',
+    '대한민국의 경제 발전과 민주주의 성장'
+  ];
+  var STAGES = [
+    { n: 1, name: '선사 시대와 고대 국가', from: 1, to: 15 },
+    { n: 2, name: '후삼국과 고려', from: 16, to: 28 },
+    { n: 3, name: '조선 전기', from: 29, to: 41 },
+    { n: 4, name: '조선 후기', from: 42, to: 52 },
+    { n: 5, name: '근대와 대한민국', from: 53, to: 71 }
+  ];
+  var TOTAL_DAYS = TOPICS.length;
+  var TAB_SUB = { 1: '구석기 시대', 2: '신석기 시대' };
+  var TAB_KEY = 'kh-current-day';
+
+  function stageOf(day) {
+    for (var i = 0; i < STAGES.length; i++) {
+      if (day >= STAGES[i].from && day <= STAGES[i].to) return STAGES[i];
+    }
+    return STAGES[STAGES.length - 1];
+  }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function closestOf(target, selector) {
+    var t = target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    return (t && t.closest) ? t.closest(selector) : null;
+  }
+
+  /* ---------- 상단 일차 탭 ---------- */
+  var tabsEl = document.getElementById('dayTabs');
+  var panelsEl = document.getElementById('dayPanels');
+  var mastNow = document.getElementById('mastNow');
+  var topbar = document.getElementById('topbar');
+  var currentDay = 0;
+  var tabs = [];
+  var panels = [];
+  var tocItems = [];
+
+  function buildUpcomingPanel(day) {
+    var st = stageOf(day);
+    var panel = el('div', 'day-panel');
+    panel.id = 'day-' + day;
+    panel.setAttribute('data-day', String(day));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tab-' + day);
+    panel.hidden = true;
+
+    var sheet = el('section', 'sheet preview-sheet');
+    sheet.setAttribute('aria-label', day + '일차 예정');
+
+    var bar = el('div', 'issue-bar');
+    bar.appendChild(el('span', '', '한국사 신문 · ' + day + '일차'));
+    bar.appendChild(el('span', '', st.n + '단계: ' + st.name));
+    sheet.appendChild(bar);
+
+    var top = el('div', 'preview-top');
+    top.appendChild(el('span', 'preview-day', day + '일차'));
+    top.appendChild(el('span', 'preview-badge', '예정'));
+    sheet.appendChild(top);
+
+    sheet.appendChild(el('h2', 'preview-topic', day + '. ' + TOPICS[day - 1]));
+    sheet.appendChild(el('p', 'preview-deck', st.n + '단계 · ' + st.name));
+
+    var status = el('div', 'preview-status');
+    status.appendChild(el('strong', '', '아직 발행 전이에요 · 준비되면 이 탭에 채워져요'));
+    status.appendChild(el('span', '', '이 일차의 신문은 아직 준비 중이에요. 준비되면 이 탭에 그대로 채워져요.'));
+    sheet.appendChild(status);
+
+    var nav = el('div', 'preview-nav');
+    if (day > 1) {
+      var prev = el('button', 'pv-btn', '← ' + (day - 1) + '일차 보기');
+      prev.type = 'button';
+      prev.setAttribute('data-goto', String(day - 1));
+      nav.appendChild(prev);
+    }
+    if (day < TOTAL_DAYS) {
+      var next = el('button', 'pv-btn next', (day + 1) + '일차 보기 →');
+      next.type = 'button';
+      next.setAttribute('data-goto', String(day + 1));
+      nav.appendChild(next);
+    }
+    sheet.appendChild(nav);
+    panel.appendChild(sheet);
+    return panel;
+  }
+
+  (function buildTabsAndPanels() {
+    for (var d = 1; d <= TOTAL_DAYS; d++) {
+      var st = stageOf(d);
+      var btn = el('button', 'day-tab');
+      btn.type = 'button';
+      btn.id = 'tab-' + d;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', 'false');
+      btn.setAttribute('aria-controls', 'day-' + d);
+      btn.setAttribute('data-day', String(d));
+      btn.tabIndex = -1;
+      btn.appendChild(el('span', 'dt-num', d + '일차'));
+      btn.appendChild(el('span', 'dt-sub', TAB_SUB[d] || (st.n + '단계')));
+      tabsEl.appendChild(btn);
+    }
+    for (var d2 = 3; d2 <= TOTAL_DAYS; d2++) {
+      panelsEl.appendChild(buildUpcomingPanel(d2));
+    }
+    tabs = Array.prototype.slice.call(tabsEl.querySelectorAll('.day-tab'));
+    panels = Array.prototype.slice.call(panelsEl.querySelectorAll('.day-panel'));
+  })();
+
+  function jumpToTop() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); return; } catch (e) {}
+    try {
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = prev;
+    } catch (e2) {}
+  }
+
+  function selectDay(day, opts) {
+    opts = opts || {};
+    day = Math.min(TOTAL_DAYS, Math.max(1, Number(day) || 1));
+    currentDay = day;
+
+    tabs.forEach(function (t) {
+      var on = Number(t.getAttribute('data-day')) === day;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      p.hidden = Number(p.getAttribute('data-day')) !== day;
+    });
+
+    var st = stageOf(day);
+    if (mastNow) {
+      mastNow.textContent = day === 1 ? '1일차 · 구석기 시대'
+        : day === 2 ? '2일차 · 신석기 시대'
+        : day + '일차 · ' + st.n + '단계';
+    }
+    try { window.sessionStorage.setItem(TAB_KEY, String(day)); } catch (e) {}
+    // 다른 일차로 옮기면 1일차 면 이동용 #해시(#p1 등)는 지워 둔다
+    if (day !== 1 && window.location.hash) {
+      try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    }
+
+    var tab = tabs[day - 1];
+    if (tab) {
+      var tabLeft = tab.offsetLeft;
+      var tabRight = tabLeft + tab.offsetWidth;
+      var viewLeft = tabsEl.scrollLeft;
+      var viewRight = viewLeft + tabsEl.clientWidth;
+      // 이미 다 보이는 탭이면 스크롤을 움직이지 않고, 가려진 탭이면 가운데로 데려온다
+      if (!(tabLeft >= viewLeft - 1 && tabRight <= viewRight + 1)) {
+        var left = Math.max(0, tabLeft - (tabsEl.clientWidth - tab.offsetWidth) / 2);
+        if (tabsEl.scrollTo) {
+          try { tabsEl.scrollTo({ left: left, behavior: opts.instant ? 'auto' : 'smooth' }); }
+          catch (e) { tabsEl.scrollLeft = left; }
+        } else {
+          tabsEl.scrollLeft = left;
+        }
+      }
+    }
+    tocItems.forEach(function (it) {
+      var on = Number(it.getAttribute('data-day')) === day;
+      it.classList.toggle('is-current', on);
+      if (on) it.setAttribute('aria-current', 'true'); else it.removeAttribute('aria-current');
+    });
+    if (!opts.keepScroll) {
+      jumpToTop();
+      window.requestAnimationFrame(function () { jumpToTop(); });
+    }
+  }
+
+  tabsEl.addEventListener('click', function (e) {
+    var btn = closestOf(e.target, '.day-tab');
+    if (!btn) return;
+    selectDay(Number(btn.getAttribute('data-day')));
+  });
+  tabsEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var next = currentDay + (e.key === 'ArrowRight' ? 1 : -1);
+    if (next < 1 || next > TOTAL_DAYS) return;
+    e.preventDefault();
+    selectDay(next);
+    var t = tabs[next - 1];
+    if (t) t.focus();
+  });
+  panelsEl.addEventListener('click', function (e) {
+    var btn = closestOf(e.target, '[data-goto]');
+    if (!btn) return;
+    selectDay(Number(btn.getAttribute('data-goto')));
+  });
+
+  /* ---------- 목차 모달 (단계 점프 + 71일차 전체 목록) ---------- */
+  var tocModal = document.getElementById('tocModal');
+  var tocOpenBtn = document.getElementById('tocOpen');
+  var tocCloseBtn = document.getElementById('tocClose');
+  var tocBackdrop = document.getElementById('tocBackdrop');
+  var tocStages = document.getElementById('tocStages');
+  var tocList = document.getElementById('tocList');
+
+  STAGES.forEach(function (st) {
+    var chip = el('button', 'stage-chip', st.n + '단계');
+    chip.type = 'button';
+    chip.setAttribute('aria-label', st.n + '단계 ' + st.name + '로 이동');
+    chip.addEventListener('click', function () {
+      var target = document.getElementById('toc-stage-' + st.n);
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tocStages.appendChild(chip);
+  });
+
+  STAGES.forEach(function (st) {
+    var block = el('section', 'toc-stage');
+    block.id = 'toc-stage-' + st.n;
+    var h3 = el('h3');
+    h3.appendChild(el('span', '', st.n + '단계 · ' + st.name));
+    h3.appendChild(el('small', '', st.from + '~' + st.to + '일차'));
+    block.appendChild(h3);
+    var ol = el('ol');
+    for (var n = st.from; n <= st.to; n++) {
+      var li = el('li');
+      var item = el('button', 'toc-item');
+      item.type = 'button';
+      item.setAttribute('data-day', String(n));
+      if (n === 1) item.classList.add('is-ready');
+      if (n === 2) item.classList.add('is-soon');
+      item.appendChild(el('span', 'ti-no', String(n)));
+      item.appendChild(el('span', 'ti-t', TOPICS[n - 1]));
+      item.appendChild(el('span', 'ti-badge', n === 1 ? '발행' : n === 2 ? '예고' : '예정'));
+      li.appendChild(item);
+      ol.appendChild(li);
+      tocItems.push(item);
+    }
+    block.appendChild(ol);
+    tocList.appendChild(block);
+  });
+
+  function openToc() {
+    tocModal.hidden = false;
+    document.body.classList.add('toc-open');
+    window.requestAnimationFrame(function () {
+      var cur = tocList.querySelector('.toc-item.is-current');
+      if (cur) {
+        var top = cur.offsetTop - (tocList.clientHeight - cur.offsetHeight) / 2;
+        tocList.scrollTop = Math.max(0, top);
+      } else {
+        tocList.scrollTop = 0;
+      }
+    });
+    if (tocCloseBtn) tocCloseBtn.focus();
+  }
+  function closeToc() {
+    tocModal.hidden = true;
+    document.body.classList.remove('toc-open');
+    if (tocOpenBtn) tocOpenBtn.focus();
+  }
+  tocOpenBtn.addEventListener('click', openToc);
+  tocCloseBtn.addEventListener('click', closeToc);
+  tocBackdrop.addEventListener('click', closeToc);
+  tocList.addEventListener('click', function (e) {
+    var item = closestOf(e.target, '.toc-item');
+    if (!item) return;
+    selectDay(Number(item.getAttribute('data-day')));
+    closeToc();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !tocModal.hidden) closeToc();
+  });
+
+  /* ---------- 처음 탭 복원 (sessionStorage) ---------- */
+  (function initTab() {
+    var initialDay = 1;
+    try {
+      var savedDay = window.sessionStorage.getItem(TAB_KEY);
+      if (savedDay) {
+        var parsed = parseInt(savedDay, 10);
+        if (parsed >= 1 && parsed <= TOTAL_DAYS) initialDay = parsed;
+      }
+    } catch (e) {}
+    var hashTarget = (window.location.hash || '').replace('#', '');
+    var isPieceLink = hashTarget === 'p1' || hashTarget === 'p2' || hashTarget === 'p3' || hashTarget === 'hanja';
+    if (isPieceLink) initialDay = 1;
+    selectDay(initialDay, { instant: true, keepScroll: true });
+    if (isPieceLink) {
+      window.requestAnimationFrame(function () {
+        var target = document.getElementById(hashTarget);
+        if (target && target.scrollIntoView) target.scrollIntoView();
+      });
+    }
+  })();
+
+  /* ---------- 고정 머리글 높이 → 면 이동 위치 보정 ---------- */
+  function syncHeadHeight() {
+    if (!topbar) return;
+    document.documentElement.style.setProperty('--head-h', topbar.offsetHeight + 'px');
+  }
+  syncHeadHeight();
+  window.addEventListener('resize', syncHeadHeight);
+  if (window.ResizeObserver) {
+    try { new window.ResizeObserver(syncHeadHeight).observe(topbar); } catch (e) {}
+  }
+
+  /* ---------- ⑦ 핵심 용어 아코디언 ---------- */
+  document.querySelectorAll('.term-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var term = btn.closest('.term');
+      var body = document.getElementById(btn.getAttribute('aria-controls'));
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      term.classList.toggle('open', !isOpen);
+      body.hidden = isOpen;
+    });
+  });
+
+  /* ---------- ⑧ 독해력 문제 ---------- */
+  var answers = {
+    '1': { ans: '2', mark: '②', exp: '중심 내용은 돌 도구를 쓰며 이동 생활을 한 구석기 사람들의 모습이다.' },
+    '2': { ans: '4', mark: '④', exp: '돌을 갈아 만든 간석기와 농사는 신석기 시대의 생활이다.' },
+    '3': { ans: '1', mark: '①', exp: '전곡리 주먹도끼는 동아시아에 주먹도끼가 없다던 옛 생각을 깨뜨렸다.' },
+    '4': { ans: '2', mark: '②', exp: '전기: 주먹도끼·찍개 → 중기: 긁개·밀개 → 후기: 슴베찌르개·좀돌날 순서이다.' },
+    '5': { ans: '2', mark: '②', exp: '기사에 “집터에서 나온 숯을 조사해 약 2만~3만 년 전에 사람이 살았다는 것도 알아냈다”고 하였다.' }
+  };
+
+  document.querySelectorAll('.q').forEach(function (q) {
+    var qn = q.getAttribute('data-q');
+    var opts = Array.prototype.slice.call(q.querySelectorAll('.opt'));
+    var checkBtn = q.querySelector('.check-btn');
+    var result = q.querySelector('.q-result');
+    var selected = null;
+
+    function select(opt) {
+      selected = opt.getAttribute('data-opt');
+      opts.forEach(function (o) {
+        var on = o === opt;
+        o.classList.toggle('selected', on);
+        o.setAttribute('aria-checked', String(on));
+        o.classList.remove('correct', 'wrong');
+      });
+      result.hidden = true;
+      result.className = 'q-result';
+      result.textContent = '';
+      store.set('kh-issue1-q' + qn, selected);
+    }
+
+    opts.forEach(function (o) {
+      o.addEventListener('click', function () { select(o); });
+    });
+
+    // 저장해 둔 선택 복원 (정답·해설은 다시 확인 버튼을 눌러야 보임)
+    var saved = store.get('kh-issue1-q' + qn);
+    if (saved) {
+      var savedOpt = opts.filter(function (o) { return o.getAttribute('data-opt') === saved; })[0];
+      if (savedOpt) select(savedOpt);
+    }
+
+    checkBtn.addEventListener('click', function () {
+      if (!selected) {
+        result.hidden = false;
+        result.className = 'q-result';
+        result.innerHTML = '<strong>먼저 보기를 하나 골라 보세요.</strong>';
+        return;
+      }
+      var a = answers[qn];
+      var ok = selected === a.ans;
+      opts.forEach(function (o) {
+        o.classList.remove('correct', 'wrong');
+        if (o.getAttribute('data-opt') === a.ans) o.classList.add('correct');
+        else if (o.getAttribute('data-opt') === selected) o.classList.add('wrong');
+      });
+      result.hidden = false;
+      result.className = 'q-result ' + (ok ? 'ok' : 'bad');
+      var head = ok ? '정답이에요!' : '아쉬워요. 정답은 ' + a.mark + '예요.';
+      var strong = document.createElement('strong');
+      strong.textContent = head;
+      var span = document.createElement('span');
+      span.textContent = a.exp;
+      result.innerHTML = '';
+      result.appendChild(strong);
+      result.appendChild(span);
+    });
+  });
+
+  /* ---------- ⑩⑪ 한자 문장: 줄 노트 자동 저장 ---------- */
+  var fields = [
+    { id: 'thought', key: 'kh-issue1-thought' },
+    { id: 'summary', key: 'kh-issue1-summary' },
+    { id: 'hanjaSentence', key: 'kh-issue1-hanja-sentence' }
+  ];
+
+  fields.forEach(function (f) {
+    var elField = document.getElementById(f.id);
+    var status = document.getElementById('save-' + f.id);
+    if (!elField) return;
+    var saved = store.get(f.key);
+    if (saved !== null) {
+      elField.value = saved;
+      if (status && saved.trim()) status.textContent = '저장된 내용을 불러왔어요';
+    }
+    var timer = null;
+    function save() {
+      var ok = store.set(f.key, elField.value);
+      if (status) {
+        if (!ok) status.textContent = '이 화면에서는 저장할 수 없어요';
+        else if (elField.value.trim()) status.textContent = '저장됨';
+        else status.textContent = '';
+      }
+    }
+    elField.addEventListener('input', function () {
+      if (status) status.textContent = '저장 중…';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(save, 220);
+    });
+    elField.addEventListener('blur', function () {
+      window.clearTimeout(timer);
+      save();
+    });
+  });
+})();
+</script>
+</body>
+</html>
