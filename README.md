@@ -48,7 +48,7 @@ tools/make_moving_icons.py  아이콘 PNG 생성(Pillow) 스크립트
 study.html                게임시간 / 공부 달력·엄마의 한마디 / 오늘 할 공부 3단, 6과목·요일별 구분,
                           예상·실제 시간 타이머, 사진 인증
 manifest-study.json       이 페이지 전용 매니페스트 (start_url = ./study.html, standalone)
-sw-study.js               이 페이지 전용 서비스 워커 (study-shell-v1 · scope: ./study.html)
+sw-study.js               이 페이지 전용 서비스 워커 (study-shell-v2 · scope: ./study.html)
 assets/study-icon-*.png   몽글이 얼굴 아이콘 180 / 192 / 512 / maskable-512
 tools/make_study_icons.py 아이콘 PNG 생성(Pillow) 스크립트
 ```

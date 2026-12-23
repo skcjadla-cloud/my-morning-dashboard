@@ -285,6 +285,22 @@
   .pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#A9EBCF,#7AD7AE);transition:width .45s ease}
   .hint{font-size:11px;font-weight:700;color:var(--ink2);margin-top:7px;word-break:keep-all}
 
+  /* 학원 일정 (요일별 등원·숙제) */
+  .acad{margin-top:9px;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:8px 5px 7px;min-width:0}
+  .acadhead{display:flex;align-items:center;gap:5px;padding:0 3px;min-width:0}
+  .acadhead h3{font-family:"Jua",sans-serif;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  .acadnow{margin-left:auto;min-width:0;font-size:10.5px;font-weight:800;color:var(--pink-d);background:var(--pink-s);border-radius:999px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acadnow.off{color:var(--ink2);background:var(--line2)}
+  .acadstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:7px}
+  .aday{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 3px;border-radius:10px;background:var(--card);border:1px solid var(--line2);min-width:0}
+  .aday .adw{font-family:"Jua",sans-serif;font-size:10px;line-height:1.15;color:var(--ink2)}
+  .aday .ads{max-width:100%;font-size:9px;font-weight:800;line-height:1.25;letter-spacing:-.3px;color:var(--ink);white-space:normal;word-break:keep-all;text-align:center}
+  @media (max-width:380px){ .aday .ads{font-size:8.5px} }
+  .aday .ads.none{color:var(--ink2);font-weight:700}
+  .aday.today{background:var(--pink-s);border-color:var(--pink-x)}
+  .aday.today .adw,.aday.today .ads{color:var(--pink-d)}
+  .acadhw{font-size:9.5px;font-weight:800;color:var(--ink2);margin-top:6px;padding:0 3px;line-height:1.45;word-break:keep-all}
+
   .cards{display:grid;gap:12px;margin-top:11px;min-width:0}
   .grp{display:grid;gap:7px;min-width:0}
   .grphead{display:flex;align-items:center;gap:5px;padding:0 3px;min-width:0}
@@ -543,6 +559,16 @@
     <div class="pbar" aria-hidden="true"><i id="pbarFill"></i></div>
     <p class="hint" id="studyHint"></p>
 
+    <div class="acad" aria-label="학원 일정">
+      <div class="acadhead">
+        <span class="gdot mint" aria-hidden="true"></span>
+        <h3>학원 일정</h3>
+        <span class="acadnow" id="acadNow"></span>
+      </div>
+      <div class="acadstrip" id="acadStrip"></div>
+      <p class="acadhw" id="acadHw"></p>
+    </div>
+
     <div class="cards">
       <section class="grp" aria-labelledby="grpDailyH">
         <div class="grphead">
@@ -598,25 +624,29 @@
 
   var SUBJECTS = [
     {id:1, name:"구몬하기", short:"국어·수학·한자", link:""},
-    {id:2, name:"닥터정",   short:"등원 전날 숙제", link:""},
+    {id:2, name:"닥터정",   short:"영어 · 전날 숙제", link:""},
     {id:3, name:"한국사",   short:"최태성 강의",    link:"https://www.youtube.com/results?search_query=%EC%B5%9C%ED%83%9C%EC%84%B1+%EC%B4%88%EB%93%B1+%ED%95%9C%EA%B5%AD%EC%82%AC"},
     {id:4, name:"책읽기",   short:"1일 1책",        link:""},
-    {id:5, name:"수학",     short:"등원 전날 숙제",  link:""},
-    {id:6, name:"문예원",   short:"등원 전날 숙제",  link:""}
+    {id:5, name:"수학",     short:"수·금 · 전날 숙제", link:""},
+    {id:6, name:"문예원",   short:"국어 · 일요일 숙제", link:""}
   ];
 
   var WD = ["일","월","화","수","목","금","토"];
 
   /* 요일 규칙 (0=일 … 6=토)
-     daily : 매일, off 요일은 쉽니다 / hw : 학원 등원일(attend) 하루 전날 숙제 */
+     daily : 매일, off 요일은 쉽니다
+     hw    : 학원 등원일(attend) 하루 전날 숙제 · hwOn 이 있으면 그 요일들에 숙제 */
   var SCHEDULE = {
     1: {kind:"daily", off:[0],        note:"국어·수학·한자·과학 · 일요일은 쉬어요"},
-    2: {kind:"hw",    attend:[1,3,4,5], note:"월·수·목·금 등원"},
+    2: {kind:"hw",    attend:[1,3,5], note:"영어 · 월·수·금 등원"},
     3: {kind:"daily", off:[],         note:"최태성 초등 한국사 · 매일"},
     4: {kind:"daily", off:[],         note:"1일 1책 · 매일"},
-    5: {kind:"hw",    attend:[2,4],   note:"화·목 등원"},
-    6: {kind:"hw",    attend:[2],     note:"화요일 등원"}
+    5: {kind:"hw",    attend:[3,5],   note:"수학 · 수·금 등원"},
+    6: {kind:"hw",    attend:[2], hwOn:[0], note:"국어 · 화요일 등원 · 일요일 숙제"}
   };
+
+  /* 과목 id → 학원 이름 (학원 일정 표시용) */
+  var ACAD_NAME = {2:"영어", 5:"수학", 6:"국어"};
 
   var K = {
     day:   function(d){ return "study_day_" + d; },
@@ -687,12 +717,38 @@
   }
   function subjName(id){ return subjOf(id).name; }
 
+  function hwRequiredOnWeekday(sid, w){
+    var sc = SCHEDULE[sid];
+    if (!sc || sc.kind !== "hw") return false;
+    if (sc.hwOn) return sc.hwOn.indexOf(w) >= 0;      // 숙제 요일을 정해 둔 과목은 그 요일
+    return sc.attend.indexOf((w + 1) % 7) >= 0;        // 나머지는 등원 하루 전
+  }
   function isRequired(sid, ds){
     var sc = SCHEDULE[sid];
     if (!sc) return false;
     var w = dowOf(ds);
     if (sc.kind === "daily") return (sc.off || []).indexOf(w) < 0;
-    return sc.attend.indexOf((w + 1) % 7) >= 0;   // 등원 하루 전
+    return hwRequiredOnWeekday(sid, w);
+  }
+  function acadName(sid){ return ACAD_NAME[sid] || subjName(sid); }
+  function acadNamesOn(w, homework){
+    var out = [];
+    for (var i = 1; i <= NSUB; i++){
+      var sc = SCHEDULE[i];
+      if (!sc || sc.kind !== "hw") continue;
+      if (homework ? hwRequiredOnWeekday(i, w) : sc.attend.indexOf(w) >= 0) out.push(acadName(i));
+    }
+    return out;
+  }
+  function academyOf(ds){ return acadNamesOn(dowOf(ds), false); }   // 그날 등원하는 학원
+  function homeworkOf(ds){ return acadNamesOn(dowOf(ds), true); }   // 그날 해야 하는 학원 숙제
+  function homeworkWeekLine(){
+    var parts = [];
+    for (var w = 0; w < 7; w++){
+      var names = acadNamesOn(w, true);
+      if (names.length) parts.push(WD[w] + " " + names.join("·"));
+    }
+    return parts.join(" / ");
   }
   function getRequiredSubjects(ds){
     var out = [];
@@ -1106,14 +1162,20 @@
     }
     var extras = rec.d.filter(function(x){ return req.indexOf(x) < 0; });
 
+    var acad = academyOf(ds), acadHw = homeworkOf(ds);
+    var acadHtml = '<p class="ditime">' + (acad.length ? "학원 · " + esc(acad.join(" · ")) : "학원 없음") + "</p>" +
+      (acadHw.length ? '<p class="ditime">숙제 · ' + esc(acadHw.join(" · ")) + "</p>" : "");
+
     var body = "";
     if (!rec.d.length){
       body += '<p class="diempty">' + (ds === TODAY ? "아직 기록이 없어요 · 첫 과목을 해 볼까요?" : "이 날은 기록이 없어요") + "</p>";
       body += '<p class="ditime">할 공부 · ' + esc(req.map(subjName).join(" · ")) + "</p>";
+      body += acadHtml;
     } else {
       if (chips) body += '<div class="chips">' + chips + "</div>";
       if (remain.length) body += '<p class="diremain">남은 것 · ' + esc(remain.join(" · ")) + "</p>";
       if (extras.length) body += '<p class="diremain">쉬는 날 한 것 · ' + esc(extras.map(subjName).join(" · ")) + "</p>";
+      body += acadHtml;
 
       var tCnt = 0, tEst = 0, tAct = 0;
       for (var ti = 0; ti < rec.d.length; ti++){
@@ -1239,6 +1301,32 @@
       : (left.length === 1
           ? left.map(subjName).join("") + " 하나만 더 하면 보너스 +" + BONUS + "분!"
           : left.length ? left.length + "개만 더 하면 보너스 +" + BONUS + "분!" : "");
+
+    renderAcademy();
+  }
+
+  function renderAcademy(){
+    var w = dowOf(TODAY);
+    var todayAcad = academyOf(TODAY);
+    var now = $("#acadNow");
+    now.textContent = todayAcad.length ? "오늘 학원: " + todayAcad.join(" · ") : "오늘은 학원 없는 날";
+    now.classList.toggle("off", todayAcad.length === 0);
+
+    var html = "";
+    for (var d = 1; d <= 7; d++){
+      var wd = d % 7;            // 월(1) … 토(6), 일(0)
+      var names = [];
+      for (var i = 1; i <= NSUB; i++){
+        var sc = SCHEDULE[i];
+        if (sc && sc.kind === "hw" && sc.attend.indexOf(wd) >= 0) names.push(acadName(i));
+      }
+      var isToday = wd === w;
+      html += '<div class="aday' + (isToday ? " today" : "") + '"' + (isToday ? ' aria-current="date"' : "") + ">" +
+              '<span class="adw">' + WD[wd] + "</span>" +
+              '<span class="ads' + (names.length ? "" : " none") + '">' + (names.length ? names.map(esc).join("·<wbr>") : "–") + "</span></div>";
+    }
+    $("#acadStrip").innerHTML = html;
+    $("#acadHw").textContent = "숙제: " + homeworkWeekLine();
   }
 
   function renderMom(){

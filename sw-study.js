@@ -4,7 +4,7 @@
  * - 매니페스트·아이콘: 캐시 우선 + 백그라운드 갱신
  * - 기록(체크·시간·사진)은 이 서비스 워커와 무관하게 브라우저 localStorage에만 남는다.
  */
-const CACHE = 'study-shell-v1';
+const CACHE = 'study-shell-v2';
 const SHELL = [
   './study.html',
   './manifest-study.json',
