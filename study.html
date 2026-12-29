@@ -301,9 +301,10 @@
   .aday.today .adw,.aday.today .ads{color:var(--pink-d)}
   .acadhw{font-size:9.5px;font-weight:800;color:var(--ink2);margin-top:6px;padding:0 3px;line-height:1.45;word-break:keep-all}
 
-  /* 주간 일정표 (1/11~1/31) */
+  /* 주간 일정표 (이번 주 · 1/11~1/31) */
   .week h2.st{font-size:14.5px;line-height:1.3;flex-wrap:wrap}
   .weektag{font-family:"Jua",sans-serif;font-size:10.5px;color:var(--pink-d);background:var(--pink-s);border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
+  .week.thisweek .weektag{color:var(--mint-d);background:var(--mint-s)}
   .weeklist{display:grid;gap:6px;margin-top:9px}
   .weekrow{display:flex;align-items:flex-start;gap:8px;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:7px 9px;min-width:0}
   .weekd{flex:none;width:25px;height:25px;border-radius:50%;background:var(--pink-s);color:var(--pink-d);font-family:"Jua",sans-serif;font-size:13px;line-height:1;display:grid;place-items:center}
@@ -559,6 +560,44 @@
       </div>
     </section>
 
+    <section class="card week thisweek" aria-labelledby="thisWeekTitle">
+      <div class="cardhead">
+        <h2 class="st" id="thisWeekTitle">이번 주 일정 (12/28~12/31)</h2>
+        <span class="weektag">이번 주만</span>
+      </div>
+      <div class="weeklist">
+        <div class="weekrow">
+          <span class="weekd">월</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>9:00~10:30</b> 마술</span>
+            <span class="weekitem"><b>2:00~3:30</b> 닥터정</span>
+            <span class="weekitem"><b>4:30~5:30</b> 피아노</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">화</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>3:30~5:30</b> 문예원</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">수</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>2:00~3:30</b> 닥터정</span>
+            <span class="weekitem"><b>6:00</b> 태권도</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">목</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>3:00~5:00</b> 수학학원</span>
+            <span class="weekitem"><b>6:00</b> 태권도</span>
+          </div>
+        </div>
+      </div>
+      <p class="weeknote">12/28(월)~12/31(목) 이번 주만 다른 시간표 · 1/1(금)은 출국일</p>
+    </section>
+
     <section class="card week" aria-labelledby="weekTitle">
       <div class="cardhead">
         <h2 class="st" id="weekTitle">1/11(월)~1/31(일) 주간 일정표</h2>
@@ -708,6 +747,17 @@
   /* 과목 id → 학원 이름 (학원 일정 표시용) */
   var ACAD_NAME = {2:"영어", 5:"수학", 6:"국어"};
 
+  /* 날짜별 예외 — 2026-12-28~31 이번 주만 요일 규칙(SCHEDULE) 대신 이 값을 쓴다.
+     attend: 그날 등원하는 학원(과목 id) · hw: 그날 해야 하는 학원 숙제(과목 id)
+     12/28(월) 영어(닥터정)·숙제 없음 / 12/29(화) 국어(문예원)·숙제 영어 /
+     12/30(수) 영어(닥터정)·숙제 수학 / 12/31(목) 수학(수학학원)·숙제 없음(1/1 출국일) */
+  var DATE_ACAD = {
+    "2026-12-28": {attend:[2], hw:[]},
+    "2026-12-29": {attend:[6], hw:[2]},
+    "2026-12-30": {attend:[2], hw:[5]},
+    "2026-12-31": {attend:[5], hw:[]}
+  };
+
   var K = {
     day:   function(d){ return "study_day_" + d; },
     photo: function(d,id){ return "study_photo_" + d + "_" + id; },
@@ -788,11 +838,16 @@
     if (sc.hwOn) return sc.hwOn.indexOf(w) >= 0;      // 숙제 요일을 정해 둔 과목은 그 요일
     return sc.attend.indexOf((w + 1) % 7) >= 0;        // 나머지는 등원 하루 전
   }
+  function dateAcadOf(ds){
+    return Object.prototype.hasOwnProperty.call(DATE_ACAD, ds) ? DATE_ACAD[ds] : null;
+  }
   function isRequired(sid, ds){
     var sc = SCHEDULE[sid];
     if (!sc) return false;
     var w = dowOf(ds);
     if (sc.kind === "daily") return (sc.off || []).indexOf(w) < 0;
+    var ex = dateAcadOf(ds);
+    if (ex) return ex.hw.indexOf(sid) >= 0;            // 예외 날은 그날 숙제 목록만
     return hwRequiredOnWeekday(sid, w);
   }
   function acadName(sid){ return ACAD_NAME[sid] || subjName(sid); }
@@ -806,13 +861,25 @@
     }
     return out;
   }
-  function academyOf(ds){ return acadNamesOn(dowOf(ds), false); }   // 그날 등원하는 학원
-  function homeworkOf(ds){ return acadNamesOn(dowOf(ds), true); }   // 그날 해야 하는 학원 숙제
-  function homeworkWeekLine(){
-    var parts = [];
-    for (var w = 0; w < 7; w++){
-      var names = acadNamesOn(w, true);
-      if (names.length) parts.push(WD[w] + " " + names.join("·"));
+  function academyOf(ds){                                        // 그날 등원하는 학원
+    var ex = dateAcadOf(ds);
+    return ex ? ex.attend.map(acadName) : acadNamesOn(dowOf(ds), false);
+  }
+  function homeworkOf(ds){                                       // 그날 해야 하는 학원 숙제
+    var ex = dateAcadOf(ds);
+    return ex ? ex.hw.map(acadName) : acadNamesOn(dowOf(ds), true);
+  }
+  function weekStartMonday(ds){ return addDays(ds, -((dowOf(ds) + 6) % 7)); }   // 그 주 월요일
+  function weekDatesOf(ds){
+    var mon = weekStartMonday(ds), out = [];
+    for (var i = 0; i < 7; i++) out.push(addDays(mon, i));
+    return out;
+  }
+  function homeworkWeekLine(){                                    // 이번 주(월~일) 숙제 한 줄
+    var dates = weekDatesOf(TODAY), parts = [];
+    for (var i = 0; i < 7; i++){
+      var names = homeworkOf(dates[i]);
+      if (names.length) parts.push(WD[dowOf(dates[i])] + " " + names.join("·"));
     }
     return parts.join(" / ");
   }
@@ -1375,21 +1442,17 @@
   }
 
   function renderAcademy(){
-    var w = dowOf(TODAY);
     var todayAcad = academyOf(TODAY);
     var now = $("#acadNow");
     now.textContent = todayAcad.length ? "오늘 학원: " + todayAcad.join(" · ") : "오늘은 학원 없는 날";
     now.classList.toggle("off", todayAcad.length === 0);
 
     var html = "";
-    for (var d = 1; d <= 7; d++){
-      var wd = d % 7;            // 월(1) … 토(6), 일(0)
-      var names = [];
-      for (var i = 0; i < SUBJECT_IDS.length; i++){
-        var sc = SCHEDULE[SUBJECT_IDS[i]];
-        if (sc && sc.kind === "hw" && sc.attend.indexOf(wd) >= 0) names.push(acadName(SUBJECT_IDS[i]));
-      }
-      var isToday = wd === w;
+    var dates = weekDatesOf(TODAY);     // 이번 주 월요일~일요일 (날짜별 예외 반영)
+    for (var d = 0; d < 7; d++){
+      var ds = dates[d], wd = dowOf(ds);
+      var names = academyOf(ds);
+      var isToday = ds === TODAY;
       html += '<div class="aday' + (isToday ? " today" : "") + '"' + (isToday ? ' aria-current="date"' : "") + ">" +
               '<span class="adw">' + WD[wd] + "</span>" +
               '<span class="ads' + (names.length ? "" : " none") + '">' + (names.length ? names.map(esc).join("·<wbr>") : "–") + "</span></div>";
