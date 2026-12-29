@@ -223,6 +223,7 @@
   .diempty{font-size:11.5px;color:var(--ink2);margin-top:5px;font-weight:600}
   .diremain{font-size:11px;color:var(--ink2);margin-top:6px;font-weight:600;word-break:keep-all}
   .ditime{font-size:10.5px;color:var(--ink2);margin-top:5px;font-weight:700}
+  .dibook{font-size:11px;font-weight:800;color:var(--ink);margin-top:6px;background:var(--sky-s);border-radius:10px;padding:5px 9px;word-break:break-word}
   .thumbs{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
   .thumb{width:44px;height:44px;padding:0;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:none;cursor:pointer}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -312,6 +313,9 @@
   .weekitem{display:inline-flex;align-items:baseline;gap:4px;font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap}
   .weekitem b{font-family:"Jua",sans-serif;font-size:11px;font-weight:400;color:var(--pink-d)}
   .weeknote{font-size:10px;font-weight:700;color:var(--ink2);margin-top:7px;padding:0 2px;line-height:1.45;word-break:keep-all}
+  .weekitem.hl{background:var(--mint-s);color:var(--mint-d);border-radius:999px;padding:1px 7px}
+  .weekitem.hl b{color:var(--mint-d)}
+  .weekempty{font-size:11px;font-weight:700;color:var(--ink2);padding-top:3px}
 
   .cards{display:grid;gap:12px;margin-top:11px;min-width:0}
   .grp{display:grid;gap:7px;min-width:0}
@@ -381,6 +385,18 @@
   .sbtn.check{color:var(--mint-d);border-color:var(--mint-line);background:var(--card)}
   .sbtn.check.on{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 2px 8px rgba(122,215,174,.42)}
   .sbtn:active{transform:scale(.95)}
+  .scard.nophoto .l2 .sbtn.check{margin-left:auto}
+  /* 책읽기 — 사진 대신 오늘 읽은 책 제목 */
+  .bookrow{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+  .booklab{flex:none;font-size:13px;line-height:1}
+  .bookinput{
+    flex:1;min-width:0;width:100%;font:inherit;font-size:12.5px;font-weight:800;
+    color:var(--ink);background:var(--card);
+    border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;
+  }
+  .bookinput::placeholder{color:var(--ink2);font-weight:700;opacity:.72}
+  .bookinput:focus{outline:none;border-color:var(--pink)}
+  .done .bookinput{border-color:var(--mint-line);background:var(--card)}
 
   .foot{font-size:10px;font-weight:700;color:var(--ink2);margin-top:12px;text-align:center}
   .foot button{
@@ -598,10 +614,10 @@
       <p class="weeknote">12/28(월)~12/31(목) 이번 주만 다른 시간표 · 1/1(금)은 출국일</p>
     </section>
 
-    <section class="card week" aria-labelledby="weekTitle">
+    <section class="card week" aria-labelledby="miraeWeekTitle">
       <div class="cardhead">
-        <h2 class="st" id="weekTitle">1/11(월)~1/31(일) 주간 일정표</h2>
-        <span class="weektag">매주 반복</span>
+        <h2 class="st" id="miraeWeekTitle">1/1(금)~1/10(일) 일정표</h2>
+        <span class="weektag">미래인재</span>
       </div>
       <div class="weeklist">
         <div class="weekrow">
@@ -643,8 +659,63 @@
             <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
           </div>
         </div>
+        <div class="weekrow">
+          <span class="weekd">토</span>
+          <div class="weekitems"><span class="weekempty">일정 없음</span></div>
+        </div>
       </div>
-      <p class="weeknote">토요일은 일정 없음 · 1/11(월)~1/31(일) 매주 같은 시간표</p>
+      <p class="weeknote">5시 20분까지 육교에 셔틀탑승준비 · 1/1(금)~1/4(월) 오이타 가족여행 · 토요일은 일정 없음</p>
+    </section>
+
+    <section class="card week" aria-labelledby="repeatWeekTitle">
+      <div class="cardhead">
+        <h2 class="st" id="repeatWeekTitle">1/11(월)~1/31(일) 주간 일정표</h2>
+        <span class="weektag">3주 반복</span>
+      </div>
+      <div class="weeklist">
+        <div class="weekrow">
+          <span class="weekd">월</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>09:00~10:30</b> 마술</span>
+            <span class="weekitem"><b>15:00~15:50</b> 운동</span>
+            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">화</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>15:30~17:30</b> 국어</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">수</span>
+          <div class="weekitems">
+            <span class="weekitem hl"><b>10:00~12:00</b> 공부</span>
+            <span class="weekitem"><b>14:30~15:30</b> 예능</span>
+            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">목</span>
+          <div class="weekitems">
+            <span class="weekitem"><b>13:00~14:40</b> 남은거</span>
+            <span class="weekitem"><b>18:00</b> 운동</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">금</span>
+          <div class="weekitems">
+            <span class="weekitem hl"><b>10:00~12:00</b> 공부</span>
+            <span class="weekitem"><b>14:30~15:30</b> 예능</span>
+            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+          </div>
+        </div>
+        <div class="weekrow">
+          <span class="weekd">토</span>
+          <div class="weekitems"><span class="weekempty">일정 없음</span></div>
+        </div>
+      </div>
+      <p class="weeknote">5시 20분까지 육교에 셔틀탑승준비 · 토요일은 일정 없음 · 1/11(월)~1/31(일) 3주 반복</p>
     </section>
   </div>
 
@@ -720,16 +791,23 @@
   var VAC_END   = "2027-01-31";
   var DEFAULT_MSG = "우리 아들, 오늘도 하나씩 해냈구나!\n엄마는 네가 오래오래 꾸준한 사람이 되길 바라. 💛";
 
-  /* 과목 id 는 저장 기록(study_day_*·study_time_*·study_photo_*)과 이어지도록
-     재번호하지 않고 유지한다. 2026-12-29 한국사(id 3)를 빼서 5과목이 되었다. */
+  /* 과목 id 는 저장 기록(study_day_*·study_time_*·study_photo_*·study_book_*)과 이어지도록
+     재번호하지 않고 유지한다. 2026-12-29 한국사(id 3)를 빼서 5과목이 되었다가,
+     같은 날 스토리한국사(id 7)를 더해 6과목이 되었다(옛 id 3 기록과 섞이지 않게 새 번호). */
   var SUBJECTS = [
     {id:1, name:"구몬하기", short:"국어·수학·한자", link:""},
     {id:2, name:"닥터정",   short:"영어 · 전날 숙제", link:""},
     {id:4, name:"책읽기",   short:"1일 1책",        link:""},
     {id:5, name:"수학",     short:"수·금 · 전날 숙제", link:""},
-    {id:6, name:"문예원",   short:"국어 · 일요일 숙제", link:""}
+    {id:6, name:"문예원",   short:"국어 · 일요일 숙제", link:""},
+    {id:7, name:"스토리한국사", short:"매일 1~2강 듣기", link:"https://primary.ebs.co.kr/course/series/list?seriesId=S00112"}
   ];
   var SUBJECT_IDS = SUBJECTS.map(function(s){ return s.id; });
+  /* 사진 인증을 쓰지 않는 과목 — 구몬(1)·책읽기(4)·스토리한국사(7).
+     책읽기는 사진 대신 제목을 적고, 스토리한국사는 강의 링크로 듣는다. */
+  var NO_PHOTO_IDS = [1, 4, 7];
+  var BOOK_ID = 4;
+  function allowsPhoto(sid){ return NO_PHOTO_IDS.indexOf(sid) < 0; }
 
   var WD = ["일","월","화","수","목","금","토"];
 
@@ -741,7 +819,8 @@
     2: {kind:"hw",    attend:[1,3,5], note:"영어 · 월·수·금 등원"},
     4: {kind:"daily", off:[],         note:"1일 1책 · 매일"},
     5: {kind:"hw",    attend:[3,5],   note:"수학 · 수·금 등원"},
-    6: {kind:"hw",    attend:[2], hwOn:[0], note:"국어 · 화요일 등원 · 일요일 숙제"}
+    6: {kind:"hw",    attend:[2], hwOn:[0], note:"국어 · 화요일 등원 · 일요일 숙제"},
+    7: {kind:"daily", off:[],         note:"EBS 매일 쉬운 스토리 한국사 · 매일 1~2강 듣기"}
   };
 
   /* 과목 id → 학원 이름 (학원 일정 표시용) */
@@ -761,6 +840,7 @@
   var K = {
     day:   function(d){ return "study_day_" + d; },
     photo: function(d,id){ return "study_photo_" + d + "_" + id; },
+    book:  function(d){ return "study_book_" + d; },
     time:  function(d,id){ return "study_time_" + d + "_" + id; },
     timer: function(d,id){ return "study_timer_" + d + "_" + id; },
     total: "study_game_total",
@@ -976,6 +1056,16 @@
   function photoOf(date, id){
     try { return localStorage.getItem(K.photo(date, id)) || ""; }
     catch(e){ return ""; }
+  }
+  function bookOf(date){
+    try { return localStorage.getItem(K.book(date)) || ""; }
+    catch(e){ return ""; }
+  }
+  function saveBook(date, v){
+    try {
+      if (v && v.replace(/\s/g, "")) localStorage.setItem(K.book(date), v);
+      else localStorage.removeItem(K.book(date));
+    } catch(e){}
   }
   function getLinks(){
     var o = store.json(K.links, {});
@@ -1324,7 +1414,7 @@
       var thumbs = "";
       for (var j = 0; j < rec.d.length; j++){
         var pid = rec.d[j];
-        if (!hasPhoto(ds, pid)) continue;
+        if (!allowsPhoto(pid) || !hasPhoto(ds, pid)) continue;
         var src = photoOf(ds, pid);
         if (!src) continue;
         thumbs += '<button type="button" class="thumb" data-photo="' + ds + "_" + pid + '" aria-label="' +
@@ -1332,6 +1422,8 @@
       }
       if (thumbs) body += '<div class="thumbs">' + thumbs + "</div>";
     }
+    var bookTitle = bookOf(ds).replace(/^\s+|\s+$/g, "");
+    if (bookTitle) body += '<p class="dibook">📖 ' + esc(bookTitle) + "</p>";
     $("#diBody").innerHTML = body;
   }
 
@@ -1361,7 +1453,8 @@
     var src = photoOf(TODAY, sid);
     var pill = timePill(sid);
 
-    var h = '<article class="scard' + (done ? " done" : "") + '" data-sid="' + sid + '">';
+    var noPhoto = !allowsPhoto(sid);
+    var h = '<article class="scard' + (done ? " done" : "") + (noPhoto ? " nophoto" : "") + '" data-sid="' + sid + '">';
     h += '<div class="l1">';
     h += '<span class="snum">' + (done ? "✓" : subjNo(sid)) + "</span>";
     h += '<span class="sname">' + esc(subj.name) + "</span>";
@@ -1371,10 +1464,18 @@
     h += "</div>";
     h += '<div class="l2">';
     h += '<button class="' + pill.cls + '" type="button" data-time aria-label="' + esc(subj.name) + ' 예상·실제 시간">' + pill.html + "</button>";
-    if (src) h += '<button class="sbtn photo has" type="button" data-thumb aria-label="' + esc(subj.name) + ' 인증 사진 보기"><img src="' + src + '" alt=""></button>';
-    else h += '<button class="sbtn photo" type="button" data-photo-pick aria-label="' + esc(subj.name) + ' 사진 인증">📷</button>';
+    if (!noPhoto){
+      if (src) h += '<button class="sbtn photo has" type="button" data-thumb aria-label="' + esc(subj.name) + ' 인증 사진 보기"><img src="' + src + '" alt=""></button>';
+      else h += '<button class="sbtn photo" type="button" data-photo-pick aria-label="' + esc(subj.name) + ' 사진 인증">📷</button>';
+    }
     h += '<button class="sbtn check' + (done ? " on" : "") + '" type="button" data-check>' + (done ? "✓ 완료" : "완료") + "</button>";
     h += "</div>";
+    if (sid === BOOK_ID){
+      h += '<label class="bookrow">' +
+           '<span class="booklab" aria-hidden="true">📖</span>' +
+           '<input class="bookinput" type="text" data-book="' + TODAY + '" value="' + esc(bookOf(TODAY)) + '" placeholder="오늘 읽은 책 제목" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="오늘 읽은 책 제목">' +
+           "</label>";
+    }
     h += "</article>";
     return h;
   }
@@ -1528,6 +1629,7 @@
 
   /* ================= 사진 ================= */
   function pickPhoto(sid){
+    if (!allowsPhoto(sid)) return;
     pendingSid = sid;
     var input = $("#fileInput");
     try { input.value = ""; } catch(e){}
@@ -1564,6 +1666,15 @@
       reader.readAsDataURL(file);
     });
   }
+
+  /* 책읽기 제목 — 입력하는 대로 그 날짜에 저장 */
+  document.addEventListener("input", function(ev){
+    var t = ev.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-book")) return;
+    var ds = t.getAttribute("data-book");
+    saveBook(ds, t.value);
+    if (ds === selDate) renderDayInfo();
+  });
 
   $("#fileInput").addEventListener("change", function(e){
     var file = e.target.files && e.target.files[0];
