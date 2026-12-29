@@ -305,7 +305,7 @@
   /* 주간 일정표 (이번 주 · 1/11~1/31) */
   .week h2.st{font-size:14.5px;line-height:1.3;flex-wrap:wrap}
   .weektag{font-family:"Jua",sans-serif;font-size:10.5px;color:var(--pink-d);background:var(--pink-s);border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
-  .week.thisweek .weektag{color:var(--mint-d);background:var(--mint-s)}
+  .thisweek .weektag{color:var(--mint-d);background:var(--mint-s)}
   .weeklist{display:grid;gap:6px;margin-top:9px}
   .weekrow{display:flex;align-items:flex-start;gap:8px;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:7px 9px;min-width:0}
   .weekd{flex:none;width:25px;height:25px;border-radius:50%;background:var(--pink-s);color:var(--pink-d);font-family:"Jua",sans-serif;font-size:13px;line-height:1;display:grid;place-items:center}
@@ -316,6 +316,20 @@
   .weekitem.hl{background:var(--mint-s);color:var(--mint-d);border-radius:999px;padding:1px 7px}
   .weekitem.hl b{color:var(--mint-d)}
   .weekempty{font-size:11px;font-weight:700;color:var(--ink2);padding-top:3px}
+
+  /* 일정표 기간 탭 — 한 번에 한 장만 보이게 */
+  .weektabs{display:flex;gap:5px;min-width:0}
+  .wtab{
+    flex:1;min-width:0;min-height:44px;padding:0 4px;
+    display:flex;align-items:center;justify-content:center;
+    font:inherit;font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap;
+    border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card2);color:var(--ink2);cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .wtab[aria-selected="true"]{background:var(--pink-s);border-color:var(--pink-x);color:var(--pink-d);box-shadow:0 2px 6px rgba(228,150,180,.18)}
+  .wtab:active{transform:scale(.96)}
+  .weekpane{margin-top:10px}
 
   .cards{display:grid;gap:12px;margin-top:11px;min-width:0}
   .grp{display:grid;gap:7px;min-width:0}
@@ -576,146 +590,151 @@
       </div>
     </section>
 
-    <section class="card week thisweek" aria-labelledby="thisWeekTitle">
-      <div class="cardhead">
-        <h2 class="st" id="thisWeekTitle">이번 주 일정 (12/28~12/31)</h2>
-        <span class="weektag">이번 주만</span>
+    <section class="card week" aria-label="주간 일정표">
+      <div class="weektabs" role="tablist" aria-label="일정표 기간 선택">
+        <button type="button" class="wtab" role="tab" id="wtab1" data-week="w1" aria-controls="weekPane1" aria-selected="true" tabindex="0" aria-label="12월 28일~31일 일정 보기">12/28~31</button>
+        <button type="button" class="wtab" role="tab" id="wtab2" data-week="w2" aria-controls="weekPane2" aria-selected="false" tabindex="-1" aria-label="1월 1일~10일 일정 보기">1/1~10</button>
+        <button type="button" class="wtab" role="tab" id="wtab3" data-week="w3" aria-controls="weekPane3" aria-selected="false" tabindex="-1" aria-label="1월 11일~31일 일정 보기">1/11~31</button>
       </div>
-      <div class="weeklist">
-        <div class="weekrow">
-          <span class="weekd">월</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>9:00~10:30</b> 마술</span>
-            <span class="weekitem"><b>2:00~3:30</b> 닥터정</span>
-            <span class="weekitem"><b>4:30~5:30</b> 피아노</span>
+      <div class="weekpane thisweek" role="tabpanel" id="weekPane1" data-week="w1" aria-labelledby="thisWeekTitle">
+        <div class="cardhead">
+          <h2 class="st" id="thisWeekTitle">이번 주 일정 (12/28~12/31)</h2>
+          <span class="weektag">이번 주만</span>
+        </div>
+        <div class="weeklist">
+          <div class="weekrow">
+            <span class="weekd">월</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>9:00~10:30</b> 마술</span>
+              <span class="weekitem"><b>2:00~3:30</b> 닥터정</span>
+              <span class="weekitem"><b>4:30~5:30</b> 피아노</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">화</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>3:30~5:30</b> 문예원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">수</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>2:00~3:30</b> 닥터정</span>
+              <span class="weekitem"><b>6:00</b> 태권도</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">목</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>3:00~5:00</b> 수학학원</span>
+              <span class="weekitem"><b>6:00</b> 태권도</span>
+            </div>
           </div>
         </div>
-        <div class="weekrow">
-          <span class="weekd">화</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>3:30~5:30</b> 문예원</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">수</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>2:00~3:30</b> 닥터정</span>
-            <span class="weekitem"><b>6:00</b> 태권도</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">목</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>3:00~5:00</b> 수학학원</span>
-            <span class="weekitem"><b>6:00</b> 태권도</span>
-          </div>
-        </div>
+        <p class="weeknote">12/28(월)~12/31(목) 이번 주만 다른 시간표 · 1/1(금)은 출국일</p>
       </div>
-      <p class="weeknote">12/28(월)~12/31(목) 이번 주만 다른 시간표 · 1/1(금)은 출국일</p>
-    </section>
-
-    <section class="card week" aria-labelledby="miraeWeekTitle">
-      <div class="cardhead">
-        <h2 class="st" id="miraeWeekTitle">1/1(금)~1/10(일) 일정표</h2>
-        <span class="weektag">미래인재</span>
+      <div class="weekpane" role="tabpanel" id="weekPane2" data-week="w2" aria-labelledby="miraeWeekTitle" hidden>
+        <div class="cardhead">
+          <h2 class="st" id="miraeWeekTitle">1/1(금)~1/10(일) 일정표</h2>
+          <span class="weektag">미래인재</span>
+        </div>
+        <div class="weeklist">
+          <div class="weekrow">
+            <span class="weekd">월</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>09:00~10:30</b> 마술</span>
+              <span class="weekitem"><b>15:00~15:50</b> 운동</span>
+              <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">화</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
+              <span class="weekitem"><b>15:30~17:30</b> 국어</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">수</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
+              <span class="weekitem"><b>14:30~15:30</b> 예능</span>
+              <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">목</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
+              <span class="weekitem"><b>13:00~14:40</b> 남은거</span>
+              <span class="weekitem"><b>18:00</b> 운동</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">금</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
+              <span class="weekitem"><b>14:30~15:30</b> 예능</span>
+              <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">토</span>
+            <div class="weekitems"><span class="weekempty">일정 없음</span></div>
+          </div>
+        </div>
+        <p class="weeknote">5시 20분까지 육교에 셔틀탑승준비 · 1/1(금)~1/4(월) 오이타 가족여행 · 토요일은 일정 없음</p>
       </div>
-      <div class="weeklist">
-        <div class="weekrow">
-          <span class="weekd">월</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>09:00~10:30</b> 마술</span>
-            <span class="weekitem"><b>15:00~15:50</b> 운동</span>
-            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+      <div class="weekpane" role="tabpanel" id="weekPane3" data-week="w3" aria-labelledby="repeatWeekTitle" hidden>
+        <div class="cardhead">
+          <h2 class="st" id="repeatWeekTitle">1/11(월)~1/31(일) 주간 일정표</h2>
+          <span class="weektag">3주 반복</span>
+        </div>
+        <div class="weeklist">
+          <div class="weekrow">
+            <span class="weekd">월</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>09:00~10:30</b> 마술</span>
+              <span class="weekitem"><b>15:00~15:50</b> 운동</span>
+              <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">화</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>15:30~17:30</b> 국어</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">수</span>
+            <div class="weekitems">
+              <span class="weekitem hl"><b>10:00~12:00</b> 공부</span>
+              <span class="weekitem"><b>14:30~15:30</b> 예능</span>
+              <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">목</span>
+            <div class="weekitems">
+              <span class="weekitem"><b>13:00~14:40</b> 남은거</span>
+              <span class="weekitem"><b>18:00</b> 운동</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">금</span>
+            <div class="weekitems">
+              <span class="weekitem hl"><b>10:00~12:00</b> 공부</span>
+              <span class="weekitem"><b>14:30~15:30</b> 예능</span>
+              <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
+            </div>
+          </div>
+          <div class="weekrow">
+            <span class="weekd">토</span>
+            <div class="weekitems"><span class="weekempty">일정 없음</span></div>
           </div>
         </div>
-        <div class="weekrow">
-          <span class="weekd">화</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
-            <span class="weekitem"><b>15:30~17:30</b> 국어</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">수</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
-            <span class="weekitem"><b>14:30~15:30</b> 예능</span>
-            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">목</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
-            <span class="weekitem"><b>13:00~14:40</b> 남은거</span>
-            <span class="weekitem"><b>18:00</b> 운동</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">금</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>10:00~11:30</b> 미래인재</span>
-            <span class="weekitem"><b>14:30~15:30</b> 예능</span>
-            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">토</span>
-          <div class="weekitems"><span class="weekempty">일정 없음</span></div>
-        </div>
+        <p class="weeknote">5시 20분까지 육교에 셔틀탑승준비 · 토요일은 일정 없음 · 1/11(월)~1/31(일) 3주 반복</p>
       </div>
-      <p class="weeknote">5시 20분까지 육교에 셔틀탑승준비 · 1/1(금)~1/4(월) 오이타 가족여행 · 토요일은 일정 없음</p>
-    </section>
-
-    <section class="card week" aria-labelledby="repeatWeekTitle">
-      <div class="cardhead">
-        <h2 class="st" id="repeatWeekTitle">1/11(월)~1/31(일) 주간 일정표</h2>
-        <span class="weektag">3주 반복</span>
-      </div>
-      <div class="weeklist">
-        <div class="weekrow">
-          <span class="weekd">월</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>09:00~10:30</b> 마술</span>
-            <span class="weekitem"><b>15:00~15:50</b> 운동</span>
-            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">화</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>15:30~17:30</b> 국어</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">수</span>
-          <div class="weekitems">
-            <span class="weekitem hl"><b>10:00~12:00</b> 공부</span>
-            <span class="weekitem"><b>14:30~15:30</b> 예능</span>
-            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">목</span>
-          <div class="weekitems">
-            <span class="weekitem"><b>13:00~14:40</b> 남은거</span>
-            <span class="weekitem"><b>18:00</b> 운동</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">금</span>
-          <div class="weekitems">
-            <span class="weekitem hl"><b>10:00~12:00</b> 공부</span>
-            <span class="weekitem"><b>14:30~15:30</b> 예능</span>
-            <span class="weekitem"><b>17:40~19:30</b> 어학원</span>
-          </div>
-        </div>
-        <div class="weekrow">
-          <span class="weekd">토</span>
-          <div class="weekitems"><span class="weekempty">일정 없음</span></div>
-        </div>
-      </div>
-      <p class="weeknote">5시 20분까지 육교에 셔틀탑승준비 · 토요일은 일정 없음 · 1/11(월)~1/31(일) 3주 반복</p>
     </section>
   </div>
 
@@ -1311,6 +1330,30 @@
     if (dm && !dm.firstChild) dm.innerHTML = mascotSVG("party", true);
   }
 
+  /* ================= 일정표 기간(한 번에 한 장만) ================= */
+  /* 지금 고른 날짜(selDate)가 속한 기간의 일정표 1장만 보여 준다.
+     ~12/31 → w1(12/28~31) · 1/1~1/10 → w2(미래인재) · 1/11~ → w3(1/11~31 3주 반복) */
+  var WEEKS = ["w1", "w2", "w3"];
+  function weekKeyOf(ds){
+    if (ds <= "2026-12-31") return "w1";
+    if (ds <= "2027-01-10") return "w2";
+    return "w3";
+  }
+  function showWeek(key){
+    if (WEEKS.indexOf(key) < 0) key = "w1";
+    var tabs = document.querySelectorAll(".wtab[data-week]");
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute("data-week") === key;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    var panes = document.querySelectorAll(".weekpane[data-week]");
+    for (var j = 0; j < panes.length; j++){
+      panes[j].hidden = panes[j].getAttribute("data-week") !== key;
+    }
+  }
+  function syncWeekToSel(){ showWeek(weekKeyOf(selDate)); }
+
   /* ================= 달력 ================= */
   var MONTHS = [{y:2026, m:12}, {y:2027, m:1}];
 
@@ -1320,6 +1363,7 @@
     if (selDate.slice(0, 7) !== y + "-" + pad2(m)) selDate = isoDate(y, m, 1);
     renderCalendar();
     renderDayInfo();
+    syncWeekToSel();
     saveView();
   }
   function saveView(){
@@ -1903,6 +1947,9 @@
     /* 시트 닫기 */
     if ((el = t.closest("[data-close]"))){ closeSheet(); return; }
 
+    /* 일정표 기간 탭 */
+    if ((el = t.closest(".wtab[data-week]"))){ showWeek(el.getAttribute("data-week")); return; }
+
     /* 게임시간 사용 */
     if ((el = t.closest("[data-spend]"))){
       var v = el.getAttribute("data-spend");
@@ -1924,6 +1971,7 @@
       selDate = el.getAttribute("data-date");
       renderCalendar();
       renderDayInfo();
+      syncWeekToSel();
       saveView();
       return;
     }
@@ -2036,6 +2084,17 @@
   });
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape" && $("#sheet").classList.contains("show")) closeSheet();
+    var kt = ev.target;
+    if (kt && kt.closest && kt.closest(".weektabs") && (ev.key === "ArrowRight" || ev.key === "ArrowLeft" || ev.key === "Home" || ev.key === "End")){
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".wtab[data-week]"));
+      var ci = tabs.indexOf(kt);
+      if (ci >= 0){
+        var ni = ev.key === "ArrowRight" ? (ci + 1) % tabs.length : (ev.key === "ArrowLeft" ? (ci - 1 + tabs.length) % tabs.length : (ev.key === "Home" ? 0 : tabs.length - 1));
+        ev.preventDefault();
+        showWeek(tabs[ni].getAttribute("data-week"));
+        tabs[ni].focus();
+      }
+    }
   });
 
   /* ================= 날짜 넘어감 ================= */
@@ -2045,6 +2104,7 @@
       TODAY = now;
       selDate = now;
       renderAll();
+      syncWeekToSel();
     }
   }
   setInterval(checkDay, 30000);
@@ -2068,6 +2128,7 @@
 
     renderAll();
     syncTotal();
+    syncWeekToSel();
   })();
 })();
 </script>
