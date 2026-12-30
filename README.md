@@ -46,9 +46,10 @@ tools/make_moving_icons.py  아이콘 PNG 생성(Pillow) 스크립트
 
 ```
 study.html                게임시간 / 공부 달력·엄마의 한마디 / 오늘 할 공부 3단, 6과목·요일별 구분,
-                          예상·실제 시간 타이머, 사진 인증(닥터정·수학·문예원), 책읽기 제목 입력
+                          예상·실제 시간 타이머, 사진 인증(닥터정·수학·문예원), 책읽기 제목 입력,
+                          스토리한국사 EBS 초등 ①·②편 직통(매일 1강)·오늘 들은 강 진도(study_hist_ep_*)
 manifest-study.json       이 페이지 전용 매니페스트 (start_url = ./study.html, standalone)
-sw-study.js               이 페이지 전용 서비스 워커 (study-shell-v7 · scope: ./study.html)
+sw-study.js               이 페이지 전용 서비스 워커 (study-shell-v8 · scope: ./study.html)
 assets/study-icon-*.png   몽글이 얼굴 아이콘 180 / 192 / 512 / maskable-512
 tools/make_study_icons.py 아이콘 PNG 생성(Pillow) 스크립트
 ```

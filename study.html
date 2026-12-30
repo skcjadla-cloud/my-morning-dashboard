@@ -411,6 +411,30 @@
   .bookinput::placeholder{color:var(--ink2);font-weight:700;opacity:.72}
   .bookinput:focus{outline:none;border-color:var(--pink)}
   .done .bookinput{border-color:var(--mint-line);background:var(--card)}
+  /* 스토리한국사 — EBS ①·②편 직통 버튼과 오늘 들은 강 입력 */
+  .histrow{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+  .hbtn{
+    flex:none;display:inline-flex;align-items:center;
+    font:inherit;font-size:11px;font-weight:800;line-height:1;
+    padding:8px 10px;border-radius:999px;border:1.5px solid var(--pink-x);
+    background:var(--pink-s);color:var(--pink-d);text-decoration:none;white-space:nowrap;
+  }
+  .hbtn:active{transform:scale(.95)}
+  .epbox{
+    margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 9px;
+    font-size:11px;font-weight:800;line-height:1;color:var(--ink2);
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+  }
+  .epnum{
+    width:28px;padding:0;border:0;background:transparent;text-align:center;
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;line-height:1.2;color:var(--pink-d);
+  }
+  .epnum::placeholder{color:var(--ink2);opacity:.55}
+  .epbox:focus-within{border-color:var(--pink)}
+  .epbox.has{background:var(--mint-s);border-color:var(--mint-line);color:var(--mint-d)}
+  .epbox.has .epnum{color:var(--mint-d)}
+  .ephint{font-size:10.5px;font-weight:700;color:var(--ink2);margin-top:6px;padding:0 2px;word-break:keep-all}
+  .ephint b{color:var(--pink-d);font-weight:800}
 
   .foot{font-size:10px;font-weight:700;color:var(--ink2);margin-top:12px;text-align:center}
   .foot button{
@@ -819,9 +843,14 @@
     {id:4, name:"책읽기",   short:"1일 1책",        link:""},
     {id:5, name:"수학",     short:"수·금 · 전날 숙제", link:""},
     {id:6, name:"문예원",   short:"국어 · 일요일 숙제", link:""},
-    {id:7, name:"스토리한국사", short:"매일 1~2강 듣기", link:"https://primary.ebs.co.kr/course/series/list?seriesId=S00112"}
+    {id:7, name:"스토리한국사", short:"매일 1강 듣기", link:"https://primary.ebs.co.kr/course/view?courseId=100007163&left=series", link2:"https://primary.ebs.co.kr/course/view?courseId=100007164&left=series"}
   ];
   var SUBJECT_IDS = SUBJECTS.map(function(s){ return s.id; });
+  /* 스토리한국사(7) — EBS 초등 「매일 쉬운 스토리 한국사」 이상윤 선생님.
+     link = ①편(1~30강), link2 = ②편(1~30강) 직통. 오늘 들은 강 번호는 ①편 1~30 → ②편 31~60 으로 이어 센다. */
+  var HIST_ID = 7;
+  var HIST_PER = 30;
+  var HIST_MAX = 60;
   /* 사진 인증을 쓰지 않는 과목 — 구몬(1)·책읽기(4)·스토리한국사(7).
      책읽기는 사진 대신 제목을 적고, 스토리한국사는 강의 링크로 듣는다. */
   var NO_PHOTO_IDS = [1, 4, 7];
@@ -839,7 +868,7 @@
     4: {kind:"daily", off:[],         note:"1일 1책 · 매일"},
     5: {kind:"hw",    attend:[3,5],   note:"수학 · 수·금 등원"},
     6: {kind:"hw",    attend:[2], hwOn:[0], note:"국어 · 화요일 등원 · 일요일 숙제"},
-    7: {kind:"daily", off:[],         note:"EBS 매일 쉬운 스토리 한국사 · 매일 1~2강 듣기"}
+    7: {kind:"daily", off:[],         note:"EBS 매일 쉬운 스토리 한국사 · 매일 1강 듣기"}
   };
 
   /* 과목 id → 학원 이름 (학원 일정 표시용) */
@@ -860,6 +889,7 @@
     day:   function(d){ return "study_day_" + d; },
     photo: function(d,id){ return "study_photo_" + d + "_" + id; },
     book:  function(d){ return "study_book_" + d; },
+    hist:  function(d){ return "study_hist_ep_" + d; },
     time:  function(d,id){ return "study_time_" + d + "_" + id; },
     timer: function(d,id){ return "study_timer_" + d + "_" + id; },
     total: "study_game_total",
@@ -1086,6 +1116,42 @@
       else localStorage.removeItem(K.book(date));
     } catch(e){}
   }
+  /* ================= 스토리한국사 진도 (오늘 들은 강) ================= */
+  function histEpOf(date){
+    var v = parseInt(store.get(K.hist(date), ""), 10);
+    return (isFinite(v) && v >= 1) ? Math.min(HIST_MAX, v) : 0;
+  }
+  function saveHistEp(date, v){
+    try {
+      if (v >= 1) store.set(K.hist(date), String(Math.min(HIST_MAX, Math.round(v))));
+      else store.del(K.hist(date));
+    } catch(e){}
+  }
+  function histMax(){                      // 지금까지 이어 온 가장 높은 강 (1~60)
+    var max = 0;
+    try {
+      var prefix = "study_hist_ep_";
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(prefix) !== 0) continue;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k.slice(prefix.length))) continue;
+        var v = parseInt(localStorage.getItem(k), 10);
+        if (isFinite(v) && v > max) max = Math.min(HIST_MAX, v);
+      }
+    } catch(e){}
+    return max;
+  }
+  function histLabel(ep){                  // 1~30 → ①편 n강 · 31~60 → ②편 n강
+    if (!ep) return "";
+    return ep > HIST_PER ? "②편 " + (ep - HIST_PER) + "강" : "①편 " + ep + "강";
+  }
+  function histNextEp(){ var d = histMax(); return d >= HIST_MAX ? 0 : d + 1; }
+  function histHintHtml(){
+    var d = histMax();
+    if (d >= HIST_MAX) return "①·②편 60강 완주! 정말 대단해 🎉";
+    return "지금까지 " + d + "강 · 다음 <b>" + histLabel(d + 1) + "</b>";
+  }
+
   function getLinks(){
     var o = store.json(K.links, {});
     return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
@@ -1468,6 +1534,8 @@
     }
     var bookTitle = bookOf(ds).replace(/^\s+|\s+$/g, "");
     if (bookTitle) body += '<p class="dibook">📖 ' + esc(bookTitle) + "</p>";
+    var hEp = histEpOf(ds);
+    if (hEp) body += '<p class="dibook">📺 스토리한국사 ' + histLabel(hEp) + "</p>";
     $("#diBody").innerHTML = body;
   }
 
@@ -1503,7 +1571,8 @@
     h += '<span class="snum">' + (done ? "✓" : subjNo(sid)) + "</span>";
     h += '<span class="sname">' + esc(subj.name) + "</span>";
     h += '<span class="ssub">' + esc(subj.short) + "</span>";
-    if (url) h += '<a class="sgo" data-link href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">▶ 인강</a>';
+    if (sid === HIST_ID) { /* 스토리한국사는 카드 안 histrow 의 ①·②편 버튼이 링크를 맡는다 */ }
+    else if (url) h += '<a class="sgo" data-link href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">▶ 인강</a>';
     else h += '<button class="sgo off" type="button" data-editlink>＋ 인강</button>';
     h += "</div>";
     h += '<div class="l2">';
@@ -1514,6 +1583,7 @@
     }
     h += '<button class="sbtn check' + (done ? " on" : "") + '" type="button" data-check>' + (done ? "✓ 완료" : "완료") + "</button>";
     h += "</div>";
+    if (sid === HIST_ID) h += histRowHtml(subj, url);
     if (sid === BOOK_ID){
       h += '<label class="bookrow">' +
            '<span class="booklab" aria-hidden="true">📖</span>' +
@@ -1521,6 +1591,24 @@
            "</label>";
     }
     h += "</article>";
+    return h;
+  }
+
+  /* 스토리한국사 카드 안 — EBS ①편·②편 직통 버튼과 오늘 들은 강 입력 */
+  function histRowHtml(subj, url){
+    var ep = histEpOf(TODAY);
+    var next = histNextEp();
+    var p1 = url || subj.link || "";
+    var p2 = subj.link2 || "";
+    var h = '<div class="histrow">';
+    if (p1) h += '<a class="hbtn" data-link href="' + esc(p1) + '" target="_blank" rel="noopener noreferrer" aria-label="EBS 매일 쉬운 스토리 한국사 ①편 강의 보기">▶ ①편</a>';
+    if (p2) h += '<a class="hbtn" data-link href="' + esc(p2) + '" target="_blank" rel="noopener noreferrer" aria-label="EBS 매일 쉬운 스토리 한국사 ②편 강의 보기">▶ ②편</a>';
+    h += '<label class="epbox' + (ep ? " has" : "") + '">' +
+         '<span>오늘</span>' +
+         '<input class="epnum" type="text" inputmode="numeric" maxlength="2" autocomplete="off" enterkeyhint="done" data-hist="' + TODAY + '" value="' + (ep || "") + '" placeholder="' + (next || "–") + '" aria-label="오늘 들은 스토리한국사 강 번호 (①편 1~30, ②편 31~60)">' +
+         '<span>강</span></label>';
+    h += "</div>";
+    h += '<p class="ephint" data-hist-info>' + histHintHtml() + "</p>";
     return h;
   }
 
@@ -1718,6 +1806,31 @@
     var ds = t.getAttribute("data-book");
     saveBook(ds, t.value);
     if (ds === selDate) renderDayInfo();
+  });
+
+  /* 스토리한국사 — 오늘 들은 강 번호(①편 1~30 · ②편 31~60)를 입력하는 대로 그 날짜에 저장 */
+  document.addEventListener("input", function(ev){
+    var t = ev.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-hist")) return;
+    var ds = t.getAttribute("data-hist");
+    var digits = String(t.value).replace(/[^0-9]/g, "");
+    if (digits !== t.value) t.value = digits;
+    var v = parseInt(digits, 10);
+    if (!isFinite(v) || v < 1) v = 0;
+    saveHistEp(ds, v);
+    var box = t.closest(".epbox");
+    if (box) box.classList.toggle("has", v >= 1);
+    var card = t.closest(".scard");
+    var info = card ? card.querySelector("[data-hist-info]") : null;
+    if (info) info.innerHTML = histHintHtml();
+    t.setAttribute("placeholder", String(histNextEp() || "–"));
+    if (ds === selDate) renderDayInfo();
+  });
+  document.addEventListener("focusout", function(ev){
+    var t = ev.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-hist")) return;
+    var v = histEpOf(t.getAttribute("data-hist"));
+    t.value = v ? String(v) : "";
   });
 
   $("#fileInput").addEventListener("change", function(e){
