@@ -114,6 +114,44 @@ a{color:inherit}
 .pbar{height:3px;background:rgba(227,213,187,.55)}
 .pbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#B9A3E4,#8B72C6);transition:width .45s ease}
 
+/* ── 탭 바: 매일 기사 · 생각 확장 ───────────────────────────── */
+.tabbar{padding-top:clamp(14px,2.4vw,22px)}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  width:100%;max-width:460px;margin:0 auto;padding:5px;
+  background:linear-gradient(180deg,rgba(255,252,244,.94),rgba(250,245,234,.94));
+  border:1px solid var(--line);border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), var(--shadow-sm);
+}
+.tab{
+  appearance:none;-webkit-appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;min-width:0;padding:0 12px;margin:0;
+  border:1px solid transparent;border-radius:999px;
+  background:transparent;color:var(--ink-2);
+  font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  white-space:nowrap;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.65)}
+.tab[aria-selected="true"]{
+  background:linear-gradient(170deg,#FFFDF8 0%,#F5EEFB 100%);
+  border-color:var(--lav-line);color:var(--lav-deep);
+  box-shadow:0 6px 14px rgba(122,98,62,.10);
+}
+.tab-count{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:22px;padding:0 7px;border-radius:999px;
+  font-size:11.5px;font-weight:850;font-variant-numeric:tabular-nums;
+  letter-spacing:0;line-height:1;
+  background:#F2E9DB;border:1px solid #E6D9C2;color:#7C6E5A;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.tab[aria-selected="true"] .tab-count{background:var(--lav-deep);border-color:var(--lav-deep);color:#fff}
+.tabpanel[hidden]{display:none}
+#latest, #talk, #topics, #archive{scroll-margin-top:calc(var(--safe-t) + 76px)}
+.tabbar + .tabpanel .hero{padding-top:clamp(18px,3vw,30px)}
+
 /* ── 히어로 ─────────────────────────────────────────────── */
 .hero{padding:clamp(26px,4.4vw,46px) 0 clamp(18px,2.6vw,26px)}
 .hero-eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
@@ -200,6 +238,7 @@ a{color:inherit}
 .btn--talked[aria-pressed="true"] .ico{transform:scale(1.12)}
 .btn--quiet{background:transparent;border-color:transparent;color:var(--ink-2);padding:11px 8px}
 .btn--quiet:hover{background:rgba(255,255,255,.6);border-color:var(--line)}
+.btn[hidden]{display:none}
 
 /* 질문 패널 */
 .hero-q{
@@ -591,7 +630,8 @@ a{color:inherit}
   .result-line{font-size:11.5px}
 }
 @media print{
-  .topbar,.filters,.searchbox,.totop,.toast,.hero-actions,.mini-talked,.q-copy,.result-line .clear-talked,.lightbox{display:none !important}
+  .topbar,.tabbar,.filters,.searchbox,.totop,.toast,.hero-actions,.mini-talked,.q-copy,.result-line .clear-talked,.lightbox{display:none !important}
+  .tabpanel[hidden]{display:block !important}
   .map-btn{cursor:auto;box-shadow:none}
   .talk-card{box-shadow:none;break-inside:avoid}
   body{background:#fff}
@@ -632,7 +672,21 @@ a{color:inherit}
   <div class="pbar" aria-hidden="true"><span id="progressBar"></span></div>
 </header>
 
-<main id="main">
+<main id="main" data-tab="daily">
+  <nav class="tabbar wrap" aria-label="뉴스 보기 전환">
+    <div class="tabs" role="tablist" aria-label="뉴스 보기">
+      <button class="tab" id="tabDaily" type="button" role="tab" aria-selected="true" aria-controls="panelDaily" tabindex="0">
+        <span class="tab-label">매일 기사</span>
+        <span class="tab-count" id="countDaily">–</span>
+      </button>
+      <button class="tab" id="tabTopics" type="button" role="tab" aria-selected="false" aria-controls="panelTopics" tabindex="-1">
+        <span class="tab-label">생각 확장</span>
+        <span class="tab-count" id="countTopics">–</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="tabpanel" id="panelDaily" role="tabpanel" aria-labelledby="tabDaily">
   <section class="hero wrap" id="latest" aria-labelledby="latest-title">
     <div class="hero-eyebrow-row">
       <p class="eyebrow">
@@ -690,6 +744,39 @@ a{color:inherit}
     </div>
   </section>
 
+  <section class="archive wrap" id="archive" aria-labelledby="archive-title">
+    <div class="archive-head">
+      <div class="archive-title">
+        <h2 id="archive-title"><span class="mark" aria-hidden="true"></span>지난 대화 뉴스</h2>
+        <p id="archiveSub">날짜별로 모아 두었어요</p>
+      </div>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="제목·질문으로 찾아보기" aria-label="뉴스 검색">
+        <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="분야별 필터"></div>
+    <div class="result-line">
+      <span id="resultText" aria-live="polite">불러오는 중…</span>
+      <button class="clear-talked" id="clearTalked" type="button" hidden>이야기 표시 모두 지우기</button>
+    </div>
+
+    <div class="grid" id="grid" aria-busy="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <span class="big">아직 이 뉴스는 없어요</span>
+      <p>검색어나 분야를 바꿔 보세요.</p>
+      <button type="button" id="resetFilter">전체 뉴스 보기</button>
+    </div>
+  </section>
+  </div>
+
+  <div class="tabpanel" id="panelTopics" role="tabpanel" aria-labelledby="tabTopics" hidden>
   <section class="talk wrap" id="talk" hidden aria-labelledby="talk-title">
     <article class="talk-card">
       <header class="talk-head">
@@ -721,37 +808,7 @@ a{color:inherit}
     </div>
     <div class="topic-list" id="topicList"></div>
   </section>
-
-  <section class="archive wrap" id="archive" aria-labelledby="archive-title">
-    <div class="archive-head">
-      <div class="archive-title">
-        <h2 id="archive-title"><span class="mark" aria-hidden="true"></span>지난 대화 뉴스</h2>
-        <p id="archiveSub">날짜별로 모아 두었어요</p>
-      </div>
-      <div class="searchbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-        <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="제목·질문으로 찾아보기" aria-label="뉴스 검색">
-        <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="분야별 필터"></div>
-    <div class="result-line">
-      <span id="resultText" aria-live="polite">불러오는 중…</span>
-      <button class="clear-talked" id="clearTalked" type="button" hidden>이야기 표시 모두 지우기</button>
-    </div>
-
-    <div class="grid" id="grid" aria-busy="true">
-      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-    </div>
-    <div class="empty" id="empty" hidden>
-      <span class="big">아직 이 뉴스는 없어요</span>
-      <p>검색어나 분야를 바꿔 보세요.</p>
-      <button type="button" id="resetFilter">전체 뉴스 보기</button>
-    </div>
-  </section>
+  </div>
 </main>
 
 <footer class="foot">
@@ -796,6 +853,13 @@ a{color:inherit}
   };
 
   var el = {
+    main: document.getElementById("main"),
+    panelDaily: document.getElementById("panelDaily"),
+    panelTopics: document.getElementById("panelTopics"),
+    tabDaily: document.getElementById("tabDaily"),
+    tabTopics: document.getElementById("tabTopics"),
+    countDaily: document.getElementById("countDaily"),
+    countTopics: document.getElementById("countTopics"),
     heroDate: document.getElementById("heroDate"),
     heroTitle: document.getElementById("latest-title"),
     heroSummary: document.getElementById("heroSummary"),
@@ -1449,6 +1513,65 @@ a{color:inherit}
     window.scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   });
 
+  /* ── 탭: 매일 기사 / 생각 확장 ── */
+  function prefersReduced(){
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function resolveTab(hash){
+    var h = String(hash || "").replace(/^#/, "");
+    if(h === "topics" || h === "talk") return "topics";
+    if(h === "archive" || h === "daily" || h === "latest") return "daily";
+    return null;
+  }
+  function setTab(name, opts){
+    opts = opts || {};
+    var daily = name !== "topics";
+    el.main.setAttribute("data-tab", daily ? "daily" : "topics");
+    el.panelDaily.hidden = !daily;
+    el.panelTopics.hidden = daily;
+    el.tabDaily.setAttribute("aria-selected", daily ? "true" : "false");
+    el.tabTopics.setAttribute("aria-selected", daily ? "false" : "true");
+    el.tabDaily.tabIndex = daily ? 0 : -1;
+    el.tabTopics.tabIndex = daily ? -1 : 0;
+    if(opts.hash && location.hash !== opts.hash){
+      try{ history.replaceState(null, "", opts.hash); }
+      catch(e){ location.hash = opts.hash; }
+    }
+  }
+  function scrollToHash(hash){
+    var id = String(hash || "").replace(/^#/, "");
+    if(!id || id === "daily") return;
+    var tgt = document.getElementById(id);
+    if(!tgt || !tgt.closest) return;
+    if(tgt.closest(".tabpanel[hidden]")) return;
+    tgt.scrollIntoView({behavior: prefersReduced() ? "auto" : "smooth", block: "start"});
+  }
+  function applyHash(hash, doScroll){
+    setTab(resolveTab(hash) || "daily");
+    if(doScroll) scrollToHash(hash);
+  }
+  function chooseTab(name){
+    setTab(name, {hash: name === "topics" ? "#topics" : "#daily"});
+    window.scrollTo({top:0, behavior: prefersReduced() ? "auto" : "smooth"});
+  }
+  el.tabDaily.addEventListener("click", function(){ chooseTab("daily"); });
+  el.tabTopics.addEventListener("click", function(){ chooseTab("topics"); });
+  function onTabKeyDown(e){
+    var k = e.key;
+    if(k !== "ArrowLeft" && k !== "ArrowRight" && k !== "Home" && k !== "End") return;
+    e.preventDefault();
+    var toTopics;
+    if(k === "ArrowLeft" || k === "Home") toTopics = false;
+    else toTopics = true;
+    chooseTab(toTopics ? "topics" : "daily");
+    (toTopics ? el.tabTopics : el.tabDaily).focus();
+  }
+  el.tabDaily.addEventListener("keydown", onTabKeyDown);
+  el.tabTopics.addEventListener("keydown", onTabKeyDown);
+  window.addEventListener("hashchange", function(){
+    applyHash(location.hash, true);
+  });
+
   /* ── 불러오기 ── */
   function fail(){
     el.heroTitle.textContent = "뉴스를 불러오지 못했어요";
@@ -1481,6 +1604,9 @@ a{color:inherit}
       renderFilters();
       renderGrid();
       syncTalkedUI();
+      el.countDaily.textContent = String(items.length);
+      el.countTopics.textContent = String(state.topics.length);
+      if(resolveTab(location.hash)) scrollToHash(location.hash);
 
       el.archiveSub.textContent = fmtLong(items[items.length-1].date) + "부터 " + fmtLong(items[0].date) + "까지";
       document.title = "오늘의 대화 뉴스 · " + fmtLong(items[0].date);
@@ -1490,6 +1616,7 @@ a{color:inherit}
       fail();
     });
 
+  applyHash(location.hash, false);
   onScroll();
 })();
 </script>
